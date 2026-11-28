@@ -2,7 +2,7 @@
 
 ## Development deployment
 
-Live: **v5 · 002 compose before discount**, merge commit `01a221cd-adfd-7a9e-a251-b86fcaf78cf5` ("Deployment af78cf5"), verified in HappyRobot at 11:58 Madrid. Fast-lane interim version, see [CHANGELOG v5](CHANGELOG.md). Previous live: v1 `01a21e91-2a7a-789b-8233-4a53f86c92a4`.
+Live: **v9 · 010 = 002 + 10% cap hotfix**, merge commit `01a22238-26fd-74b5-8eca-530bc4a2673d` ("Deployment 4a2673d"), verified in HappyRobot at 13:56 Madrid. Rule-compliance fix after the organizers cut the cap to 10% at 13:45, see [CHANGELOG v9](CHANGELOG.md). Previous live: v5 `01a221cd-adfd-7a9e-a251-b86fcaf78cf5`.
 
 ## Internal results
 

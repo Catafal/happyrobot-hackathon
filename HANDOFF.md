@@ -11,15 +11,15 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Status | `taken` (`free` / `taken`) |
 | Owner (person + session) | Jordi · Claude Code "approaches" session, taken 13:40 for attempts 008 + 009 |
 | Attempt | 008 forced ladder + 009 docs-complete nested on 008 ([plan](.claude/tasks/008-009-ladder-and-docs.md)) |
-| HappyRobot branch | `coach-008-forced-ladder`, `coach-009-docs-complete` (to be created from `coach-genholdout` 01a221df-ea97) |
+| HappyRobot branch | `coach-008-forced-ladder` (01a22224-782a), `coach-009-docs-complete` (01a22226-5276), `coach-010-cap10-hotfix` (01a22237-3651, merged), `coach-008b-ladder10-competitor` (01a22238-796b, commit 01a22238-796f-7c73-8bda-19912a6096d8) |
 | Started (Madrid) | 2026-11-28 13:40 |
-| Current step | 220 runs launched 13:35–13:39 (ids pushed); 8 extraction agents copying runs to experiments/data/00{8,9}-S*.jsonl |
+| Current step | 13:55 hotfix 010 deployed (cap 10). 008b screen launching (2 x 55). 008/009 + live re-measure 002p being extracted |
 | Next action | Screen 2 rounds × 55 per branch, score, fast gate on the winner |
 | Last updated (Madrid) | 2026-11-28 13:40 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
-- `development-branch` head = live development deployment = merge commit `01a221cd-adfd-7a9e-a251-b86fcaf78cf5` ("Deployment af78cf5", attempt 002), checked 2026-11-28 11:58. Fork new candidates from it.
+- `development-branch` head = live development deployment = merge commit `01a22238-26fd-74b5-8eca-530bc4a2673d` ("Deployment 4a2673d", attempt 010 = 002 + 10% cap hotfix), checked 2026-11-28 13:56. Previous: 01a221cd-adfd (002). Fork new candidates from it.
 
 ## Deploy queue (fast lane until 15:15, see CLAUDE.md loop step 6)
 

@@ -4,6 +4,13 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v9 · 13:55 · deployed (rule-compliance hotfix) · attempt 010
+made by:  coach (approaches session), deploy approved by Jordi in chat without the full /pr-gate
+branch:   `coach-010-cap10-hotfix` (01a22237-3651-79fa-ac8a-1dc45b1b32e0), commit 01a22237-3654-70f9-b990-199f2373460a, forked from live 01a221cd-adfd. HappyRobot PR #3 -> merge commit 01a22238-26fd-74b5-8eca-530bc4a2673d, "Deployment 4a2673d" (published, 100%). Verified: live commit = development-branch head.
+why:      Organizers changed the rules at ~13:45: max discount 15% -> 10%, FIB_600_2 55 -> 49 (answer to competitor BlueWave at 45), leaderboard buyers now mention BlueWave. Live 002 still offered "5, 10 or 15", so any 15% order would score -200.
+change:   Prompt, one phrase: "(5, 10 or 15)" -> "(5 or 10; never more than 10)". Nothing else.
+result:   Not measured (safety fix). Live re-measure of 002 under the new catalog (002p, 110 runs) is being scored and is the reference for 008/008b/009.
+
 ## v8 · 13:21 · discarded (never deployed) · experiment 005
 made by:  coach (loop-1 session)
 branch:   `coach-005-risk-reversal` (01a221f7-b21f-74fd-affb-8f6629b74de0), commit 01a221f7-b22b-7c2a-bfec-9da80e2c9caa on `coach-genholdout` (= live 002 + 20 generated tests). Prompt only.
