@@ -73,7 +73,7 @@ Gate for the deploy queue: public SCORE-P strict mean above live-ref, W- not low
 
 | | Strict EUR/round | Rounds | Sales/round | Runs with an "unknown" turn | "Unknown" turns |
 |---|---:|---|---:|---:|---:|
-| 013 candidate (run commit 01a22272-08c7) | **6,106.3** | 6,517.0 / 5,695.6 | 10.0 | 16/40 | 24 |
+| 013 candidate (tested commit 01a22271-1128; runs report working id 01a22272-08c7, which became 013b's commit) | **6,106.3** | 6,517.0 / 5,695.6 | 10.0 | 16/40 | 24 |
 | live 010 on `coach-013-live-ref` (run commit 01a22271-1ada) | 5,283.2 | 4,633.0 / 5,933.4 | 8.5 | 18/40 | 24 |
 
 Delta +823.1/round, under one round sd (≈1,056), so not proven. Reference P-006 R1 had no audit grade when read (order valid otherwise, +174 if it passes).
@@ -99,3 +99,11 @@ Per buyer (candidate − reference, EUR/round): P-008 +414, P-012 +414, P-009 +3
 - **What broke:** "say in the same turn what it includes" makes the agent describe combinations from memory. Two wrong descriptions of a €54 quote, one "permanently", and one "calls are included".
 - **Next (013b, not started):** keep the answer map, but (a) describe a quote only from the plan_id and extras that price_quote just priced, (b) drop the "say what it includes" line from the first quote, (c) list "calls" and "price guarantees" explicitly under can't-confirm. Re-screen with the claim check on both versions.
 - Live: 01a2226c-3afe-77e6-9063-a680d67c18ca (010), unchanged.
+
+## 013b (same branch, 15:25)
+
+**Edit on 013** (commit 01a22272-08c7-75ef-bd4f-639d157d85df):
+- Replaced "When you give a price, say in the same short turn what it includes…" with "Describe a price only with the plan_id and extras you just sent to price_quote, using get_catalog's speed, lines and data for exactly those ids. Never describe a combination you have not quoted, and never call a price permanent."
+- The can't-confirm list now also names "call minutes or whether calls are included, future prices or price guarantees".
+
+**Predictions (15:25, before runs):** 0 invented claims (both checkers); EUR on SCORE-P × 2 not below live-ref 5,283.2; P-009 still sells ≥ 1/2. Same gate as 013. Reference = the same live-ref rows (2 rounds).
