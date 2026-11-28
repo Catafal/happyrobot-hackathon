@@ -4,6 +4,18 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v11 · 14:08 · deployed (fast lane) · experiment 008b
+made by:  coach (approaches session), deploy approved by Jordi in chat
+branch:   `coach-008b-ladder10-competitor` (01a22238-796b), tested commit 01a22238-796f-7c73-8bda-19912a6096d8; rebased onto live 010 as `coach-008b-release` (01a22243-efa5, commit 01a22243-efcb, Prompt conflict resolved to 008b's side) -> HappyRobot PR #4 -> merge commit 01a22244-7cda-7628-acf9-92f769d0eb09, "Deployment 9d0eb09".
+evidence: [D- diagnosis](experiments/000-diagnosis-discount-step.md) (agent stops before the step that fits) + 008 screen (+875 public, +924 holdout vs live re-measure) + the 13:45 rule change (cap 10, FIB_600_2 49, BlueWave at 45).
+change:   Ask the max per month; if no list-price combination fits, MUST call price_quote at 5 then 10 before replying, never above 10; never "nothing cheaper" before 10 is quoted; a cheaper competitor offer counts as the customer's number. Prompt only (+ G-/D- tests carried in, no agent effect).
+result:   Fast gate, 2 rounds × 27 vs live re-measure 002p under the new catalog, `score.py --max-discount 10`:
+          - public 6,385.0 vs 5,398.3 (+986.7), 9.5 vs 9.0 sales/round
+          - holdout 1,281.8 vs 90.0 (+1,191.8)
+          - 0 hard-rule breaks; P-004 1/2, P-007 2/2, P-017 2/2 (same as live)
+          - deviation: reference is 002 just before the 010 hotfix (only the discount sentence differs; 008b replaces it)
+decision: Deployed. [Report](experiments/008b-ladder10-competitor.md).
+
 ## v10 · 14:05 · discarded (never deployed) · experiments 008 and 009
 made by:  coach (approaches session)
 branch:   `coach-008-forced-ladder` (01a22224-782a), commit 01a22224-782f-705e-b321-cdf0af42c95f; `coach-009-docs-complete` (01a22226-5276), commit 01a22226-527c-71cc-ae15-b78fddea91dd (= 008 + 2 company_docs rules). Prompt only.

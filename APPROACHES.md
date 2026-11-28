@@ -4,7 +4,7 @@ One row per approach the team has tried, is running, or has queued, whoever owns
 
 **Rule:** add a row the moment an idea gets a name (even before a branch exists), and update its status at every phase (queued → building → screening → gated → deployed / discarded). Then `git pull`, commit and push.
 
-Live now: **010 · 002 + 10% cap hotfix**, commit `01a22238-26fd-74b5-8eca-530bc4a2673d` (deployed 13:55, after the organizers cut the cap to 10% and FIB_600_2 to 49 at 13:45).
+Live now: **008b · forced ladder (cap 10) + competitor price**, commit `01a22244-7cda-7628-acf9-92f769d0eb09` (deployed 14:08, fast lane). Organizers changed the market at 13:45: cap 10%, FIB_600_2 49, BlueWave buyers on the leaderboard.
 
 ## Agent changes
 
@@ -23,8 +23,8 @@ Live now: **010 · 002 + 10% cap hotfix**, commit `01a22238-26fd-74b5-8eca-530bc
 | 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach (revenue-anatomy session) | `coach-006-budget-ladder` | Discarded 13:05 (screen 2 × 47) | −39.9 public, +653.3 holdout, −446.7 generated; cohort 3/14 (needed 5/14) | [006](experiments/006-budget-ladder.md) |
 | 008 | Forced discount ladder: ask the max, then MUST call price_quote 5 → 10 → 15 before replying; never "nothing cheaper" before 15 | Jordi (approaches session) | `coach-008-forced-ladder` | Superseded by 008b 14:05 (15% step breaks the new cap) | vs live re-measure: +875 public, +924 holdout, −133 generated | [008](experiments/008-forced-ladder.md) |
 | 009 | Docs-complete, nested on 008: + "happy with provider → one question" + "call me later → offer callback" | Jordi (approaches session) | `coach-009-docs-complete` | Discarded 14:05 | vs 008: −337 public, −174 holdout; 2 orders at 15% | [009](experiments/009-docs-complete.md) |
-| 008b | 008 with the ladder capped at 10 + "a cheaper competitor offer counts as their number" (BlueWave 45 vs 49 at 10% = 44.10) | Jordi (approaches session) | `coach-008b-ladder10-competitor` | Screening (2 × 55) | — | [CHANGELOG v10](CHANGELOG.md) |
-| 010 | Hotfix: discount steps "5 or 10" after the organizers' 10% cap | Jordi (approaches session) | `coach-010-cap10-hotfix` | **Deployed 13:55** | rule-compliance, not measured | [CHANGELOG v9](CHANGELOG.md) |
+| 008b | 008 with the ladder capped at 10 + "a cheaper competitor offer counts as their number" (BlueWave 45 vs 49 at 10% = 44.10) | Jordi (approaches session) | `coach-008b-ladder10-competitor` | **Deployed 14:08** | vs live re-measure: +987 public, +1,192 holdout, 0 rule breaks | [CHANGELOG v10](CHANGELOG.md) |
+| 010 | Hotfix: discount steps "5 or 10" after the organizers' 10% cap | Jordi (approaches session) | `coach-010-cap10-hotfix` | Deployed 13:55, replaced by 008b at 14:08 | rule-compliance, not measured | [CHANGELOG v9](CHANGELOG.md) |
 | 011 | Competitor rule only, on live 010: named cheaper rival (BlueWave 45) -> quote the smallest step that beats it (10% = 44.10), never above 10%. Isolates the competitor answer from 008b's forced ladder | Jordi (competitor-drop side session) | `coach-011-competitor-rule` (01a2223f-a6c2) | Building | — | [011](experiments/011-competitor-rule.md) |
 
 ## Conversion vs average sale, compared with live 002

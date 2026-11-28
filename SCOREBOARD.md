@@ -2,7 +2,7 @@
 
 ## Development deployment
 
-Live: **v9 · 010 = 002 + 10% cap hotfix**, merge commit `01a22238-26fd-74b5-8eca-530bc4a2673d` ("Deployment 4a2673d"), verified in HappyRobot at 13:56 Madrid. Rule-compliance fix after the organizers cut the cap to 10% at 13:45, see [CHANGELOG v9](CHANGELOG.md). Previous live: v5 `01a221cd-adfd-7a9e-a251-b86fcaf78cf5`.
+Live: **v11 · 008b forced ladder (cap 10) + competitor price**, merge commit `01a22244-7cda-7628-acf9-92f769d0eb09` ("Deployment 9d0eb09"), deployed 14:08 Madrid via fast lane, see [CHANGELOG v11](CHANGELOG.md). Previous live: v9 `01a22238-26fd-74b5-8eca-530bc4a2673d` (010 cap hotfix).
 
 ## Internal results
 
@@ -15,6 +15,8 @@ Estimated valid simulated sales in EUR. Each row states the test set and repetit
 | v3 · 001 process matches company_docs | Discarded | 20 public × 4 (reference: baseline 4 rounds, €5,278.40) + 7 holdout × 4 | €5,760.00 public, €1,138.70 holdout | +€481.60 public (below the 1,464 noise threshold), +€214.20 holdout | +€481.60 vs the 4-round baseline | [001 results](experiments/001-results.md) |
 | v4/v5 · 002 compose before discount | Strict gate FAIL; **deployed 11:58 via fast lane** | 20 public × 4 + 7 holdout × 4 | €6,580.90 public, €766.60 holdout | +€1,302.50 public (threshold 1,464), −€157.90 holdout | +€1,302.50 vs the 4-round baseline | [002 results](experiments/002-results.md) |
 | exp-2 · answer objections (Priscilla) | Discarded | 20 public × 3, no holdout | €4,233.40 | −€1,045.00 | −€1,045.00 | [exp-2 results](experiments/exp2-results.md) |
+| v10 · 008 forced ladder / 009 docs-complete | Discarded / superseded | 20 public × 2 + 7 holdout × 2 + 20 generated × 2, vs live re-measure 002p (new catalog, cap 10) | 008: €6,273.70 public, €1,013.90 holdout; 009: €5,937.00 / €839.80 | 008 +€875.40 public; 009 −€336.70 vs 008 | — (new catalog, not comparable to the morning baseline) | [008](experiments/008-forced-ladder.md), [009](experiments/009-docs-complete.md) |
+| v11 · 008b ladder cap 10 + competitor | **Deployed 14:08 (fast lane)** | 20 public × 2 + 7 holdout × 2 vs live re-measure 002p (new catalog, cap 10) | €6,385.00 public, €1,281.80 holdout (live 002p €5,398.30 / €90.00) | +€986.70 public, +€1,191.80 holdout | — (new catalog, not comparable to the morning baseline) | [008b](experiments/008b-ladder10-competitor.md) |
 | v8 · 005 no-commitment reassurance | Discarded (screen) | 20 public × 2 + 7 holdout × 2 + 20 generated × 2, vs live 002 | €5,857.00 public, €180.00 holdout, €6,549.00 generated | −€723.90 public, −€586.60 holdout, −€50.50 generated vs live | — (not deployed) | [005 report](experiments/005-risk-reversal.md) |
 
 Add each candidate's decision and link its evidence. Label incomplete or screen-only results and use fresh-buyer rows when available. Update the deployment entry from HappyRobot after verifying a new live commit.

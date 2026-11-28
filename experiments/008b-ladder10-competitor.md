@@ -6,8 +6,8 @@
 | Coach or hand edit | Coach (Claude Code, approaches session) |
 | Reference HappyRobot commit | Live re-measure `002p` = commit 01a221df-ea97-7af8-a6eb-9c4ecfd33093 (`coach-genholdout`, = live 002 + G tests) under the new catalog, 13:48–14:00. Live is now 01a22238-26fd (010 = 002 + "5 or 10" hotfix); see deviation below |
 | Candidate branch and commit | `coach-008b-ladder10-competitor` (branch id 01a22238-796b-7470-b1c5-9342fb36b64f), commit 01a22238-796f-7c73-8bda-19912a6096d8, parent 008 commit 01a22224-782f. Prompt only vs 008 |
-| Decision | Fast gate: **PASS on all 4 numeric checks**, with one documented deviation (reference commit). Waiting for Jordi's go to deploy |
-| Final deployed commit | — |
+| Decision | **Deployed 14:08** (fast lane, PASS on all 4 checks, deviation documented; Jordi approved) |
+| Final deployed commit | merge commit 01a22244-7cda-7628-acf9-92f769d0eb09 ("Deployment 9d0eb09"), via `coach-008b-release` 01a22243-efcb and PR #4 |
 
 ## Change
 
