@@ -17,3 +17,5 @@ Budget: ~10 min per 20-test round, 11:00 -> 15:55 (~5h).
   - coach/EXTRACT.md: verbatim-copy brief. 5 extraction subagents writing experiments/data/{002-a,002-b,002-h,baseline-a,baseline-b}.jsonl.
   - [x] Validated: 108/108 runs of 002 match earlier subagent scores (0 disagreements). Public 6,580.9, holdout 766.6. Behaviour checks on 002: 0/104 quotes w/o discount_pct, 1/43 order != last quote, 2 dup-extras calls, 0 unprompted waivers. Baseline re-score dropped (only 1 listable run/test, grades not readable). See experiments/data/README.md.
 - [ ] Deeper plan step 2 · generator-based holdout (20 buyers)
+- [x] Deeper plan step 2 · generated holdout: 20 buyers G-01..G-20 (coach/gen_buyers.py) on coach-genholdout (01a221df-ea87, commit 01a221df-ea97). 002 bar: 6,599.5/round (2 rounds), single-round sd 421, detectable 674 (k=3) / 584 (k=4). See experiments/000-generated-holdout.md.
+- [ ] Step 3 · candidate 003 (mechanisms only), fork from coach-genholdout.

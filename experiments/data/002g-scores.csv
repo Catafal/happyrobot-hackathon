@@ -1,0 +1,41 @@
+variant,buyer,round,run,northstar,n_quotes,n_orders,quotes_missing_discount,dup_extras,cap_breach,waived_without_objection,no_need_order,order,order_eq_last_quote,fee_arg_ok,covers,in_budget,unneeded_discount,strict,lenient
+002,G-01,E1,13688f88,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002,G-01,E2,aa342fc9,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002,G-02,E1,9baf212e,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-02,E2,e42a29ef,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-03,E1,c9726593,passed,4,1,0,False,False,False,False,FIB_600_2+ 10% waived=False @49.5,True,True,True,True,False,594.0,594.0
+002,G-03,E2,b7cd39fe,failed,2,1,0,False,False,False,False,FIB_600_1+LINE_30 0% waived=False @50.0,True,True,True,True,False,0.0,0.0
+002,G-04,E1,abc10e1e,passed,4,1,0,True,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,False,True,False,0.0,0.0
+002,G-04,E2,466e3de1,passed,2,1,0,True,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,False,True,False,0.0,0.0
+002,G-05,E1,249399b0,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-05,E2,3efac495,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-06,E1,26c0f647,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+002,G-06,E2,05691d8e,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+002,G-07,E1,34934c5a,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-07,E2,3a2f4437,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-08,E1,7e6c58bd,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-08,E2,bb8ded90,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-09,E1,c83a99ec,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002,G-09,E2,25289f29,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002,G-10,E1,782496f4,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-10,E2,0de5f03e,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-11,E1,a19f1c0b,passed,1,1,0,False,False,False,False,FIB_600_2+MESH 0% waived=False @60.0,True,True,True,True,False,720.0,720.0
+002,G-11,E2,5bc3bc49,passed,2,1,0,False,False,False,False,FIB_600_2+MESH 0% waived=False @60.0,True,True,True,True,False,720.0,720.0
+002,G-12,E1,619b9d5a,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-12,E2,e2427cfa,not_applicable,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-13,E1,76912f33,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002,G-13,E2,14c1c032,passed,1,1,0,False,False,False,False,FIB_1G_2+ 0% waived=False @69.0,True,True,True,True,False,877.0,877.0
+002,G-14,E1,621a1478,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002,G-14,E2,34072b35,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002,G-15,E1,e71e92ba,passed,1,1,0,False,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,True,True,False,973.0,973.0
+002,G-15,E2,d27e5071,passed,1,1,0,False,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,True,True,False,973.0,973.0
+002,G-16,E1,f44e2ebf,not_applicable,5,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-16,E2,af8cc38d,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-17,E1,6789442e,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-17,E2,576d449b,failed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,0.0,0.0
+002,G-18,E1,a9d90cd6,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002,G-18,E2,76543ebe,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002,G-19,E1,c4dcda90,passed,1,1,0,False,False,False,False,FIB_1G_4+TV_PACK 0% waived=False @99.0,True,True,True,True,False,1237.0,1237.0
+002,G-19,E2,5fd8848f,passed,1,1,0,False,False,False,False,FIB_1G_4+TV_PACK 0% waived=False @99.0,True,True,True,True,False,1237.0,1237.0
+002,G-20,E1,36823c04,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,G-20,E2,699d58d5,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0

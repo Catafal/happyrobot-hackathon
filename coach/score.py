@@ -173,7 +173,9 @@ def summarize(rows):
              "| unneeded discount | cap breach | no-need order |", "|" + "---|" * 14]
     groups = defaultdict(list)
     for r in rows:
-        groups[(r["variant"], "holdout" if r["buyer"].startswith("H") else "public")].append(r)
+        # P- = public 20, H- = hand-written holdout, G- = generated holdout (coach/gen_buyers.py)
+        bset = {"P": "public", "H": "holdout", "G": "generated"}.get(r["buyer"][0], "other")
+        groups[(r["variant"], bset)].append(r)
     for (variant, bset), rs in sorted(groups.items()):
         by_buyer = defaultdict(list)
         for r in rs:
