@@ -23,6 +23,22 @@ Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b8
 | 006 | Fit-the-budget ladder: ask the monthly maximum, walk 5/10/15 until it fits, never ask for a decision above the maximum | Jordi (conversion-funnel session, holds lock) | `coach-006-budget-ladder` | Building | — | [plan](.claude/tasks/006-budget-ladder.md), [funnel](experiments/000-conversion-funnel.md) |
 | 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach | not forked yet | Two plans drafted by two sessions (A and B, see Active agents), waiting on Jordi's review; next lock slot. Alicia's `coach-exp-5-pb2-fit` may be the same idea | — | [plan](.claude/tasks/006-fit-budget-ladder.md), [funnel](experiments/000-conversion-funnel.md) |
 
+## Conversion vs average sale, compared with live 002
+
+Public set, the 18 sellable buyers (P-005 and P-019 excluded: selling to them breaks a rule). Conversion = orders ÷ runs. Average sale = EUR per round ÷ orders per round. EUR per round ≈ 18 × conversion × average sale. Source: the per-buyer tables in each results file.
+
+| Version | Rounds | EUR/round | Conversion | vs live | Avg sale (EUR) | vs live |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v1 baseline | 4 | 5,278.4 | 48.6% | −9.7 pts | 603 | −24 |
+| exp-2 | 3 | 4,233.4 | 38.9% | −19.4 pts | 605 | −22 |
+| 001 | 4 | 5,760.0 | 54.2% | −4.1 pts | 591 | −36 |
+| **002 (live)** | 4 | **6,580.9** | **58.3%** | — | **627** | — |
+| 004 screen S1 only | 1 | 7,719.0 | 72.2% | +13.9 pts | 594 | −33 |
+
+**Reading:** every gain so far came from **conversion**. Average sale stays at about €590–630 per order, and only 002 moved it up (+€24 vs baseline, by composing the plan before discounting). 004's S1 conversion jump was noise: its 3 screens averaged the same EUR as live (6,575.7 vs 6,580.9). Per-screen order counts for S2/S3 aren't in the report.
+
+**Where the headroom is:** on live 002, holdout conversion is 29% (generated buyers 53%) against 58% on the public set, and buyers whose budget is below list price convert 1 time in 20 ([funnel](experiments/000-conversion-funnel.md)). So 006 targets conversion. It trades average sale for it, since the ladder sells at a discount: watch that the average doesn't fall faster than conversion rises.
+
 ## Active agents (snapshot 12:50 Madrid)
 
 Claude Code sessions on Jordi's laptop, all sharing this checkout. Update this table when a session starts, changes job or ends.
