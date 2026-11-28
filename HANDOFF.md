@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `taken` (`free` / `taken`) |
-| Owner (person + session) | Jordi · Claude Code "loss-audit" session, taken 15:58 for 017 on Jordi's request (screen only, no deploy: past the 15:55 cutoff) |
-| Attempt | 017 · Fable fixes: no discount when a list order fits (ask the max first) + concrete competitor answer from quoted facts |
-| HappyRobot branch | `coach-017-fable-ref` (Fable + SCORE-P tests) and `coach-017-fable-fixes` (candidate) |
-| Started (Madrid) | 2026-11-28 15:58 |
-| Current step | Taking lock, creating branches |
-| Next action | SCORE-P x2 on candidate and ref, score, blind code |
-| Last updated (Madrid) | 2026-11-28 15:58 |
+| Status | `free` (`free` / `taken`) |
+| Owner (person + session) | none. Released by the loss-audit session at 16:01 (017 blocked by the 16:00 freeze, nothing run) |
+| Attempt | — (last: 017 incomplete) |
+| HappyRobot branch | — |
+| Started (Madrid) | — |
+| Current step | — |
+| Next action | Event frozen. If the org reopens: run the 017 gate plan in experiments/017-fable-fixes.md |
+| Last updated (Madrid) | 2026-11-28 16:01 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 

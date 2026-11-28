@@ -5,6 +5,13 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200 (above 10% since the organizers' 13:45 rule change, see v9). "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
 
+## 017 · fable-fixes · 16:00 · incomplete (blocked by the freeze, never run)
+made by:  coach (loss-audit session), on Jordi's request, screen only after the 15:55 cutoff
+branch:   `coach-017b-fable-fixes` (01a222aa-e879-7153-9139-793ea83ca68f), commit 01a222aa-e87b-7140-829e-e26c6c25db4b; reference `coach-017b-fable-ref` (01a222aa-9514, commit 01a222aa-9516 = live 016 agent + S-P tests).
+evidence: Fable's official snapshot (15:45, 5,341 = board): discount quotes sold 0/7 across all 80 official runs; "don't have details about BlueWave" sells 35% vs 53%; blind coders 5/9 agree, objection handling the top code.
+change:   Prompt: ask the max before any discount and never discount when list fits; concrete objection answer from quoted facts only.
+result:   None. First run refused at 16:00:08 (adversarial-test.manage, organizers' freeze). Live stays 016. [Report](experiments/017-fable-fixes.md).
+
 ## 013 · unknown-detail · 15:30 · discarded (never deployed)
 made by:  coach (loss-anatomy session), screen without the lock (rule 10)
 branch:   `coach-013-unknown-detail` (01a22271-1125-730d-9665-563cdc8f1658), commit 01a22271-1128-7069-b7b0-0d58230820e5, forked from live 010 (01a2226c-3afe). Reference `coach-013-live-ref` (01a22271-1ad6).
