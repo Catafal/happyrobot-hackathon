@@ -30,6 +30,7 @@ Hypotheses with evidence but no attempt number. Full evidence in the [backlog](e
 | H1 · always pass `discount_pct` (silent 15% default) | ~€1,079/round leak in exp-3 v7 | 004 |
 | H2 · facts block + list price first | FACT gap top in all variants | 002 (partly) |
 | H3 · answer the objection once with a concrete number, then ask again | concrete-argument gate fails 9/18 buyers | 004 |
+| H4 · fit-the-budget ladder (composition at list, then smallest 5/10/15 step that fits, state 12 months then list) | needs-discount buyers convert 1/20 on holdout + generated; NO_FIT_QUOTE = 7/22 reachable public losses | not attempted ([conversion funnel](experiments/000-conversion-funnel.md)) |
 
 ## Analysis and tooling (no agent change)
 
@@ -38,5 +39,6 @@ Hypotheses with evidence but no attempt number. Full evidence in the [backlog](e
 | Noise floor, ceiling, diagnosis, holdout tests | Coach | Done | [README index](experiments/README.md#experiment-index) |
 | Revenue anatomy (408 runs, 7 variants) | Jordi | Done | [revenue anatomy](experiments/000-revenue-anatomy.md) |
 | Deterministic scorer (`coach/score.py`, 18 tests) | Coach | Done: all 108 runs of 002 re-scored, 0 disagreements | [data README](experiments/data/README.md) |
+| Conversion funnel of live 002 (`coach/funnel.py`, 30 losses double-coded, 27/30 agree) | Jordi (coach session) | Done | [conversion funnel](experiments/000-conversion-funnel.md) |
 | Fast-lane deploy process + `/pr-gate` | Jordi | Done | [CHANGELOG v5](CHANGELOG.md) |
 | Leaderboard dashboard (`dashboard/`) | — | Done (committed in 69b0803) | [dashboard](dashboard/README.md) |
