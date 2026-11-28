@@ -19,8 +19,8 @@ Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b8
 | 003 | Repeated-extra trap only (one of each extra, base plan meets speed); narrowed after 004 found the discount_pct guard EUR-neutral | Coach (deep-loop session) | not forked yet (will fork from `coach-genholdout`) | Queued, waiting for the lock | — | [HANDOFF queue](HANDOFF.md) |
 | gen-holdout | 20 generated buyers from the public template (stand-in for unseen buyers); 002 bar 6,599.5/round, detectable ~674 over 3 rounds | Coach (deep-loop session) | `coach-genholdout` | Ready to use as a gate | 002: 6,599.5 generated | [generated holdout](experiments/000-generated-holdout.md) |
 | 004 | Price guard in tool descriptions (H1) + objection handling (H3) | Jordi (revenue-anatomy session) | `coach-004-price-guard` | Discarded 12:30 | 3 screens average = live; H1 guard works but EUR-neutral, H3 failed | [004](experiments/004-price-guard-objections.md) |
-| 005 | Risk reversal: no-commitment reassurance after a question the agent can't answer | Jordi (loop-1 session, holds lock) | not forked yet (`coach-005-risk-reversal` planned) | Plan waiting on review; Jordi put 006 ahead of it (12:39) | — | [005](experiments/005-risk-reversal.md) |
-| 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach | not forked yet | Two plans drafted by two sessions (A and B, see Active agents), waiting on Jordi's review; next lock slot. Alicia's `coach-exp-5-pb2-fit` may be the same idea | — | [plan](.claude/tasks/006-fit-budget-ladder.md), [funnel](experiments/000-conversion-funnel.md) |
+| 005 | Risk reversal: no-commitment reassurance after a question the agent can't answer | Jordi (loop-1 session) | `coach-005-risk-reversal` | Discarded 13:21 (screen 2 × 47) | −723.9 public, −586.6 holdout, −50.5 generated; targets P-002/P-013 stayed 0 | [005](experiments/005-risk-reversal.md) |
+| 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach (revenue-anatomy session) | `coach-006-budget-ladder` | Discarded 13:05 (screen 2 × 47) | −39.9 public, +653.3 holdout, −446.7 generated; cohort 3/14 (needed 5/14) | [006](experiments/006-budget-ladder.md) |
 
 ## Conversion vs average sale, compared with live 002
 
@@ -33,6 +33,8 @@ Public set, the 18 sellable buyers (P-005 and P-019 excluded: selling to them br
 | 001 | 4 | 5,760.0 | 54.2% | −4.1 pts | 591 | −36 |
 | **002 (live)** | 4 | **6,580.9** | **58.3%** | — | **627** | — |
 | 004 screen S1 only | 1 | 7,719.0 | 72.2% | +13.9 pts | 594 | −33 |
+| 005 screen | 2 | 5,857.0 | 52.8% | −5.5 pts | 617 | −10 |
+| 006 screen | 2 | 6,541.0 | 52.8% | −5.5 pts | 689 | +62 |
 
 **Reading:** every gain so far came from **conversion**. Average sale stays at about €590–630 per order, and only 002 moved it up (+€24 vs baseline, by composing the plan before discounting). 004's S1 conversion jump was noise: its 3 screens averaged the same EUR as live (6,575.7 vs 6,580.9). Per-screen order counts for S2/S3 aren't in the report.
 
