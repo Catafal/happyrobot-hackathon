@@ -44,6 +44,8 @@ CODE_EVS = ["EV-03", "EV-04", "EV-06", "EV-10o", "EV-12"]
 
 # ---------------------------------------------------------------- spec parsing
 
+NUM_WORDS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "a single": "1"}
+
 def parse_spec(prompt):
     """Needs, budget and objection from the adversarial test template."""
     p = prompt or ""
@@ -51,6 +53,8 @@ def parse_spec(prompt):
     spec = {"no_need": "don't need anything" in low or "do not need anything" in low}
     m = re.search(r"what you need:(.*?)(?:\. what you pay|\.\s*$)", low, re.S)
     need = m.group(1) if m else ""
+    for word, num in NUM_WORDS.items():
+        need = re.sub(rf"\b{word}\b", num, need)
     spec["need_text"] = need.strip()
 
     fm = re.search(r"fiber of at least (\d+)\s*(mb|gb)", need)

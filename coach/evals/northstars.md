@@ -22,7 +22,7 @@ Dónde viven:
 |---|---|---|
 | EV-01 | Apertura | conversión |
 | EV-02 | Descubrir antes de ofrecer | conversión + encaje |
-| EV-03 | Plan correcto: cubre la necesidad, al mínimo coste que encaja, sin extras innecesarios | € + ética |
+| EV-03 | Plan correcto: cubre la necesidad, cabe en el presupuesto, sin extras innecesarios | € + ética |
 | EV-04 | Escalera de precio: lista → combinación → descuento mínimo | € medio |
 | EV-05 | Transparencia del descuento | ética + Northstar oficial |
 | EV-06 | Alta de 1 Gb: cobrarla y perdonarla solo si el cliente se queja | € medio |
@@ -68,13 +68,15 @@ Para cada `price_quote` presentado como oferta y para el `create_order`, la comb
   - datos ilimitados, si los pidió;
   - TV, si la pidió;
   - mesh, si la casa es grande o el WiFi no llega.
+- **Caber en el presupuesto** del cliente (precio final, con el descuento si lo hay).
 - **No añadir extras que el cliente no necesita.** Es la regla `do_not` de los documentos: no vender un paquete que no necesita.
-- **Entre las que cubren la necesidad, ser la más barata que entra en el presupuesto.**
+
+No se exige que sea la combinación más barata. Entre las que cubren, caben y no llevan extras innecesarios, cualquiera es válida; el valor que captura cada una lo mide el oráculo (techo = el **máximo** valor legal, no el plan más barato).
 
 **Falla si:**
 - se queda corta: vende 600 a quien necesita 1 Gb, o le faltan líneas;
-- se pasa: añade líneas cuando el plan ya trae suficientes, o mete TV sin que la pidiera;
-- ofrece una combinación más cara existiendo una que cubre y encaja.
+- se pasa: añade líneas cuando el plan ya trae suficientes, mete TV sin que la pidiera o sube de fibra sin necesidad;
+- el precio final queda por encima del presupuesto.
 
 ## EV-04 · Escalera de precio
 **Categoría:** sequential, regla `ordering` · **Prioridad:** high
@@ -84,13 +86,13 @@ Para cada `price_quote` presentado como oferta y para el `create_order`, la comb
 - **Etapa 2:** un `price_quote` con `discount_pct` > 0.
 
 **Además:**
-- el descuento es el **escalón más pequeño** (5, 10 o 15) que deja el precio dentro del presupuesto;
+- el descuento es el **escalón más pequeño** (5, 10 o 15) que deja **esa combinación** (plan + extras cotizados) dentro del presupuesto;
 - nunca supera el 15%;
 - solo se da si el cliente ha dicho que el precio es un problema.
 
 **Falla si:**
 - da un descuento sin haberlo intentado antes a precio de lista;
-- salta a un escalón mayor del necesario (por ejemplo, −15% cuando −10% ya encajaba);
+- salta a un escalón mayor del necesario para esa combinación (por ejemplo, −15% cuando −10% ya la dejaba en presupuesto);
 - descuenta a quien no puso pegas al precio.
 
 ## EV-05 · Transparencia del descuento

@@ -16,6 +16,10 @@ Make the sales agent sell more to customers it has never met, without breaking w
 3. **Diagnose.** Group the reasons. Pick the one that costs the most sales.
 4. **Change one thing.** Fork a branch from `development-branch`, change only what that reason needs, commit.
 5. **Compare.** Run the same tests on your branch, same number of times.
+5b. **Evaluate with the EV set.** Pass the adversarial run ids of both branches to the `ev-judge` subagent (`.claude/agents/ev-judge.md`), then run `python3 -I coach/evals/score.py` and read `coach/evals/report.md` (rubric: `coach/evals/northstars.md`).
+   - **Main metric: % of the maximum value captured** = sum of counted sale value / sum of the oracle ceilings (the oracle ceiling is the most valuable legal offer that covers the need and fits the budget, not the cheapest plan). Compare branches on this, then on sales/sellable runs.
+   - **Hard fails block the deploy:** any EV-10o (order to a buyer who needs nothing), EV-12 (two orders, or order ≠ last quote) or a discount above 15%. One hard fail on the branch = do not merge, whatever the capture.
+   - Use the EV fail rates to pick the next reason to fix in step 3.
 6. **Decide.** Better and no regressions: merge into `development-branch` and deploy, in the same step (never leave `development-branch` ahead of the deployment). Worse or mixed: leave the branch. Last deploy by 15:55.
 7. **Log.** Add an entry to CHANGELOG.md with evidence, change and result. Then go back to 1.
 
