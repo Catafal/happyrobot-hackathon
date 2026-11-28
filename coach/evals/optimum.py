@@ -12,7 +12,7 @@ for f in glob.glob('/tmp/ev-all/*.jsonl'):
         if not sp: continue
         s = score.score_run({'spec': sp, 'official_grade': r['northstar'], 'messages': backtest.to_messages(r['events'])})
         obs[r['buyer']][r['variant']].append(s['value'])
-        if r['variant'] == '008b': live[r['buyer']].append(s['value'])
+        if r['variant'] in ('008b', '008bref'): live[r['buyer']].append(s['value'])
 print(f"| set | buyers | optimum/round | 008b live/round | % of optimum | best seen per buyer/round |\n|---|---|---|---|---|---|")
 tot = [0, 0, 0]
 nb = 0
