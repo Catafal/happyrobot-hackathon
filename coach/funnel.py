@@ -31,13 +31,13 @@ def stages(run):
     buyer, need = run["buyer"], score.BUYERS[run["buyer"]]
     quotes = [e.get("args") or {} for e in run["events"] if e.get("name") == "price_quote" and e["role"] == "tool_call"]
     orders = [e for e in run["events"] if e.get("name") == "create_order" and e["role"] == "tool_call"]
-    fit = False
+    fit, fees = False, score.plan_fees(run["events"])  # catalog change: fees this run saw
     for q in quotes:
         pid = str(q.get("plan_id", "")).upper()
         if pid not in score.PLANS:
             continue
         ex = score.parse_extras(q.get("extra_ids"))
-        fee, _, _ = score.price(pid, ex, score.parse_discount(q.get("discount_pct")), score.parse_bool(q.get("setup_waived")))
+        fee, _, _ = score.price(pid, ex, score.parse_discount(q.get("discount_pct")), score.parse_bool(q.get("setup_waived")), fees)
         if score.covers_needs(buyer, pid, ex) and fee <= need["budget"]:
             fit = True
     return {"quoted": bool(quotes), "fit_quoted": fit, "ordered": bool(orders), "valid": score.score_run(run)["strict"] > 0}

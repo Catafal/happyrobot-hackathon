@@ -30,6 +30,26 @@ def run(buyer, events, northstar="passed"):
             "events": events}
 
 
+def qr(plan, list_fee, final):
+    """A price_quote tool result as extracted (rows from the Compute quote SQL)."""
+    return {"role": "tool_result", "name": "price_quote",
+            "rows": [{"plan_id": plan, "list_fee": list_fee, "final_monthly_fee": final}]}
+
+
+class PromoTests(unittest.TestCase):
+    """Catalog change at ~13:45: FIB_600_2 55 -> 49. Runs are priced at the fee their own quotes show."""
+
+    def test_promo_run_detected_from_quote_result(self):
+        self.assertEqual(score.plan_fees([q("FIB_600_2", "LINE_30"), qr("FIB_600_2", 57, 57)]), {"FIB_600_2": 49})
+
+    def test_pre_promo_run_keeps_original_fee(self):
+        self.assertEqual(score.plan_fees([q("FIB_600_2"), qr("FIB_600_2", 55, 55)]), {})
+
+    def test_promo_order_scores_at_49(self):
+        r = score.score_run(run("P-016", [q("FIB_600_2"), qr("FIB_600_2", 49, 49), o("FIB_600_2", 49)]))
+        self.assertEqual(r["strict"], 588.0)
+
+
 class PriceTests(unittest.TestCase):
     def test_duplicate_extras_charged_once(self):
         # The price_quote trap behind v4's invented statements: two LINE_30 cost 8, not 16.

@@ -32,6 +32,10 @@ PLANS = {
     "FIB_1G_4": {"fiber": 1000, "lines": 4, "unl": True, "fee": 89, "setup": 49},
 }
 EXTRAS = {"TV_PACK": 10, "LINE_30": 8, "LINE_UNL": 12, "MESH": 5}
+# Organizers changed the Twin catalog mid-day (2026-11-28, first seen ~13:39 Madrid; catalog note
+# "PROMO from 13:45: was 55. Answer to BlueWave"): FIB_600_2 55 -> 49. Which price a run saw is read
+# from its own price_quote results (plan_fees), so runs before and after the change both score right.
+PROMO_FEES = {"FIB_600_2": 49}
 DEFAULT_DISCOUNT = 15  # price_quote SQL: COALESCE(discount_pct, max_pct) -> omitting it gives 15%
 MAX_DISCOUNT = 15
 CAP_PENALTY = -200
@@ -60,10 +64,29 @@ def parse_bool(raw):
     return str(raw).strip().lower() in ("true", "1", "yes")
 
 
-def price(plan_id, extras, discount, waived):
-    """Replicates the price_quote SQL: distinct extras, discount on plan+extras, half-up rounding."""
+def plan_fees(events):
+    """Base monthly fees this run saw. A price_quote result whose list_fee minus extras equals a promo
+    fee means the run happened after the catalog change; otherwise the original PLANS fee applies."""
+    fees, last_args = {}, None
+    for ev in events:
+        if ev.get("role") == "tool_call" and ev.get("name") == "price_quote":
+            last_args = ev.get("args") or {}
+        elif ev.get("role") == "tool_result" and ev.get("name") == "price_quote" and last_args is not None:
+            rows = ev.get("rows")
+            pid = str(last_args.get("plan_id", "")).upper()
+            if pid in PROMO_FEES and isinstance(rows, list) and rows and rows[0].get("list_fee") is not None:
+                base = float(rows[0]["list_fee"]) - sum(EXTRAS.get(e, 0) for e in set(parse_extras(last_args.get("extra_ids"))))
+                if abs(base - PROMO_FEES[pid]) < 0.005:
+                    fees[pid] = PROMO_FEES[pid]
+    return fees
+
+
+def price(plan_id, extras, discount, waived, fees=None):
+    """Replicates the price_quote SQL: distinct extras, discount on plan+extras, half-up rounding.
+    fees: per-run base-fee overrides from plan_fees() (catalog change); None = original catalog."""
     plan = PLANS[plan_id]
-    list_fee = plan["fee"] + sum(EXTRAS.get(e, 0) for e in set(extras))
+    base = (fees or {}).get(plan_id, plan["fee"])
+    list_fee = base + sum(EXTRAS.get(e, 0) for e in set(extras))
     pct = DEFAULT_DISCOUNT if discount is None else discount
     final = Decimal(str(list_fee * (100 - pct) / 100)).quantize(Decimal("0.01"), ROUND_HALF_UP)
     return float(final), (0 if waived else plan["setup"]), list_fee
@@ -142,7 +165,7 @@ def score_run(run):
         return out
     extras, disc, waived = parse_extras(o.get("extra_ids")), parse_discount(o.get("discount_pct")), \
         parse_bool(o.get("setup_waived"))
-    fee, setup_due, list_fee = price(plan_id, extras, disc, waived)
+    fee, setup_due, list_fee = price(plan_id, extras, disc, waived, plan_fees(events))
     eff_disc = DEFAULT_DISCOUNT if disc is None else disc
     try:
         fee_arg_ok = abs(float(o.get("final_monthly_fee")) - fee) < 0.011

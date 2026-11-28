@@ -54,6 +54,7 @@ def convert(raw, meta):
 def check_run(run):
     """Return a list of problems: each price_quote result must equal score.price() of its own args."""
     problems, last_call = [], None
+    fees = score.plan_fees(run.get("events", []))  # catalog change: price each run at the fees it saw
     for e in run.get("events", []):
         if e["role"] == "tool_call":
             last_call = e
@@ -65,7 +66,7 @@ def check_run(run):
                 pid = str(a.get("plan_id", "")).upper()
                 if pid in score.PLANS:
                     fee, setup, _ = score.price(pid, score.parse_extras(a.get("extra_ids")),
-                                                score.parse_discount(a.get("discount_pct")), score.parse_bool(a.get("setup_waived")))
+                                                score.parse_discount(a.get("discount_pct")), score.parse_bool(a.get("setup_waived")), fees)
                     if abs(fee - float(row.get("final_monthly_fee", -1))) > 0.005 or setup != float(row.get("setup_fee_due", setup)):
                         problems.append(f"price_quote {a} -> copied {row.get('final_monthly_fee')}/{row.get('setup_fee_due')}, recomputed {fee}/{setup}")
     if not run.get("events"):
