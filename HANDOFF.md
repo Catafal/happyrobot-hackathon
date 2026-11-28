@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `free` (`free` / `taken`) |
-| Owner (person + session) | none. Released by the approaches session at 15:31 after the 010 rollback and the official-runs diagnosis |
-| Attempt | — (last: 015 rollback to 010; [diagnosis](experiments/000-official-008c-vs-010.md)) |
-| HappyRobot branch | — |
-| Started (Madrid) | — |
-| Current step | — |
-| Next action | Recommendation: freeze 010 (01a2228c-5236) for 16:00. Any last change must be gated on the SCORE P- specs, 2 rounds, before 15:50 |
-| Last updated (Madrid) | 2026-11-28 15:38 (013 info note added under Waiting on teammates; lock untouched) |
+| Status | `taken` (`free` / `taken`) |
+| Owner (person + session) | Jordi · Claude Code "approaches" session, taken 15:41 for 016 (agent model -> Fable), on Jordi's explicit request |
+| Attempt | 016 · 010 with the agent model switched to Fable; smoke test then deploy by 15:55 if it converses and orders |
+| HappyRobot branch | `coach-016-fable` (from development-branch) |
+| Started (Madrid) | 2026-11-28 15:41 |
+| Current step | Building |
+| Next action | Smoke run, deploy or keep 010 |
+| Last updated (Madrid) | 2026-11-28 15:41 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
