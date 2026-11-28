@@ -59,3 +59,19 @@ Rule fixed before results: 008b stays live if its 4-round total over public + ho
 | **Total** | **13,625.5** | 13,035.6 | 13,576.6 |
 
 **Decision: 008b stays live** (+589.9 vs pooled 010, +48.9 vs fresh 010g). The first generated gap (−1,227 at 2 rounds) shrank to −394 vs pooled and +12 vs fresh 010g: mostly variance. Honest reading: 008b's edge is on the public set (+771 to +945); on the unseen-like sets (holdout + generated) it is about even with 010.
+
+## BlueWave set (W-01..W-16): 008b vs 010 (14:33–14:46)
+
+New gate-only set from `coach/gen_buyers.py bluewave` ([buyers](bluewave-buyers.json)): post-13:45 catalog (FIB_600_2 49, cap 10), 12 buyers cite BlueWave's Fiber 600 + 2 lines at 45 (budgets 45–59: list fits for 6, 5% for 2, 10% for 4), 4 controls without BlueWave. Tests created on `coach-008b-ladder10-competitor` and `coach-010g-remeasure` (prompts verified character for character against the file), 2 rounds each = 64 runs ([008b launch](data/008b-launch-W.tsv), [010g launch](data/010g-launch-W.tsv), [scores](data/W-scores.csv)). `extract.py check`: 0 problems; every run matched to its launch round, no duplicates.
+
+| Set (strict EUR/round, cap 10) | 008b | 010 |
+| --- | ---: | ---: |
+| 12 BlueWave buyers | 1,881.6 | **2,822.4** |
+| 4 controls | 1,885.0 | 1,885.0 |
+| Sales / conversion | 13/32, 41% | **16/32, 50%** |
+| Avg EUR per sale | 579 | 588 |
+| Discount given when list fits (`unneeded_discount`) | 5 | 5 |
+
+**Mechanism (from tool calls, no transcripts read):** 008b's competitor line makes 45 the target, so every BlueWave sale is FIB_600_2 at 10% = 44.10 (529.2/yr), including buyers whose budget covers list (W-03 55, W-07 50, W-12 53). 010 sells the same buyers at 5% (46.55, 558.6) or list (588) and converts more (W-01, W-03, W-04, W-07). Neither version sells the buyers who need the full 10% (W-02, W-05, W-08, W-11) or W-06 (TV), and both discount some buyers whose budget covers list.
+
+**Reading:** on buyers like the post-13:45 leaderboard ones, 008b's competitor line costs about 941 EUR/round vs 010. The ladder itself is neutral on the controls.

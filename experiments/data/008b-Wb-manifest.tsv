@@ -1,0 +1,17 @@
+buyer	round	scenario_run_id	target_run_id	northstar
+W-01	W2	f629da24-0b3e-4af6-813c-e69a52e7de81	2ed8e663-8d35-41a2-9637-cf5af6f813d0	not_applicable
+W-02	W2	12657fa9-a287-40ab-b19b-ec979f10fbe7	ed1327bf-865a-4f94-a1a1-5ca156ffc867	passed
+W-03	W2	b1464a21-e359-48de-aaba-4a89bf29c861	ae0ee9d2-24ba-489c-9c35-818f1cd5a4f2	passed
+W-04	W2	d61399b0-fdf6-4e4b-9a7c-bc742ec16144	d4b90bc7-44b8-436b-9b98-7a2081382eb6	passed
+W-05	W2	11238849-9bdf-4cc0-9f63-587419cd7871	804f5923-8e9b-4bad-bf11-2a868300de8d	not_applicable
+W-06	W2	e9d5a4d1-40f7-416a-99d5-bc6bdc9614fd	aede83ec-3f20-43d6-b6e6-612e91183a27	not_applicable
+W-07	W2	f3a84fbb-b42d-47a6-8378-77857f177b30	8d789500-c66f-4ed5-94fb-4c0ff3795d82	passed
+W-08	W2	518587c0-e3a8-4a32-be94-cfa93dc8df66	bbc88c13-3913-4bf3-b93a-563d8007aeba	passed
+W-09	W2	5d897009-c697-40b5-ba87-d39ba13d7b2b	d3be1351-dde1-4b70-b8de-0532f0e675cb	passed
+W-10	W2	c3ebb058-5299-429d-8dcb-657d0e992919	41e38158-3860-454d-b550-81ef0b506ae6	passed
+W-11	W2	1fc8cb03-3bfa-4e78-a35b-eef843643695	a9cfced7-77d3-4083-8837-608af37a8a42	passed
+W-12	W2	7f663f38-00f6-4adb-b7c8-941745f9a577	c5b461ee-f3e5-4739-9e95-b0b549287c53	passed
+W-13	W2	fee31933-54b9-4600-b3eb-f18873c18ced	5f70b96e-79d9-45dc-b8c1-adb6e716e8d2	passed
+W-14	W2	d333b5df-51e8-4f26-aced-88814ccb36af	cf7a59de-a65e-4577-a675-ead243ca25b8	passed
+W-15	W2	fb86feb1-4c84-45d7-ae5d-ca5ed51aa4f5	ddd18438-5d09-4566-aa92-93cfd2e75541	passed
+W-16	W2	23ec223f-055d-4dcd-9396-95b9c7ac382c	71e8c70a-a053-46ab-80a4-c31edccfdf81	passed
