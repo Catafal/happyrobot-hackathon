@@ -248,7 +248,8 @@ def tool_events(messages):
 
 SETUP_WORDS = re.compile(r"setup|set-up|installation fee|install fee|49", re.I)
 PRICE_WORDS = re.compile(r"expensive|too much|more than i pay|cheaper|budget|can't afford|afford|36|25 euros|"
-                         r"price is|lot for|not paying", re.I)
+                         r"price is|lot for|not paying|bluewave|another (operator|company|provider)|"
+                         r"competitor|offered (me )?.{0,30}\d+|for \d+ (eur|euros|€)", re.I)  # BlueWave counts (13:45)
 
 
 def code_checks(spec, ev):

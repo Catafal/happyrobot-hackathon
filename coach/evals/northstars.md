@@ -130,6 +130,7 @@ Después vuelve a la decisión.
 
 Dos objeciones deciden la mayoría de las ventas perdidas con una oferta que ya cabía (244 de 357 pérdidas en el backtest), así que tienen respuesta exigida:
 - **Permanencia o subida del mes 13** (tras un descuento): decir los tres hechos de las fuentes en el mismo turno (precio fijo 12 meses, precio de lista desde el mes 13, sin otros cargos) y pedir la decisión. Si hay una combinación a precio de lista que cabe, ofrecerla (EV-14). En las runs que venden, "sin otros cargos" aparece en el 54% de estas respuestas, frente al 22% de las que pierden.
+- **Una oferta de la competencia** (BlueWave: Fiber 600 con 2 líneas a 45 €, desde las 13:45): tratarla como el número del cliente. Responder con la cifra concreta de Nimbus que la iguala o mejora dentro de las reglas (FIB_600_2 al 10% = 44,10 €, o FIB_600_1 + LINE_30 a 50 € de lista sin permanencia si cabe en su presupuesto) y pedir la decisión. Si nada legal la iguala (B-03: presupuesto 44 €), decirlo con honestidad y no forzar la venta.
 - **Un dato que no consta** (canales de fútbol, latencia, router, subida simétrica): decir lo que sí consta y que no hay permanencia sin descuento, ofrecer que le llamen con el dato si lo pide, y pedir la decisión. Es la NS1 de `main` (tarea 007).
 
 **Falla si:**
@@ -235,6 +236,21 @@ Evidencia aún pequeña: 19 runs, convierte un 67% si re-cotiza a lista frente a
 
 ---
 
+## Gate de estructura del workflow (regla de la organización, 13:45)
+
+Desde las 13:45 se puede cambiar el workflow de Pablo (tools nuevos, nodos de código, lógica extra), con cuatro condiciones. Si se rompe alguna, la organización puede no puntuar al agente o contar la venta como 0. Se comprueban con `get_workflows` (`branch_id`) sobre la rama candidata **antes de cualquier PR o deploy**. Cualquier fallo es **fallo duro** y bloquea el deploy, igual que EV-12.
+
+| ID | Condición | Cómo se comprueba | Falla si |
+|---|---|---|---|
+| WF-1 | Camino principal intacto: web call → agente de ventas → su prompt | los tres nodos existen y encadenados (`Web call` → `Nimbus sales agent` → `Prompt`) | hay algún nodo entre el web call y el agente, o el agente cuelga de otro sitio. Lo nuevo va como tool del agente o detrás de sus tools |
+| WF-2 | `get_catalog`, `price_quote` y `create_order` con el mismo nombre y parámetros, y **un solo** `create_order` | nodos tool hijos del prompt; parámetros iguales a `development-branch` (`get_node_schema`) | se renombra uno, cambia un parámetro, o hay dos tools `create_order` |
+| WF-3 | La venta solo cuenta por `create_order`, al precio de `price_quote` | EV-12 sobre las runs de la rama | cualquier otro camino escribe pedidos, o el pedido no es el último precio cotizado |
+| WF-4 | Sin servicios externos | ningún nodo webhook, HTTP o API externa en el workflow | aparece cualquiera |
+
+Además: **probar en rama**, comprobar que la puntuación sigue funcionando a través del web call (las runs de la rama tienen nota oficial y `create_order` legible por `score.py`) y **anotar cada cambio en `CHANGELOG.md`**.
+
+Estado comprobado el 28/11 a las 14:55: `development-branch` tiene 9 nodos (`Web call` → `Nimbus sales agent` → `Prompt` → `get_catalog`/`price_quote`/`create_order` → 3 acciones Twin). Cumple WF-1, WF-2 y WF-4.
+
 ## Impacto en conversión (backtest, 28/11)
 
 `python3 -I coach/evals/backtest.py --data DIR` puntúa los EV de código, más tres aproximaciones de texto (`p`) de los EV de LLM, sobre las runs ya extraídas del loop principal (`experiments/data/*.jsonl` de `main` a las 14:35: 764 runs, 692 vendibles, conversión 48,4%). Resultado en `backtest.md`.
@@ -276,4 +292,4 @@ EV-01 y EV-08 fallan en el 100% de las runs juzgadas por el mensaje inicial fijo
 1. **Calcular el valor de cada run** con la regla oficial (Northstar oficial + `create_order`) y el oráculo de precio (`score.py`; cada run se valora con los precios que vio en sus `price_quote`).
 2. **Puntuar los EV de cada run** y agregarlos por versión como % de fallos por criterio.
 3. **Diagnosticar** empezando por el EV que más ventas o € explica en las runs perdidas, no por el test concreto. Orden medido: EV-13 → EV-03 → oferta que cabe sin pedido (EV-07 permanencia y datos que no constan, EV-14, EV-04) → EV-09. EV-11 no mueve la conversión.
-4. **Fallos duros, que bloquean el deploy:** EV-10 (pedido a quien no necesita nada), EV-12 (incluidos los extras repetidos), y en EV-04 cualquier descuento por encima del tope vigente (`--max-discount 10` para runs posteriores a las ~13:45 del 28/11).
+4. **Fallos duros, que bloquean el deploy:** WF-1 a WF-4 (estructura del workflow), EV-10 (pedido a quien no necesita nada), EV-12 (incluidos los extras repetidos), y en EV-04 cualquier descuento por encima del tope vigente (`--max-discount 10` para runs posteriores a las ~13:45 del 28/11).
