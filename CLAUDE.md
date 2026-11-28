@@ -31,6 +31,7 @@ Read the [experiment index and guide](experiments/README.md) before running or r
 - **Potential improvements.** Log evidence-backed hypotheses in the index backlog with affected buyers and an existing win or rule to protect. Check for an existing attempt before starting the same change.
 - **Attempts.** Copy the [template](experiments/TEMPLATE.md) to a numbered file in `experiments/` for each change. Record the exact edit, reference and candidate commits, buyer-level evidence, and decision, including screens that end in a discard and incomplete comparisons. Update the index with the outcome.
 - **EUR results.** Record the attempt's estimated valid sales delta versus its reference commit, and overall uplift versus the original baseline when the buyers and repetitions match. Label screen and full-set results separately.
+- **Scoreboard.** Update [SCOREBOARD.md](SCOREBOARD.md) with each decision and its matched EUR result. After a deployment, update the live commit from HappyRobot. Add a public leaderboard observation only from a displayed score, with its observation time and source.
 
 ## Rules for the coach
 - Never invent prices: the agent must quote with `price_quote`.

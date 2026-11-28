@@ -1,0 +1,24 @@
+# Team 1 scoreboard
+
+## Development deployment
+
+The last recorded live version is **v1 · starting Pablo**, commit `01a21e91-2a7a-789b-8233-4a53f86c92a4`. The [v2 decision](CHANGELOG.md#v2--1053--rolled-back-never-deployed) records v1 remaining live at 10:53 Madrid time.
+
+## Internal results
+
+Estimated valid simulated sales in EUR. Each row states the test set and repetitions. Compare rows with matched buyers and repetitions using the [scoring guide](experiments/README.md#comparing-simulated-sales-value).
+
+| Version | Decision | Test coverage | Estimated EUR per round | Delta vs. reference | Uplift vs. starting agent | Evidence |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| v1 · Starting Pablo | Original baseline, live at last check | 20 public buyers × 2 | €5,321.80 | — | €0.00 | [Baseline runs](CHANGELOG.md#v1--1036--starting-agent-baseline) |
+| v2 · Nimbus facts and policy | Discarded | 20 public buyers × 2 | €5,484.00 | ≈ +€162 | ≈ +€162 | [Comparison and regressions](CHANGELOG.md#v2--1053--rolled-back-never-deployed) |
+
+Add each candidate's decision and link its evidence. Label incomplete or screen-only results and use fresh-buyer rows when available. Update the deployment entry from HappyRobot after verifying a new live commit.
+
+## Public leaderboard observations
+
+Record the displayed score and rank once the scoreboard refreshes after a deployment. If it shows a scored commit or refresh time, capture it here. The public board uses deployed development and refreshes about every 15 minutes. Finalist selection uses uplift on the organizers' unseen buyers. [Official scoring rules](README.md#7-how-youre-scored)
+
+| Observed at (Madrid) | Displayed team rank | Displayed EUR | Scored commit or refresh time, if shown | Observation source |
+| --- | ---: | ---: | --- | --- |
+| Pending first observation | — | — | — | — |
