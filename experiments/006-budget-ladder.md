@@ -104,3 +104,8 @@ Reference: live 002 public runs (4 rounds, `data/002-{a,b}.jsonl`). Candidate: 0
 - **Measurement · funnel output misread once.** `coach/funnel.py` prints the *first failed stage* per run, so a run listed as `fit_quoted` means it did *not* reach a fit. I first read it the other way (live cohort "fit 20/20") before recomputing with `funnel.stages()` (13/20). The script's header doesn't say this.
 - **Coordination · worked as designed.** The branch was registered before the first write, evidence pushed at each phase, and 005 and 006 screened in parallel without the lock (rule 10). One push was rejected by a concurrent push and rebased cleanly. The new 2-round rule (004 retro) was applied, and the result was not chased.
 - **Rules · the working-commit note held.** Runs reported working id 01a221f6-df09 and nobody flagged a false mismatch. Edit 2 from the 004 retro paid off.
+
+### Proposed CLAUDE.md / skill edits (most severe first)
+1. **Script-based extraction.** Applied 13:20: `coach/extract.py` (convert + price-integrity check) and the `coach/EXTRACT.md` update, with tests in `tests/test_extract.py`. A retroactive audit of all 006 and 002 JSONL found 0 problems, so the hand-retyped 006 batch carries no price or argument typos.
+2. **A diagnosis buyer set (D-)** of buyers below list price, separate from the G- gate set, so cohorts missing from the public 20 can be diagnosed without breaking the gate-only rule. Not applied.
+3. **Document in `coach/funnel.py`** that the per-run lines show the first *failed* stage. Not applied.
