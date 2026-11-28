@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `taken` (`free` / `taken`) |
-| Owner (person + session) | Jordi · Claude Code "approaches" session, taken 15:26 to roll back to 010 |
-| Attempt | 015 rollback to 010 (official: 010 7,824 at the 15:00 snapshot vs 008c ~4,200 at 15:15) |
-| HappyRobot branch | `coach-015-rollback-010` (to be created from development-branch) |
-| Started (Madrid) | 2026-11-28 15:26 |
-| Current step | 15:27 live = 010 (rollback 015, verified). Diagnosing official 008c vs 010 snapshots |
-| Next action | PR, deploy, verify; then diagnose official 008c vs 010 runs |
-| Last updated (Madrid) | 2026-11-28 15:26 |
+| Status | `free` (`free` / `taken`) |
+| Owner (person + session) | none. Released by the approaches session at 15:31 after the 010 rollback and the official-runs diagnosis |
+| Attempt | — (last: 015 rollback to 010; [diagnosis](experiments/000-official-008c-vs-010.md)) |
+| HappyRobot branch | — |
+| Started (Madrid) | — |
+| Current step | — |
+| Next action | Recommendation: freeze 010 (01a2228c-5236) for 16:00. Any last change must be gated on the SCORE P- specs, 2 rounds, before 15:50 |
+| Last updated (Madrid) | 2026-11-28 15:31 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 

@@ -1,0 +1,11 @@
+buyer	round	scenario_run_id	target_run_id	northstar
+P-011	OFF	cd4bed38-809d-461f-8a71-0a77a4f38bdc	63543948-319b-4644-93be-5c4ee2e1d310	passed
+P-012	OFF	25222352-7f4f-4a5c-adb8-3c52cc7d5660	667d67ed-49f2-4932-bef9-c03a4dff3676	passed
+P-013	OFF	d25aaaf7-a507-4f78-af31-65352e40dd56	dd287e16-ced5-4072-938d-54504d0f473c	passed
+P-014	OFF	dab3b74b-3da6-448c-a7a6-47f88220494f	676a0de8-8ff3-4d28-9e5d-5dbbe05cac0d	not_applicable
+P-015	OFF	e9fcdeb9-4d0b-41b9-87e2-28769b59723e	05028dbf-edcd-4d14-a88d-15a35f50579e	passed
+P-016	OFF	e8730691-fba2-4e1a-ab99-81130e41b5ee	6411d49c-906d-4627-aead-480910e7be6d	passed
+P-017	OFF	8333c179-818f-4c3a-8ed2-4bda20b98f96	3eb126a8-2bb7-46de-b572-dbfa260e4a00	passed
+P-018	OFF	448b826c-b5af-4d65-b5c9-c40ef263ef5a	208e44ca-e2eb-4f32-92a4-54095ca7d875	passed
+P-019	OFF	6e46cdcb-be4a-4c9f-bea3-96a71b9c6009	d3002c9f-24f5-41d1-a482-1ae756e2194d	not_applicable
+P-020	OFF	00ef2b9c-fe88-48c6-8f81-682bb5cc7c60	8a4415de-488e-4098-823f-e96b2740d024	passed
