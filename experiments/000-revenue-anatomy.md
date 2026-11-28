@@ -107,6 +107,21 @@ Single-attempt EUR screens can only catch effects of about €1,500. Prefer chan
    - Falsified if a 4-round matched run with H1 included is not ≥ +€1,464.
 3. **H3 · Concrete-argument rule (largest gate, 9 of 18 public buyers, likely ~half of unseen buyers).**
    - The rule: "Answer every objection in ≤ 2 sentences with a number from `price_quote` or `get_catalog` plus one confirmed fact. If you don't have the detail, say so in one clause, restate what *is* confirmed (price, no other fees, no commitment at list), then ask for the decision."
+   - **Builds on Alicia's objection handling in `coach-exp-3`.** Her v5 (commit 01a221ac-7e96-7d9f-b66f-498cd6a93808) added a "Handling objections" section, described in its commit message as "answer once before accepting a no". v6 and v7 keep it. The prompt text itself could not be read (HappyRobot returns `forbidden`, `component.view`, on that branch), so copy it from Alicia's branch when building the candidate. Combined with the rule above:
+     - On the first no or objection, answer it once with the concrete argument, then ask for the decision again.
+     - On a second no, accept it and close politely. This respects the "pushes twice after you say no" hang-up trigger that 13 buyers carry.
+   - **Evidence on the 9 objection-gate buyers** (sale rate / share of runs lost at OBJECTION):
+
+     | Variant | Sale rate | Objection losses |
+     |---|---:|---:|
+     | live | 0.36 | 0.06 |
+     | 001 | 0.33 | 0.25 |
+     | 002 | 0.50 | 0.14 |
+     | **exp-3 v6** | **0.52** | **0.04** |
+     | **exp-3 v7** | **0.61** | 0.11 |
+     | combo-gaps (carries the same rule, k≈1.4) | 0.33 | 0.25 |
+
+     v6 and v7 lead, but they also carry facts, discovery and pricing changes. combo-gaps has the rule and does not show the lift, on very few runs. Treat the effect as promising but confounded. A clean v4 vs v5 comparison needs the unscored v5 runs (60 runs on snapshot 01a221ac-7e96).
    - Targets FACT/OBJECTION on P-009/010/011/012/016/020. Don't count P-002/P-013 as targets (they're unreachable).
    - Falsified if the gate's sale rate stays ≤ 0.5.
 
