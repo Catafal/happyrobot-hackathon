@@ -89,3 +89,5 @@ New gate-only set from `coach/gen_buyers.py bluewave` ([buyers](bluewave-buyers.
 | P-004 / P-007 / P-017 | 2/2, sells, 2/2 | | |
 
 **Decision: deployed** (fast-lane PASS vs live 010, and the condition Jordi set at 14:48: beat 010 on both W and public + holdout). Rebased as `coach-008c-release` (01a2227c-070a, commit 01a2227c-0813, Prompt = 008c) -> PR #6 -> merge commit 01a2227c-a5a2-78e4-9c75-c15838622610, "Deployment 8622610".
+
+**Complete screen (15:15).** Public round C1 finished after the deploy: 008c public over 2 full rounds = **6,460.3** EUR/round (11.0 sales/round), counting P-007 C1 as 0 because HappyRobot had not graded it yet (create_order FIB_600_2 at 49 after an explicit yes; 6,754.3 if it passes). Still above 010 (5,572.3 pooled / 5,746.3 fresh). Holdout 1,320.0, BlueWave 5,002.9 unchanged. [Scores](data/008c-scores.csv), [summary](data/008c-summary.md). Decision unchanged.

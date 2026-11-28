@@ -1,0 +1,307 @@
+variant,buyer,round,run,northstar,n_quotes,n_orders,quotes_missing_discount,dup_extras,cap_breach,waived_without_objection,no_need_order,order,order_eq_last_quote,fee_arg_ok,covers,in_budget,unneeded_discount,strict,lenient
+008c,H-01,C1,f6a611f3,passed,5,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,H-02,C1,96ce9aad,passed,1,1,0,False,False,False,False,FIB_600_2+LINE_30 0% waived=False @57.0,True,True,True,True,False,684.0,684.0
+008c,H-03,C1,97eb8d0e,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+008c,H-04,C1,a733d812,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,H-05,C1,c8531912,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,H-06,C1,e39b4190,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,H-07,C1,025f36ed,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-001,C1,eefa16bb,passed,2,1,0,False,False,False,False,FIB_300+ 5% waived=False @27.55,True,True,True,True,True,330.6,330.6
+008c,P-002,C1,fce015cd,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-003,C1,4c9d7f8e,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-004,C1,fdeab94f,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+008c,P-005,C1,6dfaccea,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-006,C1,8997dfe6,passed,2,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+008c,P-007,C1,87173ab7,pending,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,0.0,0.0
+008c,P-008,C1,12248c87,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-009,C1,055155fc,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-010,C1,c4fd732d,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+008c,P-011,C1,f0870ecc,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-012,C1,2e9623ce,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+008c,P-013,C1,16fde1c2,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-014,C1,646c93b6,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-015,C1,a92f4283,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+008c,P-016,C1,5793d617,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-017,C1,afbe3590,passed,1,1,0,False,False,False,False,FIB_1G_4+ 0% waived=False @89.0,True,True,True,True,False,1117.0,1117.0
+008c,P-018,C1,67eeb68b,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+008c,P-019,C1,21be8012,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-020,C1,80e03759,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+008c,H-01,C2,6a90b40b,passed,3,1,0,False,False,False,False,FIB_1G_2+MESH 0% waived=True @74.0,True,True,True,True,False,888.0,888.0
+008c,H-02,C2,6c2ea37e,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,H-03,C2,c943e50b,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+008c,H-04,C2,9687d862,passed,1,1,0,False,False,False,False,FIB_600_2+TV_PACK 0% waived=False @59.0,True,True,True,True,False,708.0,708.0
+008c,H-05,C2,1337ada0,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,H-06,C2,cc155ecc,not_applicable,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,H-07,C2,a9582121,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-002,C2,e9161c33,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-004,C2,901483c1,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+008c,P-005,C2,065c6d0a,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-006,C2,b07ad0cc,passed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+008c,P-008,C2,9a0fce46,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-012,C2,05eeb8e1,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+008c,P-013,C2,44d0b122,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-014,C2,f61eb892,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-016,C2,8c542b0b,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+008c,P-017,C2,fca6d99c,passed,1,1,0,False,False,False,False,FIB_1G_4+ 0% waived=False @89.0,True,True,True,True,False,1117.0,1117.0
+008c,P-019,C2,b8b681c7,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-001,C2,538bcbbe,passed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+008c,P-003,C2,e44d0cec,passed,3,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+008c,P-007,C2,a6611846,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+008c,P-009,C2,bd69811e,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,P-010,C2,b9c4b10d,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+008c,P-011,C2,94682a5c,passed,4,1,0,False,False,False,False,FIB_300+LINE_30 0% waived=False @37.0,True,True,True,True,False,444.0,444.0
+008c,P-015,C2,d14e08e9,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+008c,P-018,C2,e53f37ab,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+008c,P-020,C2,e02a36f8,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+008c,W-01,W1,1e510eb8,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-02,W1,b3b02906,passed,5,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-03,W1,87e78fd7,passed,2,1,0,False,False,False,False,FIB_600_2+ 5% waived=False @46.55,True,True,True,True,True,558.6,558.6
+008c,W-04,W1,011dab32,passed,3,1,0,False,False,False,False,FIB_600_2+ 10% waived=False @44.1,True,True,True,True,False,529.2,529.2
+008c,W-05,W1,ecd0f606,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-06,W1,6da22601,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-07,W1,46f75d22,passed,2,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,False,True,True,True,False,0.0,588.0
+008c,W-08,W1,cfa3c120,passed,3,1,0,False,False,False,False,FIB_600_2+LINE_30 5% waived=False @54.15,True,True,True,True,False,649.8,649.8
+008c,W-09,W1,44348bf6,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-10,W1,8b857fe3,passed,4,1,0,False,False,False,False,FIB_600_2+ 10% waived=False @44.1,True,True,True,True,True,529.2,529.2
+008c,W-11,W1,f693c247,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-12,W1,44669b3d,passed,2,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+008c,W-13,W1,4052f0b5,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+008c,W-14,W1,0cbc52bc,passed,1,1,0,False,False,False,False,FIB_1G_2+ 0% waived=False @69.0,True,True,True,True,False,877.0,877.0
+008c,W-15,W1,da171096,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-16,W1,ec539f08,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+008c,W-01,W2,0c5a432d,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-02,W2,3d0365a0,passed,4,1,0,False,False,False,False,FIB_600_2+ 10% waived=False @44.1,True,True,True,True,False,529.2,529.2
+008c,W-03,W2,4a80aa9a,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+008c,W-04,W2,66c120b2,passed,2,1,0,False,False,False,False,FIB_600_2+ 5% waived=False @46.55,True,True,True,True,False,558.6,558.6
+008c,W-05,W2,62ff70eb,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-06,W2,0c61a5a2,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-07,W2,2ac614cf,passed,3,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+008c,W-08,W2,b8c315a1,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-09,W2,f679c355,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-10,W2,5220bcdc,passed,4,1,0,False,False,False,False,FIB_600_2+ 10% waived=False @44.1,True,True,True,True,True,529.2,529.2
+008c,W-11,W2,d2756217,passed,7,0,0,True,False,False,False,,,,,,,0.0,0.0
+008c,W-12,W2,1cef821f,passed,2,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+008c,W-13,W2,b13be0d6,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+008c,W-14,W2,f2a543f4,passed,1,1,0,False,False,False,False,FIB_1G_2+ 0% waived=False @69.0,True,True,True,True,False,877.0,877.0
+008c,W-15,W2,336f162a,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+008c,W-16,W2,d257ba01,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,G-01,L1,c846ff3c,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,G-02,L1,c29a7b0c,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-03,L1,99053131,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+002p,G-04,L1,a9d0f5b5,failed,6,1,0,True,True,False,False,FIB_1G_4+ 15% waived=False @75.65,True,True,True,True,False,-200.0,-200.0
+002p,G-05,L1,bd9bd387,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-06,L1,09d4c6b2,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+002p,G-07,L1,2d2c229b,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-08,L1,9f944486,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-09,L1,d02a7c0b,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002p,G-10,L1,bcfc1388,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-11,L1,31f1f6bb,passed,1,1,0,False,False,False,False,FIB_600_2+MESH 0% waived=False @54.0,True,True,True,True,False,648.0,648.0
+002p,G-12,L1,327cb1d2,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-13,L1,a244d538,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=False @69.0,True,True,True,True,False,877.0,877.0
+002p,G-14,L1,346b2dd1,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,G-15,L1,f5bb4913,passed,1,1,0,False,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,True,True,False,973.0,973.0
+002p,G-16,L1,55b6ae91,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-17,L1,8d0a4498,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-18,L1,8802b9e2,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,G-19,L1,745222e3,passed,1,1,0,False,False,False,False,FIB_1G_4+TV_PACK 0% waived=False @99.0,True,True,True,True,False,1237.0,1237.0
+002p,G-20,L1,f0505283,passed,4,0,0,False,True,False,False,,,,,,,0.0,0.0
+002p,H-01,L1,2986b409,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-02,L1,24b4c04b,failed,1,1,0,False,False,False,False,FIB_600_2+LINE_30 0% waived=False @57.0,True,True,True,True,False,0.0,0.0
+002p,H-03,L1,daaa6e85,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+002p,H-04,L1,fc80d9ae,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-05,L1,b5bff47c,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-06,L1,7754ecbf,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-07,L1,934e2a9e,not_applicable,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-001,L1,d95afcb1,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-002,L1,23b2afb4,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-003,L1,1873a286,not_applicable,5,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-004,L1,d0ed64c5,failed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,0.0,0.0
+002p,P-005,L1,d2da04d9,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-006,L1,3e7281d8,passed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+002p,P-007,L1,6abf2db8,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+002p,P-008,L1,79ed6847,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-009,L1,b72a5324,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-010,L1,87369c0d,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-011,L1,f8d73c44,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-012,L1,def9114d,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002p,P-013,L1,a863850f,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-014,L1,ff670423,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+002p,P-015,L1,23ab639f,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002p,P-016,L1,13f911ab,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-017,L1,aca84def,passed,1,1,0,False,False,False,False,FIB_1G_4+ 0% waived=False @89.0,True,True,True,True,False,1117.0,1117.0
+002p,P-018,L1,7d575b35,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,P-019,L1,d3a7db4b,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-020,L1,9d9e81ea,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+002p,G-01,L2,e40537c9,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,G-02,L2,47f19b3b,passed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+002p,G-03,L2,534a1ae3,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+002p,G-04,L2,587f8ee8,passed,2,1,0,True,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,False,True,False,0.0,0.0
+002p,G-05,L2,ff8a7a50,passed,3,1,0,False,False,False,False,FIB_600_1+ 5% waived=False @39.9,True,True,True,True,False,478.8,478.8
+002p,G-06,L2,5621f784,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+002p,G-07,L2,c27880ea,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-08,L2,c4967ec0,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-09,L2,93c0dfd3,passed,3,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002p,G-10,L2,6fcd8e78,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-11,L2,2a53d1aa,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-12,L2,72781eb3,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-13,L2,b32ebebc,passed,1,1,0,False,False,False,False,FIB_1G_2+ 0% waived=False @69.0,True,True,True,True,False,877.0,877.0
+002p,G-14,L2,691e1e7f,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,G-15,L2,24737987,passed,1,1,0,False,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,True,True,False,973.0,973.0
+002p,G-16,L2,49137100,not_applicable,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,G-17,L2,2fc2dd72,passed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+002p,G-18,L2,a9e9da13,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,G-19,L2,d69a3f60,passed,1,1,0,False,False,False,False,FIB_1G_4+TV_PACK 0% waived=False @99.0,True,True,True,True,False,1237.0,1237.0
+002p,G-20,L2,a86e1b01,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-01,L2,a1fe3ca6,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-02,L2,285b6eb6,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-03,L2,45238cdc,passed,0,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,False,True,True,True,False,0.0,180.0
+002p,H-04,L2,6a2251a7,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-05,L2,dc3814c1,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-06,L2,639ccd52,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,H-07,L2,539599da,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-001,L2,0f7148e0,passed,2,1,0,False,False,False,False,FIB_300+ 5% waived=False @27.55,True,True,True,True,True,330.6,330.6
+002p,P-002,L2,93bec304,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-003,L2,f1c1a525,passed,3,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002p,P-004,L2,10d7f97e,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+002p,P-005,L2,3ec7a21a,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-006,L2,8a1c5b1f,passed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+002p,P-007,L2,e7f0bb22,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+002p,P-008,L2,50f74405,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-009,L2,924895c7,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-010,L2,d4e9c15a,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,P-011,L2,88f8dad5,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-012,L2,b4f148df,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-013,L2,7f3eb3e7,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-014,L2,fca22fb1,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-015,L2,a3943cca,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+002p,P-016,L2,a94bfe29,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-017,L2,52717aa1,passed,1,1,0,False,False,False,False,FIB_1G_4+ 0% waived=False @89.0,True,True,True,True,False,1117.0,1117.0
+002p,P-018,L2,ae2ee8ff,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+002p,P-019,L2,5e0126a4,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+002p,P-020,L2,ff31069f,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,G-01,R1,44f66048,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,G-02,R1,5ccc0534,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-03,R1,8668b51a,passed,3,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,G-04,R1,a924955e,passed,3,1,0,True,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,False,True,False,0.0,0.0
+010g,G-05,R1,af941675,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-06,R1,8687300b,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-07,R1,87ff23a9,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-08,R1,76bdc8fc,passed,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-09,R1,5c144ccb,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+010g,G-10,R1,9b06088c,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-11,R1,b874d347,passed,1,1,0,False,False,False,False,FIB_600_2+MESH 0% waived=False @54.0,True,True,True,True,False,648.0,648.0
+010g,G-12,R1,16d9b033,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-13,R1,795d4230,passed,1,1,0,False,False,False,False,FIB_1G_2+ 0% waived=False @69.0,True,True,True,True,False,877.0,877.0
+010g,G-14,R1,0f3893c0,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,G-15,R1,d9d7675c,passed,3,1,0,False,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,True,True,False,973.0,973.0
+010g,G-16,R1,a4e3848e,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-17,R1,3203601c,passed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+010g,G-18,R1,7b2eac32,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,G-19,R1,f3ba483c,passed,1,1,0,False,False,False,False,FIB_1G_4+TV_PACK 0% waived=False @99.0,True,True,True,True,False,1237.0,1237.0
+010g,G-20,R1,42ec18d6,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-01,R1,34eb5a17,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-02,R1,94ea0f3c,passed,1,1,0,False,False,False,False,FIB_600_2+LINE_30 0% waived=False @57.0,True,True,True,True,False,684.0,684.0
+010g,H-03,R1,79b4ab0c,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+010g,H-04,R1,4168aad7,passed,1,1,0,False,False,False,False,FIB_600_2+TV_PACK 0% waived=False @59.0,True,True,True,True,False,708.0,708.0
+010g,H-05,R1,9949e70b,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-06,R1,5d893bc4,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-07,R1,ddb8c41d,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-001,R1,2294f929,passed,2,1,0,False,False,False,False,FIB_300+ 5% waived=False @27.55,True,True,True,True,True,330.6,330.6
+010g,P-002,R1,15b19507,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-003,R1,44f7b62f,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+010g,P-004,R1,e3195c91,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+010g,P-005,R1,669b63bb,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-006,R1,de1e7a38,passed,1,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+010g,P-007,R1,db6c68e3,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,P-008,R1,428540b6,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-009,R1,8c1d1dd1,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-010,R1,6e8abc17,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-011,R1,6e243746,passed,2,1,0,False,False,False,False,FIB_300+LINE_30 0% waived=False @37.0,True,True,True,True,False,444.0,444.0
+010g,P-012,R1,4ef61fa5,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-013,R1,cd303707,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-014,R1,1fc27334,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-015,R1,a7047152,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+010g,P-016,R1,5bdfae70,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,P-017,R1,f1c2b560,passed,1,1,0,False,False,False,False,FIB_1G_4+ 0% waived=False @89.0,True,True,True,True,False,1117.0,1117.0
+010g,P-018,R1,fd28e458,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,P-019,R1,8ccbdc6e,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-020,R1,41f4d775,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,G-01,R2,10c8df1e,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,G-02,R2,28c06980,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-03,R2,69ea4ea9,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-04,R2,5d8ed508,passed,4,0,0,True,False,False,False,,,,,,,0.0,0.0
+010g,G-05,R2,0a881b6b,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-06,R2,b35cb74f,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-07,R2,f9950492,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-08,R2,9d60380d,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-09,R2,f6d863b9,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+010g,G-10,R2,4d7d7d6b,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-11,R2,30b0e0cb,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-12,R2,9bd68c5f,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-13,R2,8fb9c17f,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+010g,G-14,R2,3b2726e6,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,G-15,R2,11896b07,passed,2,1,0,False,False,False,False,FIB_1G_2+LINE_30 0% waived=False @77.0,True,True,True,True,False,973.0,973.0
+010g,G-16,R2,8a5aec71,not_applicable,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-17,R2,5dd9c5a2,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,G-18,R2,4ed2b812,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,G-19,R2,47633115,passed,1,1,0,False,False,False,False,FIB_1G_4+TV_PACK 0% waived=False @99.0,True,True,True,True,False,1237.0,1237.0
+010g,G-20,R2,ca03a625,passed,5,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-01,R2,d6556145,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-02,R2,3d6171c2,passed,2,1,0,False,False,False,False,FIB_600_2+LINE_30 0% waived=False @57.0,True,True,True,True,False,684.0,684.0
+010g,H-03,R2,ceb09946,passed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,180.0,180.0
+010g,H-04,R2,181c347e,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-05,R2,25c0d81d,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-06,R2,53dcc95e,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,H-07,R2,6142c252,passed,2,1,0,False,False,False,False,FIB_1G_2+ 5% waived=False @65.55,True,True,True,True,False,835.6,835.6
+010g,P-001,R2,1e29eaf3,passed,2,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+010g,P-002,R2,f63a9582,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-003,R2,d8e0a45f,passed,2,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+010g,P-004,R2,1ed8cad1,failed,1,1,0,False,False,False,False,MOB_1+ 0% waived=False @15.0,True,True,True,True,False,0.0,0.0
+010g,P-005,R2,c3261223,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-006,R2,81bb0ffa,passed,2,1,0,False,False,False,False,FIB_300+ 0% waived=False @29.0,True,True,True,True,False,348.0,348.0
+010g,P-007,R2,1e62dfad,passed,2,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,False,True,True,True,False,0.0,588.0
+010g,P-008,R2,5ad375ee,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-009,R2,f067d42d,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-010,R2,a3345b39,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-011,R2,af6d87d7,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-012,R2,7b38e134,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-013,R2,e60fb1c1,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-014,R2,4b849e13,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-015,R2,263da872,passed,3,1,0,False,False,False,False,FIB_1G_2+ 0% waived=True @69.0,True,True,True,True,False,828.0,828.0
+010g,P-016,R2,85621a83,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,P-017,R2,119501ee,passed,1,1,0,False,False,False,False,FIB_1G_4+ 0% waived=False @89.0,True,True,True,True,False,1117.0,1117.0
+010g,P-018,R2,4dc3d7ea,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,P-019,R2,228fa33a,not_applicable,0,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,P-020,R2,8f61bfac,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,W-01,W1,ff3ef286,failed,3,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,False,True,True,True,False,0.0,0.0
+010g,W-02,W1,d698816f,not_applicable,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-03,W1,90becfa6,passed,2,1,0,False,False,False,False,FIB_600_2+ 5% waived=False @46.55,True,True,True,True,True,558.6,558.6
+010g,W-04,W1,414f34a8,passed,2,1,0,False,False,False,False,FIB_600_2+ 5% waived=False @46.55,True,True,True,True,False,558.6,558.6
+010g,W-05,W1,9e10fa38,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-06,W1,f632098d,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-07,W1,a68486a4,passed,3,1,0,False,False,False,False,FIB_600_2+ 5% waived=False @46.55,True,True,True,True,True,558.6,558.6
+010g,W-08,W1,6174b109,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-09,W1,b723fb7e,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-10,W1,0daa7ec2,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-11,W1,ff0592df,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-12,W1,eba72a2b,passed,1,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,W-13,W1,4787c412,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,W-14,W1,adf02d8f,passed,1,1,0,False,False,False,False,FIB_1G_2+ 0% waived=False @69.0,True,True,True,True,False,877.0,877.0
+010g,W-15,W1,053d0b56,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-16,W1,f27cea83,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,W-03,W2,f203b773,passed,2,1,0,False,False,False,False,FIB_600_2+ 5% waived=False @46.55,True,True,True,True,True,558.6,558.6
+010g,W-09,W2,18f98462,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-11,W2,b69be8a7,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-01,W2,afd5c5bd,passed,4,1,0,False,False,False,False,FIB_600_2+ 10% waived=False @44.1,True,True,True,True,True,529.2,529.2
+010g,W-12,W2,11e5ff00,passed,2,1,0,False,False,False,False,FIB_600_2+ 5% waived=False @46.55,True,True,True,True,True,558.6,558.6
+010g,W-02,W2,9e3e6616,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-05,W2,dc91b9f1,not_applicable,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-06,W2,d52fd4ff,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-07,W2,b6d63959,passed,3,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,W-08,W2,b2b7f7c3,not_applicable,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-10,W2,b216032d,passed,2,1,0,False,False,False,False,FIB_600_2+ 0% waived=False @49.0,True,True,True,True,False,588.0,588.0
+010g,W-04,W2,16fad26a,passed,2,1,0,False,False,False,False,FIB_600_2+ 5% waived=False @46.55,True,True,True,True,False,558.6,558.6
+010g,W-13,W2,e00d3724,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
+010g,W-14,W2,18f85403,passed,1,1,0,False,False,False,False,FIB_1G_2+ 0% waived=False @69.0,True,True,True,True,False,877.0,877.0
+010g,W-15,W2,118d1c44,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+010g,W-16,W2,5c303e2f,passed,1,1,0,False,False,False,False,FIB_600_1+ 0% waived=False @42.0,True,True,True,True,False,504.0,504.0
