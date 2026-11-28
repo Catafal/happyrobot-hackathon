@@ -10,12 +10,12 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | --- | --- |
 | Status | `taken` (`free` / `taken`) |
 | Owner (person + session) | Jordi · Claude Code conversion-funnel session, taken on Jordi's request at 12:43 (005 parked by the loop-1 session) |
-| Attempt | 006 · budget-ladder, input [000-conversion-funnel](experiments/000-conversion-funnel.md), plan [.claude/tasks/006-budget-ladder.md](.claude/tasks/006-budget-ladder.md) |
-| HappyRobot branch | `coach-006-budget-ladder`, to be forked from `coach-genholdout` (branch id 01a221df-ea87-7c4e-9665-277f68e563be, commit 01a221df-ea97-7af8-a6eb-9c4ecfd33093 = live 002 + 20 generated tests) |
+| Attempt | 006 · budget-ladder. **Built by the revenue-anatomy session** (plan [.claude/tasks/006-fit-budget-ladder.md](.claude/tasks/006-fit-budget-ladder.md)); this session's duplicate plan [006-budget-ladder.md](.claude/tasks/006-budget-ladder.md) is superseded |
+| HappyRobot branch | `coach-006-budget-ladder` (branch id 01a221f6-5732-74cc-bc20-1ac1120c22b9), commit 01a221f6-5737-7459-91aa-e407a54dba8e, parent `coach-genholdout` 01a221df-ea97 |
 | Started (Madrid) | 2026-11-28 12:43 |
-| Current step | Taking the lock; next: fork, prompt edit, commit |
-| Next action | 2-round screen × 47 tests, score with coach/score.py + coach/funnel.py vs live 002 |
-| Last updated (Madrid) | 2026-11-28 12:43 |
+| Current step | Found 006 already forked and committed by the revenue-anatomy session; no HappyRobot write from this session |
+| Next action | Jordi decides who runs 006's screen and fast gate; this session holds the lock meanwhile |
+| Last updated (Madrid) | 2026-11-28 12:50 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
