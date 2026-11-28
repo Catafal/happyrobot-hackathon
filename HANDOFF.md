@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `free` (`free` / `taken`) |
-| Owner (person + session) | none. Released by the approaches session at 15:48 after deploying 016 (Fable) |
-| Attempt | — (last: 016 Fable deployed 15:47) |
-| HappyRobot branch | — |
-| Started (Madrid) | — |
-| Current step | — |
-| Next action | Freeze until 16:00. Rollback target if Fable misbehaves before 15:55: 010 = 01a2228c-5236 |
-| Last updated (Madrid) | 2026-11-28 15:48 |
+| Status | `taken` (`free` / `taken`) |
+| Owner (person + session) | Jordi · Claude Code "loss-audit" session, taken 15:58 for 017 on Jordi's request (screen only, no deploy: past the 15:55 cutoff) |
+| Attempt | 017 · Fable fixes: no discount when a list order fits (ask the max first) + concrete competitor answer from quoted facts |
+| HappyRobot branch | `coach-017-fable-ref` (Fable + SCORE-P tests) and `coach-017-fable-fixes` (candidate) |
+| Started (Madrid) | 2026-11-28 15:58 |
+| Current step | Taking lock, creating branches |
+| Next action | SCORE-P x2 on candidate and ref, score, blind code |
+| Last updated (Madrid) | 2026-11-28 15:58 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
