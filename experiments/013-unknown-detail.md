@@ -7,7 +7,7 @@
 | Reference HappyRobot commit | `development-branch` head = live 010 (rollback 012), merge **commit** 01a2226c-3afe-77e6-9063-a680d67c18ca ("Deployment 67c18ca") |
 | Candidate branch and commit | `coach-013-unknown-detail` (**branch id** 01a22271-1125-730d-9665-563cdc8f1658), **commit** 01a22271-1128-7069-b7b0-0d58230820e5. Reference runs: `coach-013-live-ref` (**branch id** 01a22271-1ad6-7bf1-a1e2-6e322bd986a2, = live 010 + SCORE-P tests) |
 | Lock | Not held (approaches session holds it for 008c). Screen only, rule 10. No merge or deploy from this attempt |
-| Decision | pending |
+| Decision | **Discarded (screen)**: gate check 4 fails (4 invented claims, both checkers agree). Not queued, not deployed. Live stays 010 |
 
 ## Evidence
 
@@ -67,8 +67,35 @@ Gate for the deploy queue: public SCORE-P strict mean above live-ref, W- not low
 
 ## Results
 
-pending
+**Method change (documented deviation).** Copying transcripts into JSONL was blocked: `view_run` returns them inline and the auto-mode classifier refused retyping them (correctly: EXTRACT.md forbids hand copies). Instead, collectors recorded per run only the Northstar grade, the `create_order` args and the last `price_quote` args, plus the agent's UNKNOWN and FACT sentences verbatim. [coach/score_orders.py](../coach/score_orders.py) scores those rows with score.py's own rules. It reproduces the official 008b total exactly (5,356.8 from order rows only). The W- screen was launched (32 runs, ids in [013-launch.tsv](data/013-launch.tsv)) but not collected for lack of time.
+
+**SCORE-P (the organizers' 20 public specs), 2 rounds each** ([candidate rows](data/013-orders-R1.tsv), [R2](data/013-orders-R2.tsv), [reference rows](data/013ref-orders-R1.tsv), [R2](data/013ref-orders-R2.tsv), [per run](data/013-scores.txt)):
+
+| | Strict EUR/round | Rounds | Sales/round | Runs with an "unknown" turn | "Unknown" turns |
+|---|---:|---|---:|---:|---:|
+| 013 candidate (run commit 01a22272-08c7) | **6,106.3** | 6,517.0 / 5,695.6 | 10.0 | 16/40 | 24 |
+| live 010 on `coach-013-live-ref` (run commit 01a22271-1ada) | 5,283.2 | 4,633.0 / 5,933.4 | 8.5 | 18/40 | 24 |
+
+Delta +823.1/round, under one round sd (≈1,056), so not proven. Reference P-006 R1 had no audit grade when read (order valid otherwise, +174 if it passes).
+
+Per buyer (candidate − reference, EUR/round): P-008 +414, P-012 +414, P-009 +372, P-007 +279, P-001 +174, P-006 +174, P-017 +25, P-010 +13 · P-003 −393, P-013 −354, P-016 −294.
+
+**Predictions:**
+1. "Unknown" turns fall: **not met** (24 vs 24). Runs with any unknown 16 vs 18.
+2. P-013 ≥ 1/2: **not met** (0/2, ref 1/2). The agent did quote the right order (FIB_600_2 + TV_PACK €59) and described the TV pack truthfully, but the buyer wants *series* channels, which no source answers. P-009 ≥ 1/2: **met** (1/2 with "mesh included", ref 0/2). P-010 no worse: **met** (1/2 vs 1/2).
+3. P-012, P-014, P-017 don't move: P-014 and P-017 **met**; P-012 **moved** (+1 sale).
+4. 0 invented claims: **failed**. Two independent checkers ([A](data/013-factcheck-A.tsv), [B](data/013-factcheck-B.tsv)) on 157 agent sentences ([claims](data/013-claims.tsv), [sources](data/013-allowed-sources.md)) agree on 4:
+   - P-003 R1: "600 Mb option with two 30 GB lines is €54/month" (no such combination at that price)
+   - P-008 R2: "€54/month: 600 Mb fiber plus one 30 GB mobile line" (FIB_600_1 is €42)
+   - P-010 R1: "€42/month permanently at list price" (price guarantee)
+   - P-014 R2: "calls are included" (no source)
+   B also flags P-003 R1 quoting €69 "no other fees" without the €49 setup fee. Live 010's claims were not fact-checked, so its own invention rate is unknown (002 had 7 in 108 runs).
+5. W- not collected.
 
 ## Decision
 
-pending
+- **Discarded (screen).** Pre-registered check 4 (0 invented claims) fails, with both checkers agreeing. The +823 EUR/round is promising but within noise, and the mechanism prediction (fewer "unknown" turns) did not hold.
+- **What worked:** quoting the right combination for TV and mesh buyers (P-013, P-009), and the get_catalog description as a "when to look it up" cue. No discount above 10%, 0 orders without a quote.
+- **What broke:** "say in the same turn what it includes" makes the agent describe combinations from memory. Two wrong descriptions of a €54 quote, one "permanently", and one "calls are included".
+- **Next (013b, not started):** keep the answer map, but (a) describe a quote only from the plan_id and extras that price_quote just priced, (b) drop the "say what it includes" line from the first quote, (c) list "calls" and "price guarantees" explicitly under can't-confirm. Re-screen with the claim check on both versions.
+- Live: 01a2226c-3afe-77e6-9063-a680d67c18ca (010), unchanged.

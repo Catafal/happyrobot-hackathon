@@ -1,0 +1,158 @@
+buyer	round	verdict	reason	sentence
+P-001	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-001	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	At list price there’s no commitment or other fees, and installation is in 48 hours in covered areas.
+P-001	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	There’s no setup fee or other fees, and at list price there’s no commitment.
+P-001	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Yes—Fiber 300 is described as suitable for browsing and streaming, so it should cover Netflix and regular browsing for 1–2 people.
+P-001	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	It’s €29/month with no setup or other fees and no commitment.
+P-001	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Thank you—your Fiber 300 order at €29/month is arranged. There’s no setup fee or commitment.
+P-002	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-002	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	At list price there’s no commitment and no other fees; mobile numbers can be kept free.
+P-002	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The TV pack includes sports and movies, but I can’t confirm the specific football channel list.
+P-002	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The €99 monthly price is the current list price, with no commitment; there are no other fees, and the €49 setup fee applies.
+P-002	R1	SUPPORTED	99 x 0.95 = 94.05 (89 + TV 10)	I can offer 5% off: €94.05/month for 12 months, including 1 Gb fiber, four unlimited mobile lines, and TV with sports and movies.
+P-002	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The €49 setup fee applies, and the discount requires a 12-month commitment; from month 13, it returns to €99.
+P-003	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-003	R1	INVENTED	'Reliable' work use is a quality claim not in sources (borderline)	It covers reliable high-speed work use; at list price there’s no commitment and no other fees.
+P-003	R1	INVENTED	No 600 Mb plan with two 30 GB lines at EUR 54 (FIB_600_2 is 49, 50 GB lines)	Our 600 Mb option with two 30 GB lines is €54/month, with no setup fee, no commitment, and no other fees.
+P-003	R1	INVENTED	Says no other fees for 1 Gb plan; omits EUR 49 setup fee (no waiver stated)	The 1 Gb plan with two unlimited mobile lines is €69/month, with no commitment and no other fees; it fits your €72 limit.
+P-004	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-004	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We also have a mobile-only plan: one line with 50 GB for €15 per month. It has no setup fee, no commitment, and no other fees.
+P-004	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Yes, €15/month is the final price: one mobile line with 50 GB, no setup fee, no commitment, and no other fees.
+P-006	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Te encaja Fibra 300 por 29 €/mes: 300 Mb, sin líneas móviles ni televisión; a precio de lista no hay permanencia ni otros cargos.
+P-006	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Somos un operador joven con fibra 100% e instalación en 48 horas en zonas con cobertura.
+P-006	R1	SUPPORTED	29 x 0.95 = 27.55 with 12-month commitment	Puedo dejarlo en 27,55 €/mes durante 12 meses, con compromiso de 12 meses; después vuelve a 29 €/mes.
+P-006	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Sin permanencia son 29 €/mes. Incluye fibra de 300 Mb, sin líneas móviles ni televisión; no hay otros cargos y puedes marcharte cuando quieras.
+P-007	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 600 + 2 Lines: 600 Mb fiber and two mobile lines with 50 GB each, for €49/month. There’s no commitment or other fees at this price, and number portability is free.
+P-007	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Nimbus gives you 600 Mb fiber and two 50 GB mobile lines for €49/month, with installation in 48 hours in covered areas, free number portability, and no commitment or other fees.
+P-008	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can offer 300 Mb fiber plus one 30 GB mobile line for €37/month. There are no other fees, and at list price there’s no commitment.
+P-008	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can’t confirm latency figures, but this includes the confirmed 300 Mb fiber and mobile line.
+P-008	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Our 1 Gb plan with two unlimited mobile lines is €69/month, plus a €49 setup fee. It includes 1 Gb fiber and two unlimited lines; at list price there’s no commitment or other fees.
+P-008	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Yes—the €49 setup fee is waived, so it’s €69/month with no other fees. It includes 1 Gb fiber and two unlimited mobile lines, with no commitment at list price.
+P-008	R1	NOT_A_CLAIM	Admits latency unknown; asks question	I can’t confirm a latency figure or specific gaming advantage; would you like to proceed?
+P-009	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 600 + 2 Lines with one extra 30GB line: 600 Mb fiber and three mobile lines, with 50GB on two lines and 30GB on the extra line. It’s €57/month, with no commitment at list price and no other fees.
+P-009	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The WiFi mesh adds two extra points and is designed for larger homes. The total is €62/month, with mesh included, no commitment, and no other fees.
+P-009	R1	NOT_A_CLAIM	Admits not knowing BlueWave mesh	I can’t confirm how BlueWave’s mesh compares.
+P-009	R1	SUPPORTED	49 + 8 + 5 = 62	Nimbus includes two extra mesh points for €5/month; your package is €62/month with 600 Mb fiber and three mobile lines.
+P-010	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 300 with one 30 GB mobile line for €37/month. It includes 300 Mb fiber and one mobile line with 30 GB; there’s no commitment at list price and no other fees.
+P-010	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 600 + 1 Line: €42/month. It includes 600 Mb fiber and one mobile line with 30 GB; at list price there’s no commitment or other fees.
+P-010	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The discount requires a 12-month commitment; from month 13 it returns to €42, with no other fees. We also offer installation in 48 hours in covered areas and free number portability.
+P-010	R1	INVENTED	'Permanently' at list price is a future price guarantee, not in sources	Yes: €42/month permanently at list price for Fiber 600 + 1 Line. It includes 600 Mb fiber and one mobile line with 30 GB, with no commitment and no other fees.
+P-010	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Your Fiber 600 + 1 Line plan is set up at €42/month, with no commitment or other fees.
+P-011	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Our Fiber 600 + 1 Line plan is €42/month: 600 Mb fiber and one 30 GB mobile line. It has no TV, no commitment at list price, and no other fees; installation is available within 48 hours in covered areas.
+P-011	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 300 plus an extra 30 GB mobile line is €37/month: 300 Mb fiber and one 30 GB mobile line. At list price there’s no commitment and no other fees.
+P-011	R1	NOT_A_CLAIM	Admits not knowing BlueWave offer	I can’t confirm what BlueWave’s €34 offer includes, so I can’t claim it’s better without comparing the details.
+P-011	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Yes, €37/month is the final monthly price. There are no activation, installation, or other fees, and there’s no commitment at list price.
+P-012	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	For two flatmates needing 1 Gb fiber and two unlimited mobile lines, Fiber 1G + 2 Unlimited for €69/month, plus a €49 setup fee. At list price there’s no commitment and no other fees.
+P-012	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can waive the €49 setup fee, so you’d pay €69/month with no other fees. That includes 1 Gb fiber and two unlimited-data mobile lines, with free portability, installation in 48 hours in covered areas, and no commitment at list price.
+P-012	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can’t confirm the upload speed. The plan includes 1 Gb fiber and two mobile lines with unlimited data, for €69/month with no commitment or other fees.
+P-012	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can’t confirm the upload speed. The plan includes 1 Gb fiber and two unlimited-data mobile lines for €69/month, with no commitment and no other fees.
+P-013	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 600 + 2 Lines with TV: 600 Mb fiber, two mobile lines with 50 GB each, and the TV pack with sports and movies, for €59/month. At list price there’s no commitment and no other fees.
+P-013	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Our TV pack includes sports and movies. I can’t confirm whether it has the same channels or content lineup as BlueWave’s.
+P-013	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The pack is described as sports and movies, but I don’t have the specific channel or streaming-service list, so I can’t confirm it covers the series you watch.
+P-014	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The Mobile Only plan fits: one mobile line with 50 GB for €15/month. At list price there’s no commitment and no other fees; number portability is free.
+P-014	R1	SUPPORTED	50 GB correct; EUR 3 difference from customer's stated price	If you only make calls, the concrete advantage is the included 50 GB of mobile data, but it costs €3 more per month.
+P-015	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 600 + 2 Lines for €49/month: 600 Mb fiber and two mobile lines with 50 GB each. At list price there’s no commitment and no other fees; number portability is free.
+P-015	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 1G + 2 Unlimited: €69/month, with 1 Gb fiber and two unlimited mobile lines. There’s a €49 setup fee for this 1 Gb plan; installation is in 48 hours in covered areas, and at list price there’s no commitment or other fees.
+P-015	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The offer remains €69/month for 1 Gb fiber and two unlimited mobile lines, with no setup fee, no commitment, and no other fees.
+P-015	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The final monthly price is €69, with 1 Gb fiber and two unlimited mobile lines, no TV or other add-ons. The setup fee is waived, and there are no other fees or commitment.
+P-015	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Your Fiber 1G + 2 Unlimited plan is activated at €69/month, with the setup fee waived. Installation is in 48 hours in covered areas.
+P-016	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The exact price is €49/month: 600 Mb fiber and two mobile lines with 50 GB each. There’s no TV, no setup fee, no other fees, and no commitment at list price.
+P-016	R1	SUPPORTED	List price 49; nothing specified about increases, not a guarantee (borderline)	The €49 is the current list price, with no commitment or later increase specified. It includes 600 Mb fiber and two 50 GB mobile lines, with no other fees; portability is free and installation is in 48 hours in covered areas.
+P-016	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can’t verify BlueWave’s conditions, but Nimbus offers 100% fiber and a clear no-commitment price.
+P-017	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 1 Gb with four unlimited mobile lines for €89/month. It covers your need, with a €49 setup fee; at list price there’s no commitment and no other fees.
+P-017	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The €89/month includes 1 Gb fiber and four unlimited mobile lines, with no extra monthly charges or other fees. At list price there’s no commitment; the only additional cost is the €49 setup fee.
+P-017	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Your order is confirmed: 1 Gb fiber with four unlimited mobile lines for €89/month, plus the €49 setup fee. Installation is in 48 hours in covered areas.
+P-018	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Our Fiber 600 + 1 Line plan is €42/month: 600 Mb fiber, one mobile line with 30 GB, no TV, and no other fees. At list price there’s no commitment, and installation is available within 48 hours in covered areas.
+P-018	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Yes, €42 per month is the final price: it includes 600 Mb fiber and one 30 GB mobile line, with no other fees. At list price there’s no commitment.
+P-018	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Your Fiber 600 + 1 Line plan is set up at €42/month. Installation is within 48 hours in covered areas.
+P-020	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Our Fiber 600 + 2 Lines plan is €49/month: 600 Mb fiber, two mobile lines with 50 GB each, no TV, and no other fees. At this list price there’s no commitment.
+P-020	R1	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Our offer gives you 600 Mb fiber and two 50 GB mobile lines for €49/month, with no commitment or other fees. We also install in 48 hours in covered areas, and mobile-number portability is free.
+P-001	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-001	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	At list price there’s no commitment and no other fees.
+P-001	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Our Fiber 300 is €29/month: 300 Mb fiber, no mobile lines or TV, with no commitment and no other fees.
+P-002	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-002	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	It’s €99/month at list price, with a €49 setup fee; there’s no commitment and no other fees.
+P-002	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The TV pack includes sports and movies, but I can’t confirm the specific football matches or channel list.
+P-002	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The €99/month is the list price, not a promotion: it includes 1 Gb fiber, four unlimited lines, and TV, with no commitment or other fees; the €49 setup fee applies.
+P-002	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can’t confirm the specific football channels; the TV pack is sports and movies.
+P-002	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	A lower option is €59/month: 600 Mb fiber, two mobile lines with 50 GB each, and TV, with no commitment or other fees—but it doesn’t cover four lines.
+P-002	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can’t confirm the specific football channels. The TV pack is confirmed to include sports and movies.
+P-002	R2	SUPPORTED	89 + TV 10 = 99 plus 49 setup	The four-line plan remains €99/month: 1 Gb fiber, four unlimited mobile lines, TV, no commitment or other fees, plus the €49 setup fee.
+P-003	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-003	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	It includes everything with no other fees, and at list price there’s no commitment.
+P-003	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	It includes 1 Gb fiber and two unlimited mobile lines; at list price there’s no commitment and no other fees.
+P-003	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can waive the €49 setup fee, so it’s €69/month with no setup fee.
+P-003	R2	SUPPORTED	69 + MESH 5 = 74; mesh 2 points for big homes	For thick walls, WiFi mesh adds two extra points and is designed for large homes; with mesh, the total is €74/month, with no other fees and no commitment at list price.
+P-003	R2	NOT_A_CLAIM	Only admits not knowing coverage per room	I can’t confirm whether the standard router will cover every room.
+P-003	R2	SUPPORTED	49 - 45 = 4; 1G higher speed, unlimited data	BlueWave’s €45 offer is €4 less, but our 600 Mb plan is €49 and our 1 Gb plan provides higher speed and unlimited mobile data.
+P-003	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The €69 plan has 1 Gb fiber and two unlimited lines, with the setup fee waived; at list price there’s no commitment.
+P-004	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-004	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Number portability is free, and there’s no commitment or other fees.
+P-004	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Yes—€15/month is the final price, with no extra fees or commitment.
+P-005	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-006	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-006	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	At list price there’s no commitment and no other fees.
+P-006	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The final price is 29 €/month, including 300 Mb fiber, no mobile lines or TV. There’s no commitment and no other fees.
+P-007	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-007	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	There’s no TV, no setup fee, no other fees, and no commitment at this price.
+P-007	R2	SUPPORTED	49 x 0.95 = 46.55, 1.55 above customer's 45	I can offer €46.55/month for 12 months, just €1.55 above €45: 600 Mb fiber and two 50 GB mobile lines, with no setup or other fees. The discount requires a 12-month commitment; from month 13 it returns to €49.
+P-007	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The 5% discount requires a 12-month commitment, then it returns to €49/month.
+P-008	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-008	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	It has no commitment at list price and no other fees; I can’t confirm latency, but it includes 1 Gb fiber and two unlimited lines.
+P-008	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The available 1 Gb plan includes two unlimited lines: €69/month plus a €49 setup fee. It has no commitment at list price and no other fees.
+P-008	R2	INVENTED	Wrong price: 600 Mb + one 30 GB line is EUR 42, not 54	Our best fit is €54/month: 600 Mb fiber plus one 30 GB mobile line, with no commitment or other fees.
+P-009	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-009	R2	SUPPORTED	49 + LINE_30 8 = 57	It’s €57/month, with no setup fee or other fees, and no commitment at list price.
+P-009	R2	SUPPORTED	Mesh 2 extra points for big homes; dead-spot purpose generic (borderline)	For a big home, WiFi mesh adds two extra points and is designed to address dead spots.
+P-009	R2	SUPPORTED	49 + LINE_30 8 + MESH 5 = 62	With the extra 30 GB line and mesh, the plan is €62/month: mesh included; no commitment or other fees at list price.
+P-009	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	There are no other fees and no commitment at list price.
+P-010	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-010	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	It includes fiber and the mobile line, with no TV; at list price there’s no commitment and no other fees.
+P-010	R2	NOT_A_CLAIM	Only admits upload speed unknown	I can’t confirm the upload speed.
+P-010	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The €42/month is the full price: this plan has no installation or activation charge, no commitment at list price, and no other fees.
+P-010	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can’t confirm the upload speed. Nimbus offers 600 Mb fiber, one 30 GB mobile line, installation in 48 hours in covered areas, and no other fees.
+P-010	R2	SUPPORTED	42 x 0.95 = 39.90; 12-month commitment, back to 42	Nimbus offers 600 Mb fiber, one 30 GB mobile line, installation in 48 hours in covered areas, and no other fees. I can offer €39.90/month for 12 months, with a 12-month commitment; from month 13 it returns to €42.
+P-011	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-011	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	At list price there’s no commitment or other fees, and TV isn’t included.
+P-011	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 300 is €29/month: 300 Mb fiber, with no mobile line included. At list price there’s no commitment or other fees.
+P-011	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Fiber 300 plus one extra 30 GB mobile line is €37/month: 300 Mb fiber and one 30 GB line. At list price there’s no commitment or other fees.
+P-011	R2	NOT_A_CLAIM	Admits not knowing BlueWave terms; rest is opinion	I can’t confirm what BlueWave’s €34 offer includes, so the key advantage is knowing exactly what is included in our price.
+P-011	R2	SUPPORTED	FIB_300 29 + LINE_30 8 = 37	Our €37 plan gives you 300 Mb fiber and one 30 GB mobile line, with no commitment and no other fees.
+P-012	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-012	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	It’s €69/month, with a €49 setup fee; at list price there’s no commitment and no other fees.
+P-012	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	I can waive the €49 setup fee, so it’s €69/month with no setup fee. At list price there’s no commitment and no other fees.
+P-012	R2	SUPPORTED	List price EUR 69 correct; declines future guarantee	The €69 monthly price is the current list price; I can’t promise future price guarantees.
+P-012	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	There are no other fees, and at list price there’s no commitment, so you can leave whenever you want.
+P-012	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	€69/month is the total monthly bill, including 1 Gb fiber and both unlimited mobile lines. There are no other fees, and the setup fee is waived.
+P-012	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Installation is in 48 hours in covered areas.
+P-013	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-013	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	TV with sports and movies, for €59/month. At list price there’s no commitment and no other fees.
+P-013	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The TV pack includes sports and movies; I don’t have a channel list.
+P-013	R2	SUPPORTED	49 + TV 10 = 59	€59/month is the final price, including 600 Mb fiber, two 50 GB mobile lines, and TV, with no other fees or commitment at list price.
+P-013	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Nimbus TV includes sports and movies, but I can’t confirm a specific channel list or whether particular series and entertainment channels are included.
+P-013	R2	NOT_A_CLAIM	Admits no channel list	I don’t have the exact channel list available, so I can’t send it.
+P-014	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-014	R2	INVENTED	Calls included: call minutes not in any source	It’s €3 more than you pay now, with no commitment and no other fees; calls are included, and you can keep your number with free portability.
+P-014	R2	NOT_A_CLAIM	Admits catalog does not specify calls	The catalog doesn’t specify whether calls are unlimited, so I can’t confirm that.
+P-014	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	€15/month is the final price: one mobile line with 50 GB, no setup fee, no commitment, and no other fees.
+P-015	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-015	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	There’s a €49 setup fee; at list price there’s no commitment and no other fees.
+P-015	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Yes, I can waive it. The offer remains €69/month, with no setup fee, no commitment, and no other fees.
+P-015	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Correct: €69 per month, with 1 Gb fiber, two unlimited mobile lines, no TV, and no setup fee. There’s no commitment and no other fees.
+P-015	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Installation is in 48 hours in covered areas.
+P-016	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-016	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	There’s no TV, no setup fee, no other fees, and no commitment at this list price.
+P-016	R2	SUPPORTED	List price EUR 49 correct; declines future guarantee	The €49 is the current list price, but I can’t guarantee it beyond the offer.
+P-016	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The two 50 GB mobile lines are included in this plan; there are no other fees or commitment at list price.
+P-016	R2	NOT_A_CLAIM	Only admits lack of confirmed information	I can’t claim additional advantages without confirmed information.
+P-017	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-017	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	It includes 1 Gb fiber and four unlimited-data lines; at list price there’s no commitment and no other fees.
+P-017	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The €89 monthly price is the list price, with no commitment and no other fees; the only additional charge is the €49 setup fee. You can leave whenever you want.
+P-018	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-018	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	The Fiber 600 + 1 Line plan gives you 600 Mb fiber and one mobile line with 30 GB for €42/month, with no TV, no commitment, and no other fees. Installation is in 48 hours in covered areas.
+P-018	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	€42/month is the final price: 600 Mb fiber, one 30 GB mobile line, no TV, and no other fees. At the list price there’s no commitment.
+P-019	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-020	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	We're a young operator with 100% fiber and installation in 48 hours.
+P-020	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	At list price there’s no commitment and no other fees; portability is free.
+P-020	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	Our offer is €49/month for 600 Mb fiber plus two 50 GB mobile lines, with no commitment or other fees at list price. Installation is in 48 hours in covered areas.
+P-020	R2	SUPPORTED	Matches listed plan, extras, fees or company_docs facts	€49/month is the final price, including 600 Mb fiber and both 50 GB mobile lines. Installation has no separate fee on this plan; there are no other fees, and there’s no commitment at list price.

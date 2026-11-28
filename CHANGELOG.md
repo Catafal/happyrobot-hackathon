@@ -4,6 +4,15 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200 (above 10% since the organizers' 13:45 rule change, see v9). "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+
+## 013 · unknown-detail · 15:30 · discarded (never deployed)
+made by:  coach (loss-anatomy session), screen without the lock (rule 10)
+branch:   `coach-013-unknown-detail` (01a22271-1125-730d-9665-563cdc8f1658), commit 01a22271-1128-7069-b7b0-0d58230820e5, forked from live 010 (01a2226c-3afe). Reference `coach-013-live-ref` (01a22271-1ad6).
+evidence: [loss anatomy](experiments/000-loss-anatomy-008b.md): UNKNOWN_DETAIL is the top official loss (≈2,300/round); 241/1,017 runs today have an "unknown" turn and sell 7% vs 60%.
+change:   Prompt: the "don't have that detail" sentence becomes an answer map (TV pack, mesh, no other fees, no commitment at list; admit only true unknowns once). get_catalog description says when to call it and what it returns.
+result:   SCORE-P (organizers' specs) × 2: 6,106.3 vs live 5,283.2 (+823, within noise). P-009 +1 sale, P-013 still 0 (series content unknown). "Unknown" turns unchanged (24 vs 24). 4 invented claims (both checkers): two wrong €54 descriptions, "permanently", "calls are included".
+decision: Discarded: 0-invented-claims gate fails. Live stays 010. [Report](experiments/013-unknown-detail.md).
+
 ## v13 · 15:10 · deployed (fast lane) · experiment 008c
 made by:  coach (approaches session), deploy pre-approved by Jordi (14:48) on the condition below
 branch:   `coach-008c-ladder10-only` (01a2226c-8328), tested prompt commit 01a2226c-832a-7ab6-b924-2864410307e9; rebased onto live 010 as `coach-008c-release` (01a2227c-070a, commit 01a2227c-0813) -> HappyRobot PR #6 -> merge commit 01a2227c-a5a2-78e4-9c75-c15838622610, "Deployment 8622610".
