@@ -23,6 +23,7 @@ Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b8
 | 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach (revenue-anatomy session) | `coach-006-budget-ladder` | Discarded 13:05 (screen 2 × 47) | −39.9 public, +653.3 holdout, −446.7 generated; cohort 3/14 (needed 5/14) | [006](experiments/006-budget-ladder.md) |
 | 008 | Forced discount ladder: ask the max, then MUST call price_quote 5 → 10 → 15 before replying; never "nothing cheaper" before 15 (fixes D- outcomes A/B, 9/14 losses) | Jordi (approaches session) | `coach-008-forced-ladder` (planned, from `coach-genholdout`) | Plan waiting on Jordi's review | — | [plan](.claude/tasks/008-009-ladder-and-docs.md) |
 | 009 | Docs-complete, nested on 008: + "happy with provider → one question" + "call me later → offer callback" (the 2 company_docs rules missing from live) | Jordi (approaches session) | `coach-009-docs-complete` (planned, from 008's commit) | Plan waiting on Jordi's review | — | [plan](.claude/tasks/008-009-ladder-and-docs.md) |
+| 011 | Competitor rule only, on live 010: named cheaper rival (BlueWave 45) -> quote the smallest step that beats it (10% = 44.10), never above 10%. Isolates the competitor answer from 008b's forced ladder | Jordi (competitor-drop side session) | `coach-011-competitor-rule` (01a2223f-a6c2) | Building | — | [011](experiments/011-competitor-rule.md) |
 
 ## Conversion vs average sale, compared with live 002
 
