@@ -9,6 +9,7 @@ When the starting runs are available, save them in `000-baseline.md` and link it
 | Attempt | Status | Comparison | Estimated EUR delta | Deployed commit |
 | --- | --- | --- | ---: | --- |
 | 000 · Starting baseline | Done | Commit 01a21e91 on 20 public buyers × 4 rounds ([noise floor](000-noise-floor.md), [round-3 runs](000-baseline-round3-runs.md)) and 7 holdout buyers × 3 ([holdout](000-holdout.md)). Analysis: [ceiling](000-ceiling.md), [diagnosis](000-diagnosis.md) | — | 01a21e91 (live) |
+| 000 · [Revenue anatomy](000-revenue-anatomy.md) | Done (read-only) | 408 public runs across 7 variants vs needs-only ceiling ([runs CSV](000-revenue-anatomy-runs.csv)) | — (analysis) | — |
 | v2 · Nimbus facts block (`coach-exp-1`, no attempt file) | Discarded | Full public set, 20 × 2 | ≈ +€162 (inside noise) | — ([CHANGELOG](../CHANGELOG.md#v2--1053--rolled-back-never-deployed)) |
 | 001 · [Process matches company_docs](001-process-matches-docs.md) ([results](001-results.md)) | Discarded | Full public set 20 × 4 + holdout 7 × 4, vs baseline 4 public / 3 holdout rounds | Public +481.6/round (threshold 1,464), holdout +214.2. Failed checks 1, 3 (P-020 0/4), 5 (invented facts) | — (01a21e91 stays live) |
 | 002 · [Compose before discount](002-compose-before-discount.md) ([results](002-results.md)) | Discarded (gate FAIL) | Full public set 20 × 4 + holdout 7 × 4 | Public +1,302.5/round (threshold 1,464), holdout −157.9. Failed checks 1, 2, 3 (P-020 2/4), 5 | — (01a21e91 stays live) |
@@ -38,6 +39,9 @@ Add a row once a transcript or tool call gives you a hypothesis. Prioritize recu
 
 | Observed failure | Evidence and affected buyers | Proposed change | Existing wins or rules to protect | Attempt |
 | --- | --- | --- | --- | --- |
+| `price_quote` called without `discount_pct` -> silent 15% on every sale; order != last quote | exp-3 v7 25/25 ordered runs at 15% (run 3f52c13f-252a-4b9e-a067-7da9ef401428), v6 12 sold; ~€1,079/round leak + P-018 0/2. All buyers | H1: tool descriptions only — always pass discount_pct (0 = list); create_order right after an identical price_quote | P-020 5% step/compose; 0 cap breaches | [anatomy §4](000-revenue-anatomy.md) |
+| Unanswered factual/commitment questions (gate: concrete argument) | FACT is the top gap in all 7 variants; exp-2 (no facts) €3,469 vs facts variants €6,378–6,581 | H2: facts block + list price first (shared by 002, v6, v7) | P-020 4/4 live, holdout ≥ 924.5, no invented facts | [anatomy §2](000-revenue-anatomy.md) |
+| Concrete-argument gate fails (9/18 public buyers, pooled sale rate 0.42) | P-009/010/011/012/016/020; P-002/P-013 unreachable (channel lists) | H3: answer objection in ≤2 sentences with a quoted number + one confirmed fact, then ask for decision | Brevity gate (P-001/006/007/008), no invented facts | [anatomy §1, §6](000-revenue-anatomy.md) |
 
 ## Comparing simulated sales value
 
