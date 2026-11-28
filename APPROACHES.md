@@ -4,7 +4,7 @@ One row per approach the team has tried, is running, or has queued, whoever owns
 
 **Rule:** add a row the moment an idea gets a name (even before a branch exists), and update its status at every phase (queued → building → screening → gated → deployed / discarded). Then `git pull`, commit and push.
 
-Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b86fcaf78cf5` (deployed 11:58).
+Live now: **010 · 002 + 10% cap hotfix**, commit `01a22238-26fd-74b5-8eca-530bc4a2673d` (deployed 13:55, after the organizers cut the cap to 10% and FIB_600_2 to 49 at 13:45).
 
 ## Agent changes
 
@@ -21,8 +21,10 @@ Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b8
 | 004 | Price guard in tool descriptions (H1) + objection handling (H3) | Jordi (revenue-anatomy session) | `coach-004-price-guard` | Discarded 12:30 | 3 screens average = live; H1 guard works but EUR-neutral, H3 failed | [004](experiments/004-price-guard-objections.md) |
 | 005 | Risk reversal: no-commitment reassurance after a question the agent can't answer | Jordi (loop-1 session) | `coach-005-risk-reversal` | Discarded 13:21 (screen 2 × 47) | −723.9 public, −586.6 holdout, −50.5 generated; targets P-002/P-013 stayed 0 | [005](experiments/005-risk-reversal.md) |
 | 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach (revenue-anatomy session) | `coach-006-budget-ladder` | Discarded 13:05 (screen 2 × 47) | −39.9 public, +653.3 holdout, −446.7 generated; cohort 3/14 (needed 5/14) | [006](experiments/006-budget-ladder.md) |
-| 008 | Forced discount ladder: ask the max, then MUST call price_quote 5 → 10 → 15 before replying; never "nothing cheaper" before 15 (fixes D- outcomes A/B, 9/14 losses) | Jordi (approaches session) | `coach-008-forced-ladder` (planned, from `coach-genholdout`) | Plan waiting on Jordi's review | — | [plan](.claude/tasks/008-009-ladder-and-docs.md) |
-| 009 | Docs-complete, nested on 008: + "happy with provider → one question" + "call me later → offer callback" (the 2 company_docs rules missing from live) | Jordi (approaches session) | `coach-009-docs-complete` (planned, from 008's commit) | Plan waiting on Jordi's review | — | [plan](.claude/tasks/008-009-ladder-and-docs.md) |
+| 008 | Forced discount ladder: ask the max, then MUST call price_quote 5 → 10 → 15 before replying; never "nothing cheaper" before 15 | Jordi (approaches session) | `coach-008-forced-ladder` | Superseded by 008b 14:05 (15% step breaks the new cap) | vs live re-measure: +875 public, +924 holdout, −133 generated | [008](experiments/008-forced-ladder.md) |
+| 009 | Docs-complete, nested on 008: + "happy with provider → one question" + "call me later → offer callback" | Jordi (approaches session) | `coach-009-docs-complete` | Discarded 14:05 | vs 008: −337 public, −174 holdout; 2 orders at 15% | [009](experiments/009-docs-complete.md) |
+| 008b | 008 with the ladder capped at 10 + "a cheaper competitor offer counts as their number" (BlueWave 45 vs 49 at 10% = 44.10) | Jordi (approaches session) | `coach-008b-ladder10-competitor` | Screening (2 × 55) | — | [CHANGELOG v10](CHANGELOG.md) |
+| 010 | Hotfix: discount steps "5 or 10" after the organizers' 10% cap | Jordi (approaches session) | `coach-010-cap10-hotfix` | **Deployed 13:55** | rule-compliance, not measured | [CHANGELOG v9](CHANGELOG.md) |
 | 011 | Competitor rule only, on live 010: named cheaper rival (BlueWave 45) -> quote the smallest step that beats it (10% = 44.10), never above 10%. Isolates the competitor answer from 008b's forced ladder | Jordi (competitor-drop side session) | `coach-011-competitor-rule` (01a2223f-a6c2) | Building | — | [011](experiments/011-competitor-rule.md) |
 
 ## Conversion vs average sale, compared with live 002
