@@ -2,3 +2,5 @@
 .env.*
 !.env.example
 .DS_Store
+# Holdout transcripts stay local: CLAUDE.md forbids reading them while diagnosing
+experiments/data/*-h.jsonl
