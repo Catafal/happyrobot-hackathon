@@ -10,7 +10,8 @@ When the starting runs are available, save them in `000-baseline.md` and link it
 | --- | --- | --- | ---: | --- |
 | 000 · Starting baseline | Done | Commit 01a21e91 on 20 public buyers × 4 rounds ([noise floor](000-noise-floor.md), [round-3 runs](000-baseline-round3-runs.md)) and 7 holdout buyers × 3 ([holdout](000-holdout.md)). Analysis: [ceiling](000-ceiling.md), [diagnosis](000-diagnosis.md) | — | 01a21e91 (live) |
 | v2 · Nimbus facts block (`coach-exp-1`, no attempt file) | Discarded | Full public set, 20 × 2 | ≈ +€162 (inside noise) | — ([CHANGELOG](../CHANGELOG.md#v2--1053--rolled-back-never-deployed)) |
-| 001 · [Process matches company_docs](001-process-matches-docs.md) | Running | Public 20 + holdout 7, × 4 (pre-registered) | pending | — |
+| 001 · [Process matches company_docs](001-process-matches-docs.md) ([results](001-results.md)) | Discarded | Full public set 20 × 4 + holdout 7 × 4, vs baseline 4 public / 3 holdout rounds | Public +481.6/round (threshold 1,464), holdout +214.2. Failed checks 1, 3 (P-020 0/4), 5 (invented facts) | — (01a21e91 stays live) |
+| 002 · [Compose before discount](002-compose-before-discount.md) | Running | Public 20 + holdout 7, × 4 (pre-registered) | pending | — |
 
 Use **deployed**, **discarded**, or **incomplete** for completed reports. State whether a delta covers a screen or the full public set. Summarize deploys and discards in the [submission changelog](../CHANGELOG.md) and link each entry to its detailed attempt.
 
@@ -25,7 +26,8 @@ Every branch in the "Nimbus sales agent (baseline)" workflow gets a row here, ad
 | `coach-exp-1` | 01a22183-909f-789e-a851-4007c74008e4 | 01a22183-90a3-7626-a826-ce8d266a5f77 | Coach (v2) | Nimbus facts block | Discarded, keep for evidence |
 | `coach-exp-2` | 01a2218c-7c62-7695-aa18-38825268bc25 | 01a2218c-7c65-7898-a6ad-30c03f80c79e | Priscilla | Answer objections, ask for the decision | **Unlogged:** owner to add report |
 | `coach-exp-3` | 01a2219d-f3eb-709d-a5a0-0e9cce5f599c | 01a221a2-976b-7e20-95b5-0c9897e68e2e | Alicia | Facts + order only after explicit yes + no-commitment price | **Unlogged:** owner to add report |
-| `coach-001-docs` | 01a221a7-fb3a-70c1-a4fb-c228072fa188 | 01a221a7-fb3d-7e56-b4bb-0f7550305c77 | Jordi | Attempt 001 | Running (holds the [lock](../HANDOFF.md)) |
+| `coach-001-docs` | 01a221a7-fb3a-70c1-a4fb-c228072fa188 | 01a221a7-fb3d-7e56-b4bb-0f7550305c77 | Jordi | Attempt 001 | Discarded, keep for evidence (002 builds on it) |
+| `coach-002-compose` | 01a221b5-0583-780b-9f1f-3fa660836c15 | 01a221b5-0588-7540-b1e8-ea9a6551cc0a | Jordi (second coach session) | Attempt 002, forked from 001 commit | Running (holds the [lock](../HANDOFF.md)) |
 | `zz-scorer-public-20261128-091502` | 01a2216f-cb8b-748b-a680-3a65895f874d | 01a21e91-2a7a-789b-8233-4a53f86c92a4 | Not Team 1 (likely organizers' scorer) | Unknown | Do not touch |
 | `staging-branch`, `production-branch` | — | 01a21e8f-6c9d-7345-9cf6-c00a48a7d166 | Org setup | Not used by the hackathon | Do not touch |
 

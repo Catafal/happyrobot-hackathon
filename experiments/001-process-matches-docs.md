@@ -6,7 +6,7 @@
 | Coach or hand edit | Coach |
 | Reference HappyRobot commit | 01a21e91 (deployed); holdout tests from coach-holdout 01a2219f-8c6b |
 | Candidate branch and commit | `coach-001-docs` (01a221a7-fb3a-70c1-a4fb-c228072fa188; `coach-exp-3` was already taken by a teammate), commit 01a221a7-fb3d-7e56-b4bb-0f7550305c77. compare_commits vs coach-holdout: only the Prompt node modified. |
-| Decision | pending |
+| Decision | Discarded (not deployed): rule checks 1, 3, 5 failed. See CHANGELOG v3 and 001-results.md |
 
 ## Evidence (Phase 2, experiments/000-diagnosis.md, 80 baseline runs)
 
@@ -60,4 +60,4 @@ If 1 fails but 2-5 hold and the delta is positive: run 2 more rounds before deci
 
 ## Results
 
-(pending)
+Public strict 5,278.4 -> 5,760.0 (+481.6); holdout 924.5 -> 1,138.7. P-020 4/4 -> 0/4. 2 invented facts. Full detail: 001-results.md.

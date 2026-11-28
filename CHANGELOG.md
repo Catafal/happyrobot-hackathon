@@ -4,6 +4,25 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v3 · 11:29 · rolled back (never deployed) · experiment 001
+made by:  coach
+branch:   `coach-001-docs` (01a221a7-fb3a-70c1-a4fb-c228072fa188), commit 01a221a7-fb3d-7e56-b4bb-0f7550305c77, forked from `coach-holdout` (holdout tests only, 01a2219f-8c6b). Only the Prompt node differs.
+method:   Before any change we measured noise. 80 baseline runs (R1, R2, R3 + a teammate's extra set) give 5,278 EUR/round strict, but per-buyer variance means two 4-round means must differ by >= 1,464 EUR to be real at ~95% (experiments/000-noise-floor.md). We computed each buyer's best valid order: ceiling 11,791/round, so the baseline earns 45% (000-ceiling.md). We added 7 holdout buyers the coach never diagnoses from (000-holdout.md; baseline 924/round of 3,764). The decision rule below was written before running.
+evidence: 52 below-ceiling baseline runs coded by first point of failure (000-diagnosis.md): FACT 3,807 EUR/round (22 runs, 10 buyers), COMPLIANCE 1,628, OBJECTION 665, OPEN 261, PRICE_LEAK 152. The baseline prompt instructs these failures: "don't waste their time with questions", "around 50 euros", "do whatever it takes ... best possible price", "Don't pressure them for a yes". v2 added facts but kept those lines and said "Never say you don't have this information", which produced invented facts.
+change:   Prompt only. Replaced those 4 lines with company_docs-consistent ones: ask needs first; prices only from price_quote; quote at list, look for a cheaper plan/extra before the smallest 5/10/15 step, and state the 12-month commitment; ask for the decision with plan and price, order only on a clear yes. Added a facts block copied from company_docs, with "if not listed, say you don't have that detail, then continue".
+rule:     Deploy only if (1) public +>= 1,464/round over 4 rounds, (2) holdout not lower, (3) P-004/P-007/P-017/P-020 sell >= 3 of 4, (4) zero cap breaches / orders without quote / no-need orders, (5) no invented facts.
+result:   4 rounds x 27 tests, all 108 completed (001-results.md, 001-runs.md).
+          - public strict: 5,278.4 -> 5,760.0 (+481.6), sales 8.75 -> 9.75/round. Rounds 5,910.6 / 4,774.2 / 4,767.6 / 7,587.6.
+          - holdout strict: 924.5 -> 1,138.7 (+214.2).
+          - gains: P-016 +660 (0/4 -> 4/4), P-006 +261, P-010 +252, P-003 +219.
+          - safety: 0 cap breaches, 0 orders without price_quote, 0 orders on P-005/P-019/H-05, 0 double orders.
+regressions:
+          - P-020: 594 -> 0 (4/4 -> 0/4). Its list price (55) is over budget (54), so the agent offered 5% with the 12-month commitment and the buyer refused. A no-commitment order existed and was never offered: FIB_600_1 + LINE_UNL at list = 54 (648/yr).
+          - P-008, P-012, P-015: -207 each (1G setup fee waived unasked, plus single-run losses).
+          - Invented facts: P-014 e1429bf1 "it includes calls" (its only sale); H-02 0f53a134 "three mobile lines" on a 2-line order. Borderline price guarantees, e.g. P-016 "It does not increase later".
+decision: Not deployed. Checks 1, 3 and 5 fail. The +482 is a third of the detectable difference. `development-branch` and the development deployment stay on 01a21e91.
+next:     Remaining top codes: FACT 3,749/round (now mostly questions no doc answers: channel lists, ping, upload, calls) and OBJECTION 1,375 (P-020 commitment, P-011 stops at 5%). Next candidate builds on 001 and targets the P-020 failure: compose base plan + extra lines at list before discounting, waive the setup fee only when the customer objects to it, and make no claims beyond the facts block.
+
 ## v2 · 10:53 · rolled back (never deployed)
 made by:  coach
 branch:   `coach-exp-1` (id 01a22183-909f-789e-a851-4007c74008e4), commit 01a22183-90a3-7626-a826-ce8d266a5f77 (runs executed on its snapshot 01a22187-4ddc-7618-8dd2-79ab9906cc76)

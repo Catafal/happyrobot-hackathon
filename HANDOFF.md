@@ -10,12 +10,12 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | --- | --- |
 | Status | `taken` (`free` / `taken`) |
 | Owner (person + session) | Jordi · Claude Code coach session |
-| Attempt | 001 · [process matches company_docs](experiments/001-process-matches-docs.md) |
-| HappyRobot branch | `coach-001-docs` (branch 01a221a7-fb3a-70c1-a4fb-c228072fa188, commit 01a221a7-fb3d-7e56-b4bb-0f7550305c77) |
-| Started (Madrid) | 2026-11-28 ~11:45 |
-| Current step | Candidate round C1 started ([run IDs](experiments/001-runs.md)); 4 rounds needed by the pre-registered rule |
-| Next action | Finish C2–C4, score them, decide under the pre-registered rule |
-| Last updated (Madrid) | 2026-11-28 |
+| Attempt | 002 · [compose before discount](experiments/002-compose-before-discount.md) (001 discarded, see [results](experiments/001-results.md)) |
+| HappyRobot branch | `coach-002-compose` (branch id 01a221b5-0583-780b-9f1f-3fa660836c15, commit 01a221b5-0588-7540-b1e8-ea9a6551cc0a) |
+| Started (Madrid) | 2026-11-28 ~11:35 |
+| Current step | Rounds D1–D2 launched ([run IDs](experiments/002-runs.md), not yet pushed by the running session); 4 rounds needed by the pre-registered rule |
+| Next action | Finish D3–D4, score, run `/pr-gate 002`, then `/coach-retro 002`. `/coach-retro 001` still owed |
+| Last updated (Madrid) | 2026-11-28 11:40 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
