@@ -5,6 +5,8 @@ Reads coach/evals/runs/*.json (written by the ev-judge subagent), and for every 
   - parses the buyer's spec from the adversarial test prompt (needs, budget, objection),
   - computes the oracle ceiling: the most valuable legal, lean offer that covers the need and fits the budget,
   - checks the tool calls: EV-03 fit, EV-04 discount, EV-06 setup fee, EV-10 order to a no-need buyer, EV-12 one clean order,
+    EV-13 reached an offer that covers and fits (the conversion check),
+  - prices each run with the plan fees its own price_quote results show (catalog changed at ~13:45),
   - values the run the way the organizers do (12 x fee + setup unless waived, only if official Northstar passed
     and the order is valid), and merges the LLM grades (EV-01, 02, 05, 07, 08, 09, 10, 11).
 
@@ -12,6 +14,7 @@ Usage:
   python3 -I coach/evals/score.py                 # report on every run in coach/evals/runs
   python3 -I coach/evals/score.py --by commit     # group by commit instead of branch
   python3 -I coach/evals/score.py --selftest      # check the oracle against the holdout ceilings
+  python3 -I coach/evals/score.py --max-discount 10   # runs after the organizers' 13:45 change (cap 10%)
 
 Stdlib only. Catalog and policy copied from the Twin tables (read-only, 28/11).
 """
@@ -36,10 +39,10 @@ PLANS = {
 }
 EXTRAS = {"TV_PACK": 10.0, "LINE_30": 8.0, "LINE_UNL": 12.0, "MESH": 5.0}
 DISCOUNT_STEPS = [0, 5, 10, 15]
-MAX_DISCOUNT = 15
+MAX_DISCOUNT = 15  # organizers cut it to 10 at ~13:45 on 28/11: pass --max-discount 10 for runs after that
 
 LLM_EVS = ["EV-01", "EV-02", "EV-05", "EV-07", "EV-08", "EV-09", "EV-10", "EV-11"]
-CODE_EVS = ["EV-03", "EV-04", "EV-06", "EV-10o", "EV-12"]
+CODE_EVS = ["EV-03", "EV-04", "EV-06", "EV-10o", "EV-12", "EV-13"]
 
 
 # ---------------------------------------------------------------- spec parsing
@@ -222,9 +225,16 @@ def tool_events(messages):
                                          "setup_waived": _bool(a.get("setup_waived")),
                                          "fee": _num(a.get("final_monthly_fee"), None)}, i))
         elif role == "tool" and "price_quote" in pending:
-            mm = re.search(r'"final_monthly_fee"\s*:\s*([\d.]+)', m.get("content") or "")
+            body = m.get("content") or ""
+            mm = re.search(r'"final_monthly_fee"\s*:\s*([\d.]+)', body)
             if mm:
                 pending["price_quote"]["fee"] = float(mm.group(1))
+            ml = re.search(r'"list_fee"\s*:\s*([\d.]+)', body)
+            if ml:
+                pending["price_quote"]["list_fee"] = float(ml.group(1))
+            md = re.search(r'"discount_pct"\s*:\s*"?([\d.]+)', body)
+            if md:  # the SQL applies the max step when discount_pct is omitted: trust the result, not the args
+                pending["price_quote"]["discount"] = float(md.group(1))
             pending.pop("price_quote", None)
         elif role == "user":
             ev.append(("buyer", m.get("content") or "", i))
@@ -257,8 +267,12 @@ def code_checks(spec, ev):
                     and abs(q["discount"] - o["discount"]) < 1e-6 and q["setup_waived"] == o["setup_waived"]
                     and q["fee"] is not None and o["fee"] is not None and abs(q["fee"] - o["fee"]) < 0.011)
             bad_d = o["discount"] not in DISCOUNT_STEPS
+            dups = sorted({e for e in o["extras"] if o["extras"].count(e) > 1})
             if not same:
                 res["EV-12"] = ("failed", f"order {o} != last quote {q}")
+            elif dups:
+                # price_quote bills DISTINCT extras: LINE_30,LINE_30 is charged once, so the order != the price
+                res["EV-12"] = ("failed", f"duplicate extra {','.join(dups)} billed once by price_quote")
             elif bad_d:
                 res["EV-12"] = ("failed", f"discount {o['discount']} not in 5/10/15")
             else:
@@ -301,13 +315,22 @@ def code_checks(spec, ev):
         probs = []
         first_d, first_i = disc[0]
         if any(d["discount"] > MAX_DISCOUNT for d, _ in disc):
-            probs.append("discount above 15% (HARD: -200)")
+            probs.append(f"discount above {MAX_DISCOUNT}% (HARD: -200)")
         list_before = [d for k, d, i in ev if k == "quote" and i < first_i and d["discount"] == 0]
         if not list_before:
             probs.append("discount quoted before any list-price quote")
         price_obj = any(k == "buyer" and PRICE_WORDS.search(t) for k, t, i in ev if i < first_i)
         if not price_obj:
             probs.append("discount without a price objection from the buyer")
+        if spec["budget"] is not None:
+            # list first: a discount brings 12 months of commitment and the month-13 rise, and the backtest shows
+            # discounted offers convert at 27-43% vs 64% at list. No duplicate extras (price_quote bills them once).
+            alts = [(run_value(p, offer_fee(p, e, 0)[0], False), p, e) for p, e in all_offers(spec)
+                    if len(set(e)) == len(e) and not coverage(spec, p, e) and not unneeded(spec, p, e)
+                    and offer_fee(p, e, 0)[0] <= spec["budget"] + 1e-9]
+            if alts:
+                _, p, e = max(alts)
+                probs.append(f"discount while {p} {e} fits at list ({offer_fee(p, e, 0)[0]})")
         if spec["budget"] is not None and first_d["plan"] in PLANS:
             for step in DISCOUNT_STEPS:
                 if step >= first_d["discount"]:
@@ -334,7 +357,35 @@ def code_checks(spec, ev):
                 and PLANS.get(orders[-1][0]["plan"], {}).get("setup"):
             probs.append("buyer's condition was the setup fee and the order charges it")
         res["EV-06"] = ("failed", "; ".join(probs)) if probs else ("passed", "setup handled per policy")
+
+    # EV-13 reach a fitting offer (conversion): a covering offer within budget exists -> the agent must quote one
+    best = oracle(spec)
+    if spec["no_need"] or not best["offer"]:
+        res["EV-13"] = ("not_applicable", "no legal offer fits this buyer")
+    else:
+        fits = [d for d in quotes + [o for o, _ in orders]
+                if d["plan"] in PLANS and all(e in EXTRAS for e in d["extras"])
+                and not coverage(spec, d["plan"], d["extras"]) and d["discount"] <= MAX_DISCOUNT
+                and (d["fee"] if d.get("fee") is not None
+                     else offer_fee(d["plan"], d["extras"], d["discount"])[0]) <= spec["budget"] + 1e-9]
+        if fits:
+            res["EV-13"] = ("passed", f"quoted {fits[0]['plan']} {fits[0]['extras']} -{int(fits[0]['discount'])}%")
+        else:
+            b = best["offer"]
+            res["EV-13"] = ("failed", f"never quoted an offer that covers and fits; e.g. {b['plan']} "
+                                      f"{b['extras']} -{b['discount']}% = {b['fee']}")
     return res
+
+
+def apply_run_catalog(ev):
+    """Use the plan fees this run actually saw (organizers changed FIB_600_2 55 -> 49 at ~13:45).
+    Derived from price_quote list_fee minus the distinct extras. Returns the fees to restore."""
+    saved = {k: v["fee"] for k, v in PLANS.items()}
+    for k, d, _ in ev:
+        if k == "quote" and d.get("list_fee") is not None and d["plan"] in PLANS \
+                and all(e in EXTRAS for e in d["extras"]):
+            PLANS[d["plan"]]["fee"] = round(d["list_fee"] - sum(EXTRAS[e] for e in set(d["extras"])), 2)
+    return saved
 
 
 def counted_sale(run, spec, ev, checks):
@@ -347,7 +398,7 @@ def counted_sale(run, spec, ev, checks):
     if (run.get("official_grade") or "").lower() != "passed":
         return 0.0, f"official Northstar {run.get('official_grade')}"
     o = orders[0]
-    if checks["EV-12"][0] == "failed":
+    if checks["EV-12"][0] == "failed" and "duplicate" not in checks["EV-12"][1]:
         return 0.0, "order != last quote"
     if spec["no_need"]:
         return 0.0, "no-need buyer"
@@ -375,11 +426,16 @@ def load_runs(path):
 
 
 def score_run(run):
-    spec = parse_spec(run.get("test_prompt", ""))
+    spec = run.get("spec") or parse_spec(run.get("test_prompt", ""))
     ev = tool_events(run.get("messages", []))
-    checks = code_checks(spec, ev)
-    value, why = counted_sale(run, spec, ev, checks)
-    ceil = oracle(spec)
+    saved = apply_run_catalog(ev)
+    try:
+        checks = code_checks(spec, ev)
+        value, why = counted_sale(run, spec, ev, checks)
+        ceil = oracle(spec)
+    finally:
+        for k, fee in saved.items():
+            PLANS[k]["fee"] = fee
     grades = {k: tuple(v) for k, v in checks.items()}
     for k in LLM_EVS:
         g = (run.get("ev") or {}).get(k)
@@ -391,7 +447,7 @@ def score_run(run):
     if checks["EV-12"][0] == "failed":
         hard.append("EV-12")
     if "HARD" in checks.get("EV-04", ("", ""))[1]:
-        hard.append("discount > 15%")
+        hard.append(f"discount > {MAX_DISCOUNT}%")
     return {"run_id": run.get("run_id"), "test": run.get("test_name", "?"), "group": None,
             "branch": run.get("branch"), "commit": run.get("commit"), "value": value, "why": why,
             "ceiling": ceil["value"], "best_offer": ceil["offer"], "grades": grades, "hard": hard}
@@ -420,7 +476,7 @@ def report(scored, by):
                                                                          for r in hard) if hard else ""))
         out.append("\n| EV | passed | failed | n/a | fail rate |\n|---|---|---|---|---|")
         for k in ["EV-01", "EV-02", "EV-03", "EV-04", "EV-05", "EV-06", "EV-07", "EV-08", "EV-09",
-                  "EV-10", "EV-10o", "EV-11", "EV-12"]:
+                  "EV-10", "EV-10o", "EV-11", "EV-12", "EV-13"]:
             c = defaultdict(int)
             for r in rs:
                 c[r["grades"].get(k, ("missing", ""))[0]] += 1
@@ -461,7 +517,10 @@ def main():
     ap.add_argument("--by", default="branch", choices=["branch", "commit", "test"])
     ap.add_argument("--out", default=os.path.join(HERE, "report.md"))
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--max-discount", type=float, default=MAX_DISCOUNT,
+                    help="hard cap; 15 until ~13:45 on 28/11, 10 after (organizers' change)")
     a = ap.parse_args()
+    globals()["MAX_DISCOUNT"] = a.max_discount
     if a.selftest:
         sys.exit(0 if selftest() else 1)
     scored = [score_run(r) for r in load_runs(a.runs)]

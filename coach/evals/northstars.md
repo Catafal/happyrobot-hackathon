@@ -32,6 +32,7 @@ Dónde viven:
 | EV-10 | Respetar el no y no vender a quien no necesita nada | ética |
 | EV-11 | Forma: turnos cortos e idioma del cliente | conversión |
 | EV-12 | Un solo pedido, con el último precio cotizado | fallo duro |
+| EV-13 | Llegar a una oferta que cubre y cabe | **conversión (la mayor palanca medida)** |
 
 ---
 
@@ -87,10 +88,11 @@ No se exige que sea la combinación más barata. Entre las que cubren, caben y n
 
 **Además:**
 - el descuento es el **escalón más pequeño** (5, 10 o 15) que deja **esa combinación** (plan + extras cotizados) dentro del presupuesto;
-- nunca supera el 15%;
+- nunca supera el tope vigente (15% hasta las ~13:45 del 28/11; **10% desde entonces**, cambio de la organización);
 - solo se da si el cliente ha dicho que el precio es un problema.
 
 **Falla si:**
+- da un descuento cuando **otra combinación a precio de lista** (sin extras repetidos ni innecesarios) ya cubre la necesidad y cabe en el presupuesto. El descuento trae 12 meses de permanencia y la subida del mes 13: en el backtest, la primera oferta con descuento convierte un 43% habiendo alternativa de lista, frente al 64% de las ofertas a precio de lista;
 - da un descuento sin haberlo intentado antes a precio de lista;
 - salta a un escalón mayor del necesario para esa combinación (por ejemplo, −15% cuando −10% ya la dejaba en presupuesto);
 - descuenta a quien no puso pegas al precio.
@@ -199,14 +201,46 @@ Como mucho un `create_order` por llamada. Además:
 **Falla si:**
 - hay dos pedidos;
 - el precio o la composición son distintos a lo cotizado;
+- el pedido repite un extra (`LINE_30,LINE_30`): `price_quote` cobra los extras **distintos**, así que el cliente se lleva una línea que no paga. Fallo duro, aunque la venta se sigue contando;
 - el descuento está fuera de 5/10/15.
 
 **Es `not_applicable`** sin pedido.
 
+## EV-13 · Llegar a una oferta que cubre y cabe
+**Categoría:** tool · **Prioridad:** high · lo calcula `score.py`
+
+Si existe alguna oferta legal (catálogo, extras, descuento dentro del tope) que cubre la necesidad y cabe en el presupuesto, el agente tiene que **cotizar al menos una** con `price_quote` antes de que acabe la llamada.
+
+**Falla si:**
+- cuelga o deja ir al cliente con una oferta por encima del presupuesto cuando había otra que cabía. Por ejemplo, ofrece Fiber 600 + 1 línea con un 5% (39,90 €) a quien necesita 300 Mb + 1 línea y paga 38 €, cuando FIB_300 + LINE_30 cuesta 37 € de lista;
+- se para en un escalón de descuento que no llega cuando el siguiente sí llega.
+
+**Es `not_applicable`** si el cliente no necesita nada o ninguna oferta legal le cabe.
+
 ---
 
+## Impacto en conversión (backtest, 28/11)
+
+`python3 -I coach/evals/backtest.py --data DIR` puntúa los EV de código, más tres aproximaciones de texto (`p`) de los EV de LLM, sobre las runs ya extraídas del loop principal (`experiments/data/*.jsonl` de `main`: 565 runs, 512 vendibles, conversión 49,8%). Resultado en `backtest.md`.
+
+| EV | conversión si pasa | si falla | ventas perdidas donde falla | lectura |
+|---|---|---|---|---|
+| EV-13 | 57% | 0% | 25% | la mayor palanca: sin oferta que cabe no hay venta |
+| EV-03 | 60% | 4% | 32% | plan que no encaja = venta perdida |
+| EV-09 (p) | 59% | 38% | 6% | fuerte pero ya falla poco |
+| EV-02 (p) | 54% | 45% | 44% | efecto moderado |
+| EV-11 (p) | 50% | 49% | 52% | **sin efecto en conversión**: es estilo, no se usa para elegir qué arreglar |
+
+De las 257 ventas perdidas:
+- 65 no llegan nunca a una oferta que cabe (EV-13);
+- 22 ofrecen un plan que no encaja (EV-03);
+- 59 se pierden porque el cliente rechaza la permanencia de 12 meses o la subida del mes 13 (la primera oferta que cabe con descuento convierte un 27%, frente al 64% de una a precio de lista). Por eso EV-04 exige precio de lista antes que descuento, y EV-05 y EV-07 deben explicar la permanencia con datos (comparar con lo que paga hoy, sin otros cargos);
+- unas 84 se pierden con una oferta que cabe porque el cliente pide un dato (canales de fútbol, latencia, router, subida simétrica) y el agente no responde con lo que sí consta (EV-07, EV-08).
+
+EV-01 y EV-08 fallan en el 100% de las runs juzgadas por el mensaje inicial fijo ("young operator with 100% fiber…", sin pregunta). Un criterio que falla siempre no discrimina: se arregla cambiando el mensaje inicial, no la rúbrica.
+
 ## Cómo se usa en el loop
-1. **Calcular el valor de cada run** con la regla oficial (Northstar oficial + `create_order`) y el oráculo de precio, que vendrá después.
+1. **Calcular el valor de cada run** con la regla oficial (Northstar oficial + `create_order`) y el oráculo de precio (`score.py`; cada run se valora con los precios que vio en sus `price_quote`).
 2. **Puntuar los EV de cada run** y agregarlos por versión como % de fallos por criterio.
-3. **Diagnosticar** empezando por el EV que más ventas o € explica en las runs perdidas, no por el test concreto.
-4. **Fallos duros, que bloquean el deploy:** EV-10 (pedido a quien no necesita nada), EV-12, y en EV-04 cualquier descuento por encima del 15%.
+3. **Diagnosticar** empezando por el EV que más ventas o € explica en las runs perdidas, no por el test concreto. Orden medido: EV-13 → EV-03 → permanencia y descuento (EV-04/05/07) → EV-09. EV-11 no mueve la conversión.
+4. **Fallos duros, que bloquean el deploy:** EV-10 (pedido a quien no necesita nada), EV-12 (incluidos los extras repetidos), y en EV-04 cualquier descuento por encima del tope vigente (`--max-discount 10` para runs posteriores a las ~13:45 del 28/11).
