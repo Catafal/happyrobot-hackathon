@@ -117,3 +117,38 @@ What we learned:
 2. **H3 shows no lift.** The objection-gate sale rate went 0.75 → 0.50 → 0.38 across screens (mean 0.54 vs live 0.50). The objection losses that remain are fact questions no source answers (call allowance, ping, coverage), not missing arguments.
 3. **The spare-line confusion on 1G plans resists prompt wording.** P-008 fixed in S2, back in S3. A prompt rule isn't enough; it may need a catalog-level change (out of scope: plans are fixed).
 4. **Process:** iterating on one-round screens chases noise. The next attempt should screen 2 rounds from the start, or test only mechanically verifiable changes.
+
+## Retro
+
+Reference: live 002 (4 public rounds, [002-results.md](002-results.md)). Candidate: the 3 one-round screens pooled (004 / 004b / 004c, so 3 runs per buyer on 3 commits). One reference and one candidate run per mover were read with `view_run`. Holdout transcripts were not read.
+
+### Buyer movers (mean EUR, live -> 004 screens)
+
+| Buyer | Live -> 004 | Divergent turn and why | Caused by 004? |
+|---|---|---|---|
+| P-020 | 300 -> 627 | Both fell back to FIB_300 at 37 (which misses the need). The candidate buyer re-asked for 600 Mb and got 5% (52.25). The live buyer hung up. | Unclear (buyer re-asked) |
+| P-015 | 828 -> 552 | S3 (run 79ac6e32-aea4-42a6-b82f-277e81f4dbe5): `create_order` fired while the buyer was still asking about calls and penalties, so Northstar failed. Live answered first, then closed. | Unclear (premature order is not in the edit) |
+| P-016 | 495 -> 220 | Buyer asked about call limits. The candidate said twice "I don't have those call-limit details" and offered nothing confirmed. Live was only asked the price. | Unclear (buyer-driven; non-answer hurt) |
+| P-012 | 621 -> 828 | Same flow. The live buyer asked upload speed and walked; the candidate buyer never asked. | No (buyer variance) |
+| P-009 | 408 -> 544 | Live ordered LINE_30+MESH without quoting that combination, so the order was invalid. The candidate quoted 68 with MESH, then ordered. | **Yes:** "order = last quote" description |
+| P-011 | 111 -> 0 | Against "36 elsewhere, what advantage?" the candidate listed features and offered no price lever (5% = 35.15, or 37 at list). | Unclear (the rule allowed a price; agent chose features) |
+| P-006 | 261 -> 348 | The live buyer refused at the opener; the candidate buyer engaged. | No (buyer variance) |
+| P-010 | 252 -> 168 | S3: asked whether the price is guaranteed, the candidate hedged ("can't guarantee it indefinitely"). Live said "it's the list price, not a promotion". | Unclear (over-caution) |
+| P-003 | 625 -> 552 | S2 never offered MESH, even when asked about WiFi equipment. | **Yes:** 004b "extras only add" wording (fixed in 004c) |
+| P-017 | 1,117 -> 1,101 | S1 waived the 49 setup fee after the buyer had accepted it. | Unclear |
+
+### Hypothesis verdicts
+- **H1 · price guard: held mechanically, no EUR effect.** 0 quotes without discount_pct and 0 orders != last quote in 81 runs. One direct win (P-009: the order now matches the quote). Live already sent discount_pct, so there was no leak to recover.
+- **H3 · objection handling: failed.** The gate sale rate was 0.54 vs 0.50 on live, within noise. Two signs it made the agent too cautious: P-016 and P-010 lost on hedged non-answers where live said a confirmed positive. P-011 got features instead of a price.
+- **004b/004c line-extra fix: partly held.** The invented statements were gone in S2, but MESH was suppressed (P-003), and P-008 re-added LINE_UNL in S3 while saying it "costs nothing".
+- **New failure modes:**
+  - Premature order (P-015 S3).
+  - Unasked setup waiver (P-017 S1).
+  - Mid-call switch to Spanish (P-003, P-015, P-017), seen in all 3 screens. The 004 edits contain no Spanish text, and 001 also switched language (see 001-results), so the cause is unknown.
+
+### Process findings
+- **Measurement · 1-round screens drove the decision.** S1 (+1,138 public) queued 004 for the fast gate, and two more rounds regressed to the mean (-5). Single-round sd is about 1,056, so a 1-round "beats live" is a coin flip, and three edit cycles were spent chasing it.
+- **Measurement · commit ids looked mismatched three times.** Each screen's runs report the branch's *working* commit id, which becomes the next commit's id. S1 reported 01a221d2-bbf6 (later = 004b), S2 reported 01a221dd-841c (later = 004c), S3 reported 01a221e5-a6a7. Every scorer flagged a "mismatch" and it had to be resolved from branch history. CLAUDE.md rule 6 says "run snapshot" but doesn't say a snapshot can be a future commit id.
+- **Tool economy · LLM scoring when a deterministic scorer existed.** `coach/score.py` (with tests) landed at 12:14, yet S2 and S3 were scored by subagents at 150-285k tokens each. `get_adversarial_test_runs` returns about 75k characters per test, and a screen needs 27 calls.
+- **Missing information · prompt text unreadable.** `get_prompt_editing_context` returns `forbidden (component.view)` for this account on every branch. Alicia's exact objection text couldn't be copied, and the new section was placed blind, anchored on a sentence 002 added. There's no copy of the live prompt in the repo.
+- **Coordination · overlapping ideas.** Queue row "003 · price_quote trap fix (one of each extra, base plan meets speed)" was claimed "to build" with no branch, which forced this attempt to number 004. 004b/004c then touched the same extras logic. The lock rules were followed: screens ran without the lock as rule 10 allows, the branch was registered and evidence pushed within minutes at every phase.
