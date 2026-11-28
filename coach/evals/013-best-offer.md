@@ -25,3 +25,20 @@ SQL checked against the Twin before wiring, 6/6 as expected: P-011 FIB_300+LINE_
 ## Runs
 
 Smoke (1 run each): P-011 694e3d6d-fbf2-4b65-be4f-c1df1b01484c · H-07 3db47276-0b34-4c98-91b5-8932933cbc15 · D-01 bd630ea9-3f21-4b61-bef5-95e3f0c9f51f.
+
+## R1 + R2 (v1: commit labelled 01a2226f-0b3a, SQL v1, rows exposed) · 110 runs launched 14:57-15:02
+
+Extracted with main's `coach/EXTRACT.md` + `extract.py` (patched copy `extract_emptysteps.py`: an empty tool result `{"steps":[]}` crashed the original). P + G scored (D + H still extracting):
+
+| variant | set | runs | CR | EUR/run | avg ticket | hard fails |
+|---|---|---|---|---|---|---|
+| 008b live (4 rounds) | P | 80 | 56% | 326 | 652 | 1 |
+| 013 v1 | P | 40 | 53% | 292 | 614 | 4 |
+| 008b live | G | 80 | 57% | 310 | 637 | 4 |
+| 013 v1 | G | 40 | 32% | 228 | 830 | 7 |
+
+**v1 is worse: not for the queue.** Two causes, both fixed on the branch:
+1. **SQL v1 fixed the fiber tier before checking lines**: 300 Mb + 2 lines (or 4 unlimited lines) returned no row; 11 of 120 best_offer calls came back empty (7 runs). v2 (commit 01a2226f-0b3a) takes the lowest tier among combos that cover; checked on the Twin (G-10 -> FIB_600_1+LINE_30+TV 60, G-04 -> FIB_1G_4 -10% 80.10, H-07 unchanged).
+2. **The agent flipped `setup_waived` to true in create_order** on plans with no setup fee (MOB_1, FIB_300, FIB_600_1) after quoting false: same price, but order != last quote, so strict = 0 (11 runs, all the 013 hard fails). v3 tool description: setup_fee 0 is not a waiver; copy every field from the last price_quote.
+
+Counterfactual (same runs, setup_waived copied from the quote): P CR 64% (23/36) vs 008b 56%; G 50% (17/34) vs 57% (G still carries the v1 empty-SQL losses). Needs a v3 round to confirm.
