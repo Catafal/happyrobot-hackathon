@@ -4,6 +4,20 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v6 · 12:30 · discarded (never deployed) · experiment 004
+made by:  coach (revenue-anatomy session)
+branch:   `coach-004-price-guard` (01a221d1-8be2-7b6a-86ec-acf2aa21a722), commits 01a221d1-8be8 (004), 01a221d2-bbf6 (004b), 01a221dd-841c (004c), forked from live 01a221cd-adfd. Tool descriptions (price_quote, create_order) + one prompt section.
+evidence: [revenue anatomy](experiments/000-revenue-anatomy.md): price_quote silently applies 15% when discount_pct is omitted (exp-3 v7: 25/25 ordered runs), and the objection gate is the weakest buyer gate (sale rate 0.42).
+change:   H1: price_quote/create_order descriptions say always send discount_pct (0 = list) and order only with the last quote's exact arguments. H3: "Handling objections" (answer once with a concrete number or fact, accept a second no; Alicia's exp-3 idea). 004b/004c: fix 2 invented statements (spare line on 1G plans is free; extras only add).
+result:   3 one-round screens × 27 vs live public 6,580.9 / holdout 766.6:
+          - 004: 7,719.0 / 1,279.8
+          - 004b: 6,100.0 / 180.0
+          - 004c: 5,908.0 / 180.0
+          - mean: 6,575.7 / 546.6
+          Mechanical: 0 quotes without discount_pct and 0 orders ≠ last quote in 81 runs; 0 hard-rule breaks.
+decision: Discarded. The first screen's +1,138 was single-round noise; the mean equals live. H1 is EUR-neutral on live (002 already sends discount_pct); H3 showed no lift. Live stays 01a221cd-adfd. [Report](experiments/004-price-guard-objections.md).
+next:     Screen 2 rounds from the start; keep the H1 text as a safety patch for any prompt that triggers the 15% default.
+
 ## v5 · 11:58 · deployed (fast lane) · experiment 002
 made by:  coach, deploy approved by Jordi
 branch:   `coach-002-compose` commit 01a221b5-0588-7540-b1e8-ea9a6551cc0a, merged via HappyRobot PR #2 into `development-branch` -> merge commit 01a221cd-adfd-7a9e-a251-b86fcaf78cf5, deployed as "Deployment af78cf5" (published, 100% traffic). Verified: live commit = development-branch head.

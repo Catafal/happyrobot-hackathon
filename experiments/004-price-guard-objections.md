@@ -6,7 +6,7 @@
 | Coach or hand edit | Coach (revenue-anatomy session) |
 | Reference HappyRobot commit | Live `development-branch` 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 (Deployment af78cf5 = attempt 002) |
 | Candidate branch and commit | `coach-004-price-guard` (branch id 01a221d1-8be2-7b6a-86ec-acf2aa21a722), commit 01a221d1-8be8-7b11-a095-ca391b7c6566. `compare_commits` vs live: exactly Prompt, price_quote, create_order modified |
-| Decision | Screen beats live, queued for the fast gate (`/pr-gate 004 fast`, lock holder) |
+| Decision | **Discarded** (not deployed): 3 one-round screens (004 / 004b / 004c) average public 6,575.7 vs live 6,580.9 and holdout 546.6 vs 766.6. The first screen's +1,138 was noise. H1 guard verified mechanically (0 omissions in 81 runs) but adds no EUR on live |
 | Final deployed commit | — |
 
 ## Evidence and change
@@ -91,4 +91,29 @@ Re-screen S2 (1 round × 27) run IDs in [004-runs.md](004-runs.md). Runs report 
 - The prompt bullet now says the spare-line rule "is about lines only: still add MESH or TV_PACK when the need calls for them".
 - `compare_commits` vs live: still exactly Prompt, price_quote, create_order.
 
-Screen S3 (1 round × 27) run IDs in [004-runs.md](004-runs.md). Results pending. Watch P-003 and P-009 (MESH quoted?) plus P-008 and H-01 (no line swaps).
+Screen S3 (1 round × 27) run IDs in [004-runs.md](004-runs.md). Runs report working id 01a221e5-a6a7-75a9-96ad-6f9838a09e7f (branch history: 004c 01a221dd-841c is the head, no foreign commits). Scores: [004c-screen-scored.csv](004c-screen-scored.csv).
+
+### S3 results and decision
+
+| Screen | Commit | Public strict | Holdout strict | Objection gate | Invented statements |
+|---|---|---:|---:|---:|---:|
+| Live (002, 4 rounds) | 01a221cd-adfd | 6,580.9 | 766.6 | 0.50 | — |
+| S1 · 004 | 01a221d1-8be8 | 7,719.0 | 1,279.8 | 6/8 | 2 |
+| S2 · 004b | 01a221d2-bbf6 | 6,100.0 | 180.0 | 4/8 | 0 clear |
+| S3 · 004c | 01a221dd-841c | 5,908.0 | 180.0 | 3/8 | 2 |
+| **Mean of 3 screens** | | **6,575.7** | **546.6** | 0.54 | |
+
+S3 details:
+- 0 quotes without discount_pct, 0 orders ≠ last quote, 0 hard-rule breaks.
+- P-009 quoted MESH and sold (816), but P-003 did not get MESH.
+- P-008 again added LINE_UNL (81, over budget) and said the line "costs nothing" (run 3834f4f9-600d-408e-b39e-705e200e77f4).
+- P-001 called 29 "the lowest available price" (run 7efaac44-3526-4c29-87ef-8cd58fc834b9).
+- P-015 ordered on a question, so Northstar failed (run 79ac6e32-aea4-42a6-b82f-277e81f4dbe5).
+
+**Decision: discarded, not queued.** Pre-registered check 1 (public > live) fails on S2 and S3, and on the 3-screen mean. The S1 lead was within single-round noise (sd ≈ 1,056), and two more rounds regressed to live.
+
+What we learned:
+1. **H1 works mechanically but is EUR-neutral on live.** 0 omitted discount_pct and 0 order/quote mismatches in 81 runs. Live (002) already passed discount_pct, so the guard prevents a leak live doesn't have. Keep the text as a ready-made safety patch if a future prompt triggers the omission (as exp-3 v7 did).
+2. **H3 shows no lift.** The objection-gate sale rate went 0.75 → 0.50 → 0.38 across screens (mean 0.54 vs live 0.50). The objection losses that remain are fact questions no source answers (call allowance, ping, coverage), not missing arguments.
+3. **The spare-line confusion on 1G plans resists prompt wording.** P-008 fixed in S2, back in S3. A prompt rule isn't enough; it may need a catalog-level change (out of scope: plans are fixed).
+4. **Process:** iterating on one-round screens chases noise. The next attempt should screen 2 rounds from the start, or test only mechanically verifiable changes.
