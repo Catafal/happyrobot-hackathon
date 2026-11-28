@@ -14,6 +14,13 @@ result:   SCORE-P (organizers' specs) × 2: 6,106.3 vs live 5,283.2 (+823, withi
 decision: Discarded: 0-invented-claims gate fails. Live stays 010. [Report](experiments/013-unknown-detail.md).
 013b:     same branch, commit 01a22272-08c7: describe quotes only from price_quote args, calls/guarantees as can't-confirm. SCORE-P × 2: 4,579.1 vs live 5,283.2, 2 orders before the yes. Discarded.
 
+## v15 · 15:47 · deployed · attempt 016 (agent model -> Fable)
+made by:  coach (approaches session), on Jordi's explicit request ("let's go with fable"); Jordi cleared the unknown uncommitted Prompt edit on development-branch in the web app
+branch:   `coach-016-fable` (01a22299-f907-76b3-aa53-21247f15453e), commit 01a22299-f90a-735c-aea9-32a3cdca5d0a = live 010 prompt + model claude-fable-5-1 (was gpt-5.6-luna). HappyRobot PR #8 -> merge commit 01a2229d-d1c7-77cd-8ca7-280fc0f07756, "Deployment 0f07756" (published, 100%). Verified: live = development-branch head.
+why:      The same 010 agent scored 5,581 / 7,824 / ~2,700 on three board snapshots; Jordi chose a stronger model. 012 (gpt-6.1-sol) had failed to reply at all, so a smoke test came first.
+result:   Smoke only (not gated on SCORE-P rounds; no time before 15:55): P-004 MOB_1 at 15 after an explicit yes; P-003 FIB_1G_2+MESH at 66.60 (10%, setup waived, commitment stated) after an explicit yes; correct tool calls, clean end_conversation. Platform PR test gate (warn-only): 21 of 27 tests passed.
+next:     Audit the first board snapshot scored on Fable (lost sales and their pattern).
+
 ## v14 · 15:27 · rolled back to 010 · attempt 015
 made by:  coach (approaches session), requested by Jordi in chat ("get at least 7.8k again")
 branch:   `coach-015-rollback-010` (01a2228b-c4b3-7c89-81f4-8c8c241b58bd), commit 01a2228b-e2a0-76cb-97f4-1cc16a94b11f = revert of merge 01a2227c-a5a2 (008c). HappyRobot PR #7 -> merge commit 01a2228c-5236-7a36-9458-8b35e6efcd0d, "Deployment 6efcd0d" (published, 100%). Verified: live = development-branch head. Agent = 010.

@@ -2,7 +2,7 @@
 
 ## Development deployment
 
-Live: **v14 · rolled back to 010**, merge commit `01a2228c-5236-7a36-9458-8b35e6efcd0d` ("Deployment 6efcd0d"), 15:27 Madrid. Official: 010 scored 7,824 at the 15:00 snapshot, 008c ~4,200 at 15:15. See [CHANGELOG v14](CHANGELOG.md).
+Live: **v15 · 016 = 010 prompt on claude-fable-5-1**, merge commit `01a2229d-d1c7-77cd-8ca7-280fc0f07756` ("Deployment 0f07756"), 15:47 Madrid. Smoke-tested only. See [CHANGELOG v15](CHANGELOG.md). Previous: v14 010 on gpt-5.6-luna `01a2228c-5236`.
 
 ## Internal results
 

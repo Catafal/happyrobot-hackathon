@@ -4,7 +4,7 @@ One row per approach the team has tried, is running, or has queued, whoever owns
 
 **Rule:** add a row the moment an idea gets a name (even before a branch exists), and update its status at every phase (queued → building → screening → gated → deployed / discarded). Then `git pull`, commit and push.
 
-Live now: **010 (rollback 015)**, commit `01a2228c-5236-7a36-9458-8b35e6efcd0d` (15:27). Official: 010 7,824 vs 008c ~4,200.
+Live now: **016 · 010 prompt on claude-fable-5-1**, commit `01a2229d-d1c7-77cd-8ca7-280fc0f07756` (15:47). Smoke-tested only.
 
 ## Agent changes
 
@@ -27,6 +27,7 @@ Live now: **010 (rollback 015)**, commit `01a2228c-5236-7a36-9458-8b35e6efcd0d` 
 | 010 | Hotfix: discount steps "5 or 10" after the organizers' 10% cap | Jordi (approaches session) | `coach-010-cap10-hotfix` | Deployed 13:55, replaced by 008b at 14:08 | rule-compliance, not measured | [CHANGELOG v9](CHANGELOG.md) |
 | 008c | 008b without the competitor line (ladder 5 → 10 only) | Jordi (approaches session) | `coach-008c-ladder10-only` | Deployed 15:10, rolled back 15:27 (official ~4,200 vs 010 7,824) | vs 010: W +296, public +1,008, holdout +457 pooled | [008b report](experiments/008b-ladder10-competitor.md) |
 | 012 | Rollback to 010 (revert of 008b) | Jordi (approaches session) | `coach-012-rollback-010` | Deployed 14:50, replaced by 008c at 15:10 | — | [CHANGELOG v12](CHANGELOG.md) |
+| 016 | Agent model gpt-5.6-luna → claude-fable-5-1 on the 010 prompt (Jordi's call after board variance 2.7k–7.8k) | Jordi (approaches session) | `coach-016-fable` | **Deployed 15:47** (smoke: 2/2 valid sales) | — | [CHANGELOG v15](CHANGELOG.md) |
 | 011 | Competitor rule only, on live 010: named cheaper rival (BlueWave 45) -> quote the smallest step that beats it (10% = 44.10), never above 10%. Isolates the competitor answer from 008b's forced ladder | Jordi (competitor-drop side session) | `coach-011-competitor-rule` (01a2223f-a6c2), commit 01a2223f-a8cd | Discarded 14:20: superseded by 008b (live 14:08, same competitor lever); screen not scored | — | [011](experiments/011-competitor-rule.md) |
 | 012 | Agent model upgrade only, on live 008b: gpt-5.6-luna (cost tier) -> gpt-6.1-sol. Losses are instruction-following misses (ladder not climbed, order != quote, hedging) the prompt already covers | Jordi (competitor-drop side session) | `coach-012-model-sol` (01a2224b-7e9f), commit 01a2224b-7ea8 | Discarded 14:28: hard fail, agent silent after its opening with gpt-6.1-sol (0 orders in 30/30) | public 0 vs 6,385.0 | [012](experiments/012-model-sol.md) |
 | 013 | Unknown-detail answer map: get_catalog description says when to call it; prompt answers sourced/derived details with the fact, admits only true unknowns once | Jordi (coach session, loss-anatomy) | `coach-013-unknown-detail` (01a22271-1125) + `coach-013-live-ref` (01a22271-1ad6) | Discarded (screen): 013 had 4 invented claims; 013b 4,579 vs live 5,283 | 013 +823 (noise), 013b −704; unknown turns not reduced | [013](experiments/013-unknown-detail.md) |

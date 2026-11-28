@@ -8,18 +8,18 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `taken` (`free` / `taken`) |
-| Owner (person + session) | Jordi · Claude Code "approaches" session, taken 15:41 for 016 (agent model -> Fable), on Jordi's explicit request |
-| Attempt | 016 · 010 with the agent model switched to Fable; smoke test then deploy by 15:55 if it converses and orders |
-| HappyRobot branch | `coach-016-fable` (from development-branch) |
-| Started (Madrid) | 2026-11-28 15:41 |
-| Current step | 016 built (commit 01a22299-f90a); smoke runs P-003/004/006/007 launched 15:42 |
-| Next action | Smoke run, deploy or keep 010 |
-| Last updated (Madrid) | 2026-11-28 15:41 |
+| Status | `free` (`free` / `taken`) |
+| Owner (person + session) | none. Released by the approaches session at 15:48 after deploying 016 (Fable) |
+| Attempt | — (last: 016 Fable deployed 15:47) |
+| HappyRobot branch | — |
+| Started (Madrid) | — |
+| Current step | — |
+| Next action | Freeze until 16:00. Rollback target if Fable misbehaves before 15:55: 010 = 01a2228c-5236 |
+| Last updated (Madrid) | 2026-11-28 15:48 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
-- `development-branch` head = live development deployment = merge commit `01a2228c-5236-7a36-9458-8b35e6efcd0d` ("Deployment 6efcd0d", attempt 015 = rollback to 010), verified 2026-11-28 15:27. Previous: 01a2227c-a5a2 (008c), 01a2226c-3afe (010).
+- `development-branch` head = live development deployment = merge commit `01a2229d-d1c7-77cd-8ca7-280fc0f07756` ("Deployment 0f07756", attempt 016 = 010 prompt on claude-fable-5-1), verified 2026-11-28 15:47. Previous: 01a2228c-5236 (010 on luna).
 
 ## Deploy queue (fast lane until 15:15, see CLAUDE.md loop step 6)
 
