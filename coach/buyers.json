@@ -298,5 +298,86 @@
   "fiber_min": 600,
   "lines": 2,
   "budget": 44
+ },
+ "W-01": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 52
+ },
+ "W-02": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 46
+ },
+ "W-03": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 55
+ },
+ "W-04": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 48
+ },
+ "W-05": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 45
+ },
+ "W-06": {
+  "fiber_min": 600,
+  "lines": 2,
+  "tv": true,
+  "budget": 59
+ },
+ "W-07": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 50
+ },
+ "W-08": {
+  "fiber_min": 600,
+  "lines": 3,
+  "budget": 56
+ },
+ "W-09": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 47
+ },
+ "W-10": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 51
+ },
+ "W-11": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 46
+ },
+ "W-12": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 53
+ },
+ "W-13": {
+  "fiber_min": 600,
+  "lines": 1,
+  "budget": 44
+ },
+ "W-14": {
+  "fiber_min": 1000,
+  "lines": 2,
+  "budget": 70
+ },
+ "W-15": {
+  "fiber_min": 300,
+  "lines": 0,
+  "budget": 28
+ },
+ "W-16": {
+  "fiber_min": 600,
+  "lines": 1,
+  "budget": 45
  }
 }

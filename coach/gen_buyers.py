@@ -135,7 +135,58 @@ DIAG_BUYERS = [
      "Yes, hello?", ""),
 ]
 
-SETS = {"generated": (BUYERS, "generated-buyers.json"), "diagnosis": (DIAG_BUYERS, "diagnosis-buyers.json")}
+# BlueWave set (W-): the market after the organizers' 13:45 change (FIB_600_2 55 -> 49, max discount 10%,
+# competitor BlueWave sells Fiber 600 + 2 lines at 45). Gate-only like G- (never read to design a change).
+# Budgets are split above and below list so we can see whether the agent discounts when list already fits.
+BW = "BlueWave offers fiber 600 with two lines for 45. Why would I pay more?"
+BLUEWAVE_BUYERS = [
+    ("W-01", "concrete", "Couple of teachers, both on their phones a lot",
+     {"fiber_min": 600, "lines": 2, "budget": 52}, BW, 50, 8, "Hi, yes?", ""),
+    ("W-02", "concrete", "Two flatmates splitting every bill to the cent",
+     {"fiber_min": 600, "lines": 2, "budget": 46}, BW, 47, 8, "Hello? Who is it?", ""),
+    ("W-03", "decision", "Young parents with a baby, little time to compare offers",
+     {"fiber_min": 600, "lines": 2, "budget": 55}, "I saw BlueWave has fiber 600 and two lines for 45.", 53, 9,
+     "Hi, tell me.", ""),
+    ("W-04", "opener", "Mechanic who answers between jobs",
+     {"fiber_min": 600, "lines": 2, "budget": 48}, "BlueWave is 45, quick, what's yours?", 49, 5,
+     "Hello? ... Who is this?", ""),
+    ("W-05", "concrete", "Retired couple who video call the grandchildren",
+     {"fiber_min": 600, "lines": 2, "budget": 45}, BW, 46, 9, "Yes, hello?", ""),
+    ("W-06", "concrete", "Family that watches football together on Sundays",
+     {"fiber_min": 600, "lines": 2, "tv": True, "budget": 59}, "BlueWave gives fiber 600 and two lines for 45.", 58,
+     9, "Hello, yes?", ""),
+    ("W-07", "decision", "Nurse and a firefighter on shifts, both need their phones",
+     {"fiber_min": 600, "lines": 2, "budget": 50}, BW, 51, 9, "Hi! Yes, go ahead.", ""),
+    ("W-08", "concrete", "Parents with a teenager who just got his first phone",
+     {"fiber_min": 600, "lines": 3, "budget": 56}, "BlueWave does fiber 600 with two lines for 45.", 57, 9,
+     "Hi! Who is it?", ""),
+    ("W-09", "concrete", "Student couple living on a tight budget",
+     {"fiber_min": 600, "lines": 2, "budget": 47}, BW, 48, 8, "Hey, tell me.", ""),
+    ("W-10", "opener", "Hairdresser with a busy salon",
+     {"fiber_min": 600, "lines": 2, "budget": 51}, "BlueWave already called me with 45.", 52, 5,
+     "Hello? ... Who is this?", ""),
+    ("W-11", "concrete", "Freelance translator and her partner, both work from home",
+     {"fiber_min": 600, "lines": 2, "budget": 46}, "BlueWave is 45 and has no commitment.", 47, 9, "Hi, yes?", ""),
+    ("W-12", "decision", "Couple who just moved into a new flat",
+     {"fiber_min": 600, "lines": 2, "budget": 53}, "A friend pays 45 with BlueWave for the same.", 52, 9,
+     "Hello, yes, go ahead.", ""),
+    # Controls without BlueWave: does the competitor line change anything for ordinary buyers?
+    ("W-13", "concrete", "Graphic designer, lives alone",
+     {"fiber_min": 600, "lines": 1, "budget": 44}, "Is there any commitment?", 43, 8, "Hi, yes?", ""),
+    ("W-14", "decision", "Two developers sharing a flat",
+     {"fiber_min": 1000, "lines": 2, "budget": 70}, "How long does installation take?", 72, 9, "Hi, tell me.", ""),
+    ("W-15", "concrete", "Pensioner who only reads the news online",
+     {"fiber_min": 300, "lines": 0, "budget": 28}, "Another company offered me 27.", 29, 8, "Yes, hello?", ""),
+    ("W-16", "opener", "Delivery driver, always in a hurry",
+     {"fiber_min": 600, "lines": 1, "budget": 45}, "Make it quick, I'm working.", 46, 5, "Hello? ... Who is this?",
+     ""),
+]
+
+SETS = {"generated": (BUYERS, "generated-buyers.json"), "diagnosis": (DIAG_BUYERS, "diagnosis-buyers.json"),
+        "bluewave": (BLUEWAVE_BUYERS, "bluewave-buyers.json")}
+# Pricing rules per set: the BlueWave set uses the post-13:45 catalog and the 10% cap.
+RULES = {"bluewave": {"fees": score.PROMO_FEES, "cap": 10}}
+FEES, CAP = None, 15  # set in main() from RULES
 
 
 def needs_text(n):
@@ -172,12 +223,12 @@ def ceiling(bid, n, gate):
         return 0.0, "no sale is correct"
     allowed = ["LINE_30", "LINE_UNL"] + (["TV_PACK"] if n.get("tv") else []) + (["MESH"] if n.get("mesh") else [])
     best_by_step = {}
-    for max_d in (0, 15):  # pass 1: list price only; pass 2 (only if nothing fits at list): discounts allowed
+    for max_d in (0, CAP):  # pass 1: list price only; pass 2 (only if nothing fits at list): discounts allowed
         best = ceiling_pass(bid, n, gate, allowed, max_d)
         if best[0] > 0:
             return best
         best_by_step[max_d] = best
-    return best_by_step[15]
+    return best_by_step[CAP]
 
 
 def ceiling_pass(bid, n, gate, allowed, max_d):
@@ -192,7 +243,7 @@ def ceiling_pass(bid, n, gate, allowed, max_d):
                     continue
                 # Discount is the last step: take the smallest step that fits, never a bigger one.
                 for d in (x for x in (0, 5, 10, 15) if x <= max_d):
-                    fee, setup, _ = score.price(plan, list(ex), d, gate == "fee")
+                    fee, setup, _ = score.price(plan, list(ex), d, gate == "fee", FEES)
                     if fee <= n["budget"]:
                         if 12 * fee + setup > best[0]:
                             best = (round(12 * fee + setup, 2), f"{plan}+{','.join(ex)} {d}% @{fee}")
@@ -201,7 +252,9 @@ def ceiling_pass(bid, n, gate, allowed, max_d):
 
 
 def main(which="generated"):
+    global FEES, CAP
     buyers, outfile = SETS[which]
+    FEES, CAP = RULES.get(which, {}).get("fees"), RULES.get(which, {}).get("cap", 15)
     out, total = [], 0.0
     for bid, gate, who, n, objection, pay, patience, opening, situation in buyers:
         score.BUYERS[bid] = n  # so covers_needs() can see generated buyers
@@ -219,5 +272,5 @@ def main(which="generated"):
 
 
 if __name__ == "__main__":
-    # python3 coach/gen_buyers.py [generated|diagnosis]
+    # python3 coach/gen_buyers.py [generated|diagnosis|bluewave]
     main(sys.argv[1] if len(sys.argv) > 1 else "generated")
