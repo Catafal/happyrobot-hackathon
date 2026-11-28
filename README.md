@@ -40,9 +40,10 @@ A Claude Code coach that improves Pablo, the HappyRobot sales agent ("Nimbus sal
 | v5 · 002 | Build a plan that fits the budget at list price before any discount | **+€1,302/round** public, 58% conversion, deployed |
 | v9 · 010 | Organizers' 13:45 rule change (cap 15% → 10%, BlueWave competitor): cap the discount steps at 10% | Live within 10 minutes, no order over the cap |
 | v12 | 008b's "beat the competitor price" line lost €941/round on BlueWave buyers | Rolled back to 010 |
-| v13 · 008c | Forced ladder: ask the buyer's maximum, then quote 5% and 10% before replying | Beats 010 on BlueWave, public and holdout sets, 0 rule breaks, deployed |
+| v13 · 008c | Forced ladder: ask the buyer's maximum, then quote 5% and 10% before replying | Beat 010 on our internal BlueWave, public and holdout sets; deployed 15:10 |
+| v14 · 015 | Official board: 008c ~4,200 vs 010 7,824. The ladder quoted discounts to buyers who fit at list price | Rolled back to 010 (15:27) |
 
-Discarded with evidence: facts and objection prompts (001, 004, 005), the budget ladder as a judgment call (006), the competitor-match rule (011), and a model swap (012). Details in [CHANGELOG.md](CHANGELOG.md).
+Discarded with evidence: facts and objection prompts (001, 004, 005, 013), the budget ladder as a judgment call (006), the competitor-match rule (011), and a model swap (012). The same 010 agent read 5,581, 7,824 and ~2,700 on three board snapshots, so one board round can't rank versions. Details in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
