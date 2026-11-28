@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `taken` (`free` / `taken`) |
-| Owner (person + session) | Jordi · Claude Code conversion-funnel session, taken on Jordi's request at 12:43 (005 parked by the loop-1 session) |
-| Attempt | 006 · budget-ladder. **Built by the revenue-anatomy session** (plan [.claude/tasks/006-fit-budget-ladder.md](.claude/tasks/006-fit-budget-ladder.md)); this session's duplicate plan [006-budget-ladder.md](.claude/tasks/006-budget-ladder.md) is superseded |
-| HappyRobot branch | `coach-006-budget-ladder` (branch id 01a221f6-5732-74cc-bc20-1ac1120c22b9), commit 01a221f6-5737-7459-91aa-e407a54dba8e, parent `coach-genholdout` 01a221df-ea97 |
-| Started (Madrid) | 2026-11-28 12:43 |
-| Current step | Found 006 already forked and committed by the revenue-anatomy session; no HappyRobot write from this session |
-| Next action | Jordi decides who runs 006's screen and fast gate; this session holds the lock meanwhile |
-| Last updated (Madrid) | 2026-11-28 12:50 |
+| Status | `free` (`free` / `taken`) |
+| Owner (person + session) | none. Released by the conversion-funnel session at 12:47 on Jordi's request, for the coaching-loop (loop-1) session to take for the fast gate |
+| Attempt | — (screens running without the lock: 006 on `coach-006-budget-ladder` by the revenue-anatomy session, 005 on `coach-005-risk-reversal` by loop-1) |
+| HappyRobot branch | — |
+| Started (Madrid) | — |
+| Current step | — |
+| Next action | loop-1 takes the lock before running `/pr-gate` on whichever screen passes |
+| Last updated (Madrid) | 2026-11-28 12:47 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
