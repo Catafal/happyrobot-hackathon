@@ -7,7 +7,7 @@
 | Reference HappyRobot commit | `development-branch` head = live, merge commit 01a22238-26fd-74b5-8eca-530bc4a2673d ("Deployment 4a2673d", attempt 010 = 002 + 10% cap hotfix), checked 14:02 with `get_deployment_targets` |
 | Candidate branch and commit | `coach-011-competitor-rule` (branch id 01a2223f-a6c2-75a2-ab2e-678d69264959), commit 01a2223f-a8cd-7f00-bda5-63d7b90aca4d. `compare_commits` vs 01a22238-26fd: Prompt modified + 3 tests added (B-01..B-03) |
 | Reference branch for the screen | `coach-011-live-ref` (branch id 01a22241-6084-706d-a2f1-014cf432bd1e), commit 01a22241-6094-7e91-9482-03b084c49d68 = live 010 unchanged + the same 3 B- tests, so both sides run the same 23 buyers |
-| Decision | Screening (2 rounds × 23 per side) |
+| Decision | **Discarded 14:20 (superseded, screen not scored).** 008b went live at 14:08 (merge commit 01a22244-7cda-7628-acf9-92f769d0eb09) with the same competitor lever, so 011 (forked from 010) can't be deployed and adds nothing on top of 008b |
 | Final deployed commit | — |
 
 ## Why live dropped on the leaderboard (short, by Jordi's call)
@@ -41,4 +41,10 @@ Not done: separating the organizers' runs from our own screens in the 12:56–13
 
 Launch ids: [011-launch.tsv](data/011-launch.tsv) (variant `011` = candidate, `010ref` = live 010 reference; S1 and S2). Scoring: `coach/score.py --max-discount 10`; the B- buyers were added to `coach/buyers.json`.
 
-Pending.
+**Not scored.** All 92 runs were launched and ran on HappyRobot. Extraction was stopped at 14:20 once live moved to 008b, because 011 vs 010 can no longer feed a deploy. The run ids stay in the launch file if anyone wants the numbers.
+
+## Retro
+
+- **Why it was superseded.** 008b's prompt already says "If they mention a cheaper offer from another company, use that price as their number" and forces price_quote at 5 then 10. For BlueWave at 45 that reaches 44.10, the same outcome 011's rule aims for. 011's only extra is "don't answer with features", which isn't worth a separate attempt.
+- **Lesson.** Check `get_deployment_targets` and the deploy queue right before launching a screen, not only at fork time. 008b deployed at 14:08, while 011's runs were launched 14:06–14:12.
+- **Reusable.** The BlueWave buyers B-01..B-03 (budgets 52 / 47 / 44, test ids above) are on `coach-011-competitor-rule` and `coach-011-live-ref`, and in `coach/buyers.json`. They can check whether 008b sells to BlueWave-aware buyers. They aren't on `development-branch`.
