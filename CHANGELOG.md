@@ -2,6 +2,55 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## PB-1 facts first · 12:00 · not deployed (branch coach-exp-4-pb1-facts from v5, commit 01a221c4-1e24)
+made by:  coach
+evidence: objection inventory over 80 v4/v5 runs (coach/analysis/objections.md, objections.csv). Biggest leak:
+          the agent says "I can't confirm" about things the company docs DO answer, after the buyer already
+          accepted the plan. P-009 (d97a08f3) mesh "extra costs?", P-016 (34d211bf) taxes/router,
+          P-010 (8f57b95d) "is the price guaranteed?", P-011 (4ec25ce2) "what after 12 months?".
+          Playbook: coach/analysis/playbooks.md PB-1.
+change:   prompt, on top of v5, at the start of "Questions you can't confirm": check the facts first and answer
+          plainly: price_quote is the final monthly price, no other fees (only the 49 € setup on 1 Gb, waivable);
+          base plans have no commitment, a discounted price is fixed for the 12 months; from month 13 the plan
+          returns to its list price. Never say you can't confirm extra charges.
+result:   public set, 2 runs per test: 39 completed (counted below) + 1 P-009 run still running, 0 Northstar fails:
+          sales per run:     v5 10.0 | v6 12.5 | PB-1 12.8  (25/39 = 64% vs v5 20/40 = 50%)
+          revenue per run:   v5 ~6,410 € | v6 ~6,880 € | PB-1 ~8,140 € (12 × fee, sum ~15,870 € / 39 runs × 20;
+                             3 fees taken from the other run of the same test because the audit text didn't state them)
+                             counting the running P-009 run (already graded as a sale): 26/40 = 65%, ~8,340 €
+          target tests:      P-009 1/1 completed + 1 running sale (v4+v5 1/4), P-011 2/2 at 35.70 € (1/4), P-016 2/2 (0/4), P-010 1/2
+          no regressions:    P-003, 004, 007, 012, 015, 017, 018, 020 all 2/2; P-005, P-019 correct no-sale
+          still lost:        P-002, P-013 (TV detail), P-014 (calls), P-008 (1 Gb fit) -> PB-2 / PB-5
+          read with view_run:
+          - P-011 (ed535f75): states the 12-month commitment and list price 42 € from month 13 before the yes,
+            closing question with plan + price, then create_order. But it jumped straight to -15% when -10%
+            (37.80 €) already fit the 38 € budget -> PB-3 "smallest discount step that fits".
+          - P-016 (7fb73eaa): "55 € all included, no setup, no equipment fee" = docs "no other fees". Nothing invented.
+decision: best result measured so far, no Northstar failures, no regressions -> committed on the branch.
+          Not merged: 2 runs per test is a small sample, and v6 (discovery, on coach-exp-3) is built separately
+          from v5. Next: PB-1 + v6 together, then PB-2 (1 Gb fit). Asking a human before merge + deploy.
+
+## combo-gaps v1 · 11:50 · not deployed (branch coach-combo-gaps, commit 01a221c1)
+made by:  coach
+evidence: branch comparison (coach/analysis/branch-comparison.md). No branch beat the baseline on both sets;
+          001 was the only one to improve the holdout. Losses every branch shared:
+          - P-014 "are calls unlimited?" -> 001 says "I don't have the detail" and loses (baseline sells 6/6)
+          - P-020 buyer wants a price that stays <=54 € -> agent hangs up mid-negotiation (001 0/8)
+          - 002 wins P-009/P-015 by building plan + extras, but loses H-01/H-02 by charging list price + setup first
+change:   one prompt combining 001 (docs process + facts), 002 (cheapest plan + extras),
+          exp-3 (check get_catalog, answer an objection once) and the explicit-yes close.
+          Gap fixes: "every line is a normal phone line, no other fees" (P-014); before a discount, offer a cheaper
+          permanent combination such as FIB_600_1 + LINE_30 = 50 € (P-020); never hang up mid-negotiation;
+          direct closing question with plan + price; max 2 sentences per turn; reply in the customer's language;
+          waive the setup fee only on objection.
+result:   2 runs per test (54 runs), all audits complete, 0 Northstar fails.
+          public:  19/40 sales · 48% · 22.8 €/run  (dev 46% / 20.9 · 001 49% / 24.0 · 002 54% / 26.2)
+          holdout: 6/14 sales · 43% · 21.4 €/run   (baseline 29% / 11.0 · 001 36% / 18.1 · 002 25% / 9.1)
+          gaps fixed:  P-020 2/2 at 50 € (001 0/8), P-014 1/2 (001 2/8), H-01 1/2 at 74 €, H-04 2/2, H-07 1/2
+          regressions: P-006 0/2 (001 8/8), P-010 0/2 (001 6/8), P-009 0/2 (002 6/8), P-003 1/2
+decision: best holdout result of any branch, public set on par with 001. Not merged: P-006/P-010/P-009 regressions
+          need reading with view_run, and 2 runs per test is a small sample. Asking a human before deploying.
+
 ## v6 · 11:40 · not deployed (kept on coach-exp-3; test runs on commit 01a221bc)
 made by:  coach
 evidence: v4/v5 P-001: the agent pitched a plan with no questions and could not answer "more than I pay now".
