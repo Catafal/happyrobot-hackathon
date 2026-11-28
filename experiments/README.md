@@ -17,6 +17,9 @@ When the starting runs are available, save them in `000-baseline.md` and link it
 | 004 · [Price guard + objections](004-price-guard-objections.md) | **Discarded** | 3 one-round screens × 27 vs live 01a221cd-adfd (004, 004b, 004c) | Screen mean: public −5.2, holdout −220.0 (S1 +1,138 was noise) | — (live stays 01a221cd-adfd) |
 | 005 · [No-commitment reassurance](005-risk-reversal.md) | **Discarded** | 2 rounds × 47 (public + holdout + generated) vs live 002 | Public −723.9, holdout −586.6, generated −50.5; targets P-002/P-013 stayed 0 | — (live stays 01a221cd-adfd) |
 | 006 · [Fit-the-budget ladder](006-budget-ladder.md) | **Discarded** | 2 rounds × 47 (public + holdout + generated) vs live 002 | Public −39.9, holdout +653.3, generated −446.7; cohort 3/14 (needs 5/14); 1 order without quote | — (live stays 01a221cd-adfd) |
+| 008 · [Forced discount ladder](008-forced-ladder.md) | **Superseded by 008b** | 2 rounds × 55 vs live re-measure 002p (new catalog, cap 10) | Public +875.4, holdout +923.9, generated −133.4 | — (15% step breaks the new cap) |
+| 009 · [Docs-complete, nested on 008](009-docs-complete.md) | **Discarded** | 2 rounds × 55 vs 002p and vs 008 | vs 008: public −336.7, holdout −174.1; 2 orders at 15% | — |
+| 010 · Cap-10 hotfix (CHANGELOG v9) | **Deployed 13:55** | not measured (rule-compliance fix) | — | 01a22238-26fd-74b5-8eca-530bc4a2673d |
 | exp-2 · Priscilla, answer objections (`coach-exp-2`, scored by Jordi's session) | Discarded | Public 20 × 3, no holdout | Public −1,045/round ([results](exp2-results.md)) | — |
 
 Use **deployed**, **discarded**, or **incomplete** for completed reports. State whether a delta covers a screen or the full public set. Summarize deploys and discards in the [submission changelog](../CHANGELOG.md) and link each entry to its detailed attempt.

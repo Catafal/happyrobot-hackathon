@@ -4,6 +4,17 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v10 · 14:05 · discarded (never deployed) · experiments 008 and 009
+made by:  coach (approaches session)
+branch:   `coach-008-forced-ladder` (01a22224-782a), commit 01a22224-782f-705e-b321-cdf0af42c95f; `coach-009-docs-complete` (01a22226-5276), commit 01a22226-527c-71cc-ae15-b78fddea91dd (= 008 + 2 company_docs rules). Prompt only.
+evidence: [D- diagnosis](experiments/000-diagnosis-discount-step.md): 9 of 14 lost runs never reach the step that fits.
+change:   008: ask the max, then MUST call price_quote 5 -> 10 -> 15 before replying; never "nothing cheaper" before 15. 009: + "happy with provider -> one question", "call me later -> offer callback".
+result:   2 rounds × 55 vs a live re-measure under the new catalog (002p), cap 10:
+          - public: live 5,398.3, 008 6,273.7, 009 5,937.0
+          - holdout: 90.0 / 1,013.9 / 839.8; generated: 7,006.4 / 6,873.0 / 6,887.7
+          - 009: 2 orders at 15% (-200 each); live itself had 1 (G-04) before the hotfix
+decision: 009 discarded (the docs rules subtract vs 008). 008 superseded by 008b: its 15% step breaks the new cap. [008](experiments/008-forced-ladder.md), [009](experiments/009-docs-complete.md).
+
 ## v9 · 13:55 · deployed (rule-compliance hotfix) · attempt 010
 made by:  coach (approaches session), deploy approved by Jordi in chat without the full /pr-gate
 branch:   `coach-010-cap10-hotfix` (01a22237-3651-79fa-ac8a-1dc45b1b32e0), commit 01a22237-3654-70f9-b990-199f2373460a, forked from live 01a221cd-adfd. HappyRobot PR #3 -> merge commit 01a22238-26fd-74b5-8eca-530bc4a2673d, "Deployment 4a2673d" (published, 100%). Verified: live commit = development-branch head.
