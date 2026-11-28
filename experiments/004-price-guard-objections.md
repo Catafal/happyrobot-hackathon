@@ -62,3 +62,12 @@ Lost: P-002 and P-013 (channel lists, as predicted); P-008 (redundant extra line
 Predictions vs outcome: P-020 sold (627, 5%), H-03 sold at list (180); H-04 did **not** sell; the public delta (+1,138) is above the predicted +300 to +1,100.
 
 Caveat: 1 round. The single-round noise (sd ≈ 1,056) is about the size of the delta, so the 2-round fast gate decides.
+
+## 004b · fix for the two invented statements (commit 01a221d2-bbf6-7a49-a455-980c51444e25)
+
+Root cause, shared by both: the buyer needed 1 line, the only 1G plan includes 2, and the agent "fixed" the spare line by adding an extra line (P-008: 81, H-01: 82, both over budget), then explained it with false claims. 69 / 74 already fit.
+- `price_quote.extra_ids` description now reads: "Extras are added on top of the plan and never replace anything: LINE_30 or LINE_UNL adds one more line. Leave it empty when the plan's own lines already cover the need; if the plan includes more lines than needed, the spare line costs nothing extra."
+- New bullet in Handling objections: "If the plan that covers the need includes more lines than they asked for, say the extra line is included at no extra cost. Do not add or swap lines to match. Never call a price the lowest unless you quoted the cheaper options too."
+
+This overlaps queued 003's "one of each extra / base plan meets speed" idea; whichever deploys second must rebase.
+Re-screen S2 (1 round × 27) run IDs in [004-runs.md](004-runs.md). Results pending.

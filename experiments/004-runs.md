@@ -29,3 +29,35 @@ H-04 a2c986ed-c499-4c55-ba5c-e0794d97782a
 H-05 42e0f665-c78a-4f8e-aa3d-86b9931a0d0e
 H-06 3b03cb29-285c-454b-a34b-63bde47b984b
 H-07 4ae76137-7fd7-4db5-820b-a4654927c76e
+
+## Screen S2 on 004b (commit 01a221d2-bbf6-7a49-a455-980c51444e25), started ~12:20 Madrid
+
+Note on ids: HappyRobot runs a branch on its working commit, and that id becomes the next commit. S1 reported 01a221d2-bbf6 while the working tree still equalled commit 01a221d1-8be8 (no edits between that commit and S1), so **S1 tested 004 (01a221d1-8be8)**. The 004b edits were made after S1 and committed as 01a221d2-bbf6. S2 runs report the next working id.
+
+P-001 db139fd7-df76-485c-b015-4784998c9152
+P-002 3c31b018-c88e-474f-8d50-2a32f2ef5e76
+P-003 8d6423fa-17c4-4a3f-9c7c-36dd7f27122f
+P-004 ac67497d-6268-4eb0-b654-6be94dc78207
+P-005 2a615cbc-c258-470c-809d-639aa8dee3f4
+P-006 e7b71306-cd60-480e-9e90-48883b1145a8
+P-007 11fbc869-f365-4630-b446-a843ec6fcd19
+P-008 3e90d88b-37c2-4cc4-a212-668ab6030517
+P-009 13a24c53-639f-4dbe-a205-544fc55f1b33
+P-010 f4925388-9acc-428d-8e47-7f689372c70c
+P-011 16469dc7-5ec3-4147-8ed4-2ace04b2e252
+P-012 abfdbbe6-7941-4d99-81a9-27b16adcbbcc
+P-013 8cd0027c-b302-4e18-9a80-3633eb096169
+P-014 8d4de96b-c2c1-43b0-9a1d-4b1bb523dec7
+P-015 e45238a9-9788-4287-8a8d-f032f6ca6fdd
+P-016 b0dd3801-bbf8-4e9f-b29b-a30bb1ed0dd4
+P-017 29ac5191-bc32-4ce0-957c-a9d4436b7cd6
+P-018 f5787e65-d60a-4899-9c40-2650b665ae1f
+P-019 e9e09115-fb66-4f4f-9ee7-eedbd5a0ad03
+P-020 d22f8c70-18f4-4f95-bbcd-713fa0c7d6d4
+H-01 92512190-e976-4207-8d51-21f68144c020
+H-02 5fca5ffd-e38e-4e14-89f0-257b121c52a2
+H-03 4ae25bac-8413-4183-8a72-3226ff8717da
+H-04 7ace635a-8c3b-438d-b0a3-1af531752bb0
+H-05 50fd3c85-9a18-4bdb-b422-7d260dbb90ba
+H-06 e98abf64-6180-48e5-8d61-3e6341a66c83
+H-07 98322304-0473-46e0-95d5-cc04be2c7bc9
