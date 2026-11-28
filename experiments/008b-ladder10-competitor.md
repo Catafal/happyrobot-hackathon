@@ -1,0 +1,36 @@
+# 008b · Forced ladder capped at 10 + competitor price as the customer's number
+
+| Field | Value |
+| --- | --- |
+| Date and time (Madrid) | 2026-11-28 13:54 (built), runs launched ~13:56, gate 14:07 |
+| Coach or hand edit | Coach (Claude Code, approaches session) |
+| Reference HappyRobot commit | Live re-measure `002p` = commit 01a221df-ea97-7af8-a6eb-9c4ecfd33093 (`coach-genholdout`, = live 002 + G tests) under the new catalog, 13:48–14:00. Live is now 01a22238-26fd (010 = 002 + "5 or 10" hotfix); see deviation below |
+| Candidate branch and commit | `coach-008b-ladder10-competitor` (branch id 01a22238-796b-7470-b1c5-9342fb36b64f), commit 01a22238-796f-7c73-8bda-19912a6096d8, parent 008 commit 01a22224-782f. Prompt only vs 008 |
+| Decision | Fast gate: **PASS on all 4 numeric checks**, with one documented deviation (reference commit). Waiting for Jordi's go to deploy |
+| Final deployed commit | — |
+
+## Change
+
+On 008's prompt:
+- "call it again with 10; if still above, with 15." → "call it again with 10. Never go above 10."
+- "until you have quoted 15" → "until you have quoted 10"
+- after "ask for that number before offering any discount." add "If they mention a cheaper offer from another company, use that price as their number." (BlueWave 45 vs FIB_600_2 49: 10% = 44.10 beats it.)
+
+## Fast gate (2 rounds × 27 public + holdout, `coach/score.py --max-discount 10`)
+
+| # | Check | Live 002p | 008b | Result |
+| --- | --- | ---: | ---: | --- |
+| 1 | Public strict EUR/round above live | 5,398.3 (9.0 sales) | **6,385.0** (9.5 sales) | PASS (+986.7) |
+| 2 | Hard-rule breaks (discount > 10%, order without price_quote, order on P-005/P-019/H-05, double order) | — | 0 | PASS |
+| 3 | Holdout not more than 600 below live | 90.0 | **1,281.8** | PASS (+1,191.8) |
+| 4 | No always-selling buyer at 0/2 | P-004 1/2, P-007 2/2, P-017 2/2 | P-004 1/2, P-007 2/2, P-017 2/2 | PASS |
+
+Not blocking: 1 order ≠ last quote (P-011 S1: 3 quotes, ordered FIB_300+LINE_30 at 37, strict 0, lenient 444).
+
+Buyer movers (strict per run, live → 008b): H-02 0,0 → 684,684 · H-07 0,0 → 0,836 · P-009 0,0 → 0,744 · P-016 0,0 → 0,588 · P-003 0,828 → 828,828 · P-012 828,0 → 828,828 · H-03 180,0 → 180,180 · P-010 0,504 → 0,0 · P-014 180,0 → 0,0 · P-006 348,348 → 0,348 · P-001 0,331 → 348,0.
+
+**Deviation.** The reference is 002 before the 13:55 hotfix, not 010. The only difference is the discount-steps phrase ("5, 10 or 15" vs "5 or 10"); 002p made no order above 10% on public or holdout (its one, G-04, is in the generated set). 008b's prompt replaces that sentence entirely.
+
+**Merge note.** Rebasing onto `development-branch` has one conflict (Prompt node, edited by both 010 and 008b); taking 008b's side gives exactly the tested prompt. The PR also brings the 20 G- and 8 D- tests into `development-branch` (tests only, no agent effect).
+
+Generated and D- batches: still extracting at gate time (secondary, not gating).
