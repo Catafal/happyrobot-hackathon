@@ -13,7 +13,7 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Attempt | 008b re-measure: 008b (live) rounds 3-4 vs 010 rounds 1-2 on public + holdout + generated, to check 008b's generated −1,227 |
 | HappyRobot branch | `coach-008b-ladder10-competitor` (runs only); `coach-010g-remeasure` (new: coach-genholdout + the 010 edit) |
 | Started (Madrid) | 2026-11-28 14:16 |
-| Current step | Building coach-010g-remeasure |
+| Current step | coach-010g-remeasure built (commit 01a2224b-f4d1); launching 008b S3-S4 and 010g R1-R2 (4 × 47) |
 | Next action | Launch 4 × 47 runs, extract, score; keep 008b or roll back to 010 |
 | Last updated (Madrid) | 2026-11-28 14:16 |
 
