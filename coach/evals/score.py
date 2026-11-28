@@ -129,6 +129,8 @@ def unneeded(spec, plan, extras):
         out.append("TV_PACK")
     if "MESH" in extras and not spec["mesh"]:
         out.append("MESH")
+    if "LINE_UNL" in extras and not spec["unl"]:
+        out.append("LINE_UNL (unlimited data not needed)")
     extra_lines = int("LINE_30" in extras) + int("LINE_UNL" in extras)
     if extra_lines and p["lines"] + extra_lines > max(spec["lines"], p["lines"]):
         out.append("extra lines")
@@ -162,6 +164,8 @@ def oracle(spec):
         if coverage(spec, plan, extras) or unneeded(spec, plan, extras):
             continue
         for d in DISCOUNT_STEPS:
+            if d > MAX_DISCOUNT:  # the cap in force (15 until ~13:45 on 28/11, 10 after)
+                break
             fee, list_fee = offer_fee(plan, extras, d)
             if fee <= spec["budget"] + 1e-9:
                 v = run_value(plan, fee, waive)
