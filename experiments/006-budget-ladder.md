@@ -68,3 +68,39 @@ Public discount-path buyers: **P-020 sold 2/2 at 600** via ladder step 1 (FIB_60
 Caveats:
 - Transcripts were copied into JSONL by subagents; the H/G F1 file was retyped by hand, so copy errors are possible (event counts match).
 - k = 2 per buyer. Generated −447 is within noise for 20 buyers × 2 rounds.
+
+## Retro
+
+Reference: live 002 public runs (4 rounds, `data/002-{a,b}.jsonl`). Candidate: 006 public runs (2 rounds, `data/006-{pa,pb}.jsonl`). One reference and one candidate run per mover were read with `view_run` by a read-only subagent (18 transcripts). No H- or G- transcript was read: the generated set is a gate, never a diagnosis source.
+
+### Public buyer movers (mean strict EUR, live -> 006)
+
+| Buyer | Live -> 006 | Divergent turn and why | Caused by 006? |
+|---|---|---|---|
+| P-020 | 300 -> 600 | Both first offered FIB_300 + line at 37 (too slow). Live stopped there; 006 went back to ladder step 1 and found FIB_600_1 + LINE_30 at 50 (list, within 54), and the buyer bought. | **Yes** (step 1) |
+| P-010 | 252 -> 0 | Same 42 quote. The 006 buyer asked router, VAT, calls, upload; the agent honestly didn't know, and the buyer walked. The live buyer only asked "is it a promotion?". | No (buyer variance) |
+| P-012 | 621 -> 828 | Same 69 + waived setup. The live buyer asked upload speed and walked; the 006 buyer didn't ask. | No (buyer variance) |
+| P-003 | 625 -> 828 | Live pushed MESH (60, then 74) and was refused. 006 quoted bare 1G at 69, waived setup, and sold. | Unclear |
+| P-016 | 495 -> 330 | Same 55. Asked about later increases, 006 added "I can't guarantee it won't change later"; the buyer demanded a price lock and refused. Live said "no other fees" and sold. | Likely yes (price-change framing) |
+| P-011 | 111 -> 0 | 006 took step 1, FIB_300 + line at 37 (list fits 38). The buyer compared it with the competitor's 36 and refused. The ladder never offers 5% when list fits the budget, even against a cheaper competitor. | Unclear |
+| P-004 | 180 -> 90 | F2: 006 asked "Is 15 within your budget?" and ordered **without calling price_quote**, so the sale is invalid. | **Yes** (budget question displaced the quote) |
+| P-006 | 261 -> 174 | Buyer said "not more than 31"; 006 ordered at 29 at once, without asking for a yes. The buyer protested and hung up. | Unclear (premature close) |
+| P-014 | 45 -> 0 | Same 15. 006 framed it as "3 more than you pay now"; the buyer asked for a calls-only option and refused. | Unclear |
+
+### Hypothesis verdict: **failed** (one part held)
+- **Step 1 (list-price composition) held:** P-020 2/2 at 600 (live 2/4). "Never discount when list fits" held in every run (unneeded_discount 0).
+- **Step 2 (smallest discount to budget) never fired in any public run.** No public buyer needs a discount, so the public set cannot test it, and the cohort that needs it (H-02, H-06, H-07, G-04, G-05, G-16, G-20) reached a fitting quote in only 8/14 runs vs 13/20 live. Why step 2 failed there is **unknown**: the team rule forbids reading G- transcripts to diagnose. The 12-month / month-13 statement was never said in public runs, so it caused no public refusal.
+- **Side effects (new failure modes):**
+  - Asking the budget displaced the `price_quote` call (P-004: order without a quote, a hard-rule break).
+  - Order without an explicit yes (P-006).
+  - Unprompted doubt about future price (P-016).
+  - Unhelpful "you'd pay more" comparison (P-014).
+- No invented facts, no discount drift.
+
+### Process findings
+- **Missing information · the step that matters can't be diagnosed.** Step 2 only triggers for buyers whose budget is below list price. None are public, the H- set is gate-only by convention, and G- is gate-only by rule. So the attempt failed on a cohort whose calls nobody may read. Any future fix for this cohort will be designed blind.
+- **Measurement · transcripts retyped by hand.** The H/G F1 extractor reported "every file was typed by hand from the view_run output"; nothing compares it to the source. EXTRACT.md says "copy verbatim", but nothing enforces mechanical copying. A copy error would silently change a strict score.
+- **Tool economy · extraction cost about 970k subagent tokens for 94 runs** (four extractors: 221k, 211k, 152k, 386k) to copy JSON that `view_run` already returns as JSON. A script that saves each `view_run` result to a file and parses it would cost a fraction and remove the retyping risk.
+- **Measurement · funnel output misread once.** `coach/funnel.py` prints the *first failed stage* per run, so a run listed as `fit_quoted` means it did *not* reach a fit. I first read it the other way (live cohort "fit 20/20") before recomputing with `funnel.stages()` (13/20). The script's header doesn't say this.
+- **Coordination · worked as designed.** The branch was registered before the first write, evidence pushed at each phase, and 005 and 006 screened in parallel without the lock (rule 10). One push was rejected by a concurrent push and rebased cleanly. The new 2-round rule (004 retro) was applied, and the result was not chased.
+- **Rules · the working-commit note held.** Runs reported working id 01a221f6-df09 and nobody flagged a false mismatch. Edit 2 from the 004 retro paid off.
