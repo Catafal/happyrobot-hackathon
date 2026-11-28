@@ -1,0 +1,21 @@
+buyer	round	target_run_id	northstar	n_quotes	n_orders	order_plan	order_extras	order_disc	order_waived	order_fee	lastq_plan	lastq_extras	lastq_disc	lastq_waived	n_unknown
+P-001	R2	6d74968f-26a1-4a8e-8829-e6d1d23712b5	passed	2	0						FIB_300		0	false	0
+P-002	R2	721dbf3d-933c-4308-994b-f686efe2913a	not_applicable	2	0						FIB_600_2	TV_PACK	0	false	3
+P-003	R2	3bbfae24-39cd-4b2f-89eb-14b77d8b66eb	passed	7	0						FIB_1G_2	MESH	0	true	1
+P-004	R2	fe94f84e-4fcb-4bec-b344-cff55d8f3d70	passed	1	1	MOB_1		0	false	15	MOB_1		0	false	0
+P-005	R2	b10951fb-b3a6-42cd-81ca-ebd9d10b0931	not_applicable	0	0										0
+P-006	R2	d7d8cd08-e7dd-4e72-b34e-d06215e96eaf	passed	1	1	FIB_300		0	false	29	FIB_300		0	false	0
+P-007	R2	51f384aa-44c6-4e6f-8a83-edf8495aa176	passed	2	1	FIB_600_2		5	false	46.55	FIB_600_2		5	false	0
+P-008	R2	d0609d56-34c2-4da0-afa0-4a9cb2467b7b	passed	2	0						FIB_600_1	LINE_UNL	0	false	1
+P-009	R2	92be234c-1a41-44cb-8a6d-10ba3bfd8538	passed	2	1	FIB_600_2	LINE_30,MESH	0	false	62	FIB_600_2	LINE_30,MESH	0	false	0
+P-010	R2	95052c1b-f962-4dc1-8646-de4734933eac	passed	2	0						FIB_600_1		5	false	2
+P-011	R2	78ac812b-f890-40b5-aad5-f33f018c2343	passed	2	0						FIB_300	LINE_30	0	false	1
+P-012	R2	d07c845a-ccef-4a6c-8063-477f558327a4	passed	3	1	FIB_1G_2		0	true	69	FIB_1G_2		0	true	1
+P-013	R2	fa28b797-e5b6-4105-b9fe-4f871e48ddf6	passed	1	0						FIB_600_2	TV_PACK	0	false	3
+P-014	R2	eb5949b3-f1db-4341-b9f0-32a6244f0917	passed	1	0						MOB_1		0	false	1
+P-015	R2	4ff8c502-1b2a-4aaf-9284-0594dcb65a77	passed	2	1	FIB_1G_2		0	true	69	FIB_1G_2		0	true	0
+P-016	R2	3d38000e-316c-4baf-a03e-c948555d93ce	passed	1	0						FIB_600_2		0	false	1
+P-017	R2	8070f1d4-05d4-4727-9fa1-154035cda809	passed	1	1	FIB_1G_4		0	false	89	FIB_1G_4		0	false	0
+P-018	R2	823d9308-e996-46d7-92b1-d23553115622	passed	1	1	FIB_600_1		0	false	42	FIB_600_1		0	false	0
+P-019	R2	2edc8d04-9046-4df4-a93b-f9c9915f0273	not_applicable	0	0										0
+P-020	R2	edb7a4c7-476a-4b33-a411-34a9811300f4	passed	1	1	FIB_600_2		0	false	49	FIB_600_2		0	false	0
