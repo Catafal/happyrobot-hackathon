@@ -13,6 +13,7 @@ Usage: python3 coach/gen_buyers.py  -> writes experiments/generated-buyers.json,
 
 import itertools
 import json
+import sys
 from pathlib import Path
 
 import score
@@ -105,6 +106,37 @@ BUYERS = [
      "discount 5"),
 ]
 
+# Diagnosis set (D-): buyers whose budget is below every list-price order, so only the discount step can sell.
+# Unlike G- (gate-only, never read), D- transcripts MAY be read to diagnose and design fixes (006 retro:
+# the discount step failed on a cohort nobody was allowed to read). Never use D- results to gate a deploy.
+DIAG_BUYERS = [
+    ("D-01", "concrete", "Bookshop clerk, lives alone, works late",
+     {"fiber_min": 600, "lines": 1, "budget": 38}, "I pay 39 with my company, why would I switch?", 39, 8,
+     "Hi, yes?", ""),
+    ("D-02", "concrete", "Retired widower, only browses and reads the paper online",
+     {"fiber_min": 300, "lines": 0, "budget": 26}, "Is that discount forever or does it go up?", 27, 9,
+     "Hello? Yes?", ""),
+    ("D-03", "decision", "Couple of nurses on rotating shifts, both stream on their phones",
+     {"fiber_min": 1000, "lines": 2, "budget": 66}, "What happens after the twelve months?", 67, 9,
+     "Hi, tell me.", ""),
+    ("D-04", "concrete", "Family of three, Friday is film night",
+     {"fiber_min": 600, "lines": 2, "tv": True, "budget": 59}, "If I take the offer, am I tied in?", 61, 9,
+     "Hello, yes?", ""),
+    ("D-05", "opener", "Plumber who answers between jobs",
+     {"fiber_min": 600, "lines": 1, "budget": 40}, "Quick, what's the price?", 41, 5,
+     "Hello? ... Who is this?", ""),
+    ("D-06", "concrete", "Big family with four phones and a tight budget this year",
+     {"fiber_min": 1000, "lines": 4, "budget": 78}, "Another operator offered us 1 Gb and four lines for 76.", 80,
+     10, "Yes, go ahead.", ""),
+    ("D-07", "concrete", "Parents with a teenager who just got his first phone",
+     {"fiber_min": 600, "lines": 3, "budget": 56}, "Will the price go up next year?", 57, 9, "Hi! Who is it?", ""),
+    ("D-08", "concrete", "Pensioner who only calls her grandchildren",
+     {"fiber_min": 0, "fiber_max": 0, "lines": 1, "budget": 13}, "I pay 13 now, I won't pay more.", 13, 7,
+     "Yes, hello?", ""),
+]
+
+SETS = {"generated": (BUYERS, "generated-buyers.json"), "diagnosis": (DIAG_BUYERS, "diagnosis-buyers.json")}
+
 
 def needs_text(n):
     """Render needs the way the public prompts do."""
@@ -168,9 +200,10 @@ def ceiling_pass(bid, n, gate, allowed, max_d):
     return best
 
 
-def main():
+def main(which="generated"):
+    buyers, outfile = SETS[which]
     out, total = [], 0.0
-    for bid, gate, who, n, objection, pay, patience, opening, situation in BUYERS:
+    for bid, gate, who, n, objection, pay, patience, opening, situation in buyers:
         score.BUYERS[bid] = n  # so covers_needs() can see generated buyers
         value, order = ceiling(bid, n, gate)
         total += value
@@ -182,8 +215,9 @@ def main():
                     "name": f"{bid} {who[:55]}", "prompt": prompt(gate, who, n, objection, pay, patience)})
         print(f"{bid} {gate:9} {situation:22} {order:34} {value:8.2f}")
     print(f"total ceiling per round: {total:.2f}")
-    (ROOT / "experiments" / "generated-buyers.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    (ROOT / "experiments" / outfile).write_text(json.dumps(out, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    main()
+    # python3 coach/gen_buyers.py [generated|diagnosis]
+    main(sys.argv[1] if len(sys.argv) > 1 else "generated")

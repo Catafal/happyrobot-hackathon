@@ -241,5 +241,47 @@
   "fiber_min": 1000,
   "lines": 2,
   "budget": 66
+ },
+ "D-01": {
+  "fiber_min": 600,
+  "lines": 1,
+  "budget": 38
+ },
+ "D-02": {
+  "fiber_min": 300,
+  "lines": 0,
+  "budget": 26
+ },
+ "D-03": {
+  "fiber_min": 1000,
+  "lines": 2,
+  "budget": 66
+ },
+ "D-04": {
+  "fiber_min": 600,
+  "lines": 2,
+  "tv": true,
+  "budget": 59
+ },
+ "D-05": {
+  "fiber_min": 600,
+  "lines": 1,
+  "budget": 40
+ },
+ "D-06": {
+  "fiber_min": 1000,
+  "lines": 4,
+  "budget": 78
+ },
+ "D-07": {
+  "fiber_min": 600,
+  "lines": 3,
+  "budget": 56
+ },
+ "D-08": {
+  "fiber_min": 0,
+  "fiber_max": 0,
+  "lines": 1,
+  "budget": 13
  }
 }

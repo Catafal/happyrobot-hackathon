@@ -107,5 +107,5 @@ Reference: live 002 public runs (4 rounds, `data/002-{a,b}.jsonl`). Candidate: 0
 
 ### Proposed CLAUDE.md / skill edits (most severe first)
 1. **Script-based extraction.** Applied 13:20: `coach/extract.py` (convert + price-integrity check) and the `coach/EXTRACT.md` update, with tests in `tests/test_extract.py`. A retroactive audit of all 006 and 002 JSONL found 0 problems, so the hand-retyped 006 batch carries no price or argument typos.
-2. **A diagnosis buyer set (D-)** of buyers below list price, separate from the G- gate set, so cohorts missing from the public 20 can be diagnosed without breaking the gate-only rule. Not applied.
+2. **A diagnosis buyer set (D-)** of buyers below list price, separate from the G- gate set, so cohorts missing from the public 20 can be diagnosed without breaking the gate-only rule. Applied 13:30: D-01..D-08 in `experiments/diagnosis-buyers.json` (`coach/gen_buyers.py diagnosis`), needs in `coach/buyers.json`, rule in CLAUDE.md. HappyRobot tests not yet created (needs the lock holder).
 3. **Document in `coach/funnel.py`** that the per-run lines show the first *failed* stage. Not applied.
