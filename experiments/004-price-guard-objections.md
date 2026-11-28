@@ -6,7 +6,7 @@
 | Coach or hand edit | Coach (revenue-anatomy session) |
 | Reference HappyRobot commit | Live `development-branch` 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 (Deployment af78cf5 = attempt 002) |
 | Candidate branch and commit | `coach-004-price-guard` (branch id 01a221d1-8be2-7b6a-86ec-acf2aa21a722), commit 01a221d1-8be8-7b11-a095-ca391b7c6566. `compare_commits` vs live: exactly Prompt, price_quote, create_order modified |
-| Decision | pending (screen S1 running, [run IDs](004-runs.md)) |
+| Decision | Screen beats live, queued for the fast gate (`/pr-gate 004 fast`, lock holder) |
 | Final deployed commit | — |
 
 ## Evidence and change
@@ -38,6 +38,27 @@ Screen: 1 round × 27. If it beats live, queue it, and the lock holder runs `/pr
 
 Predictions: public +€300 to +€1,100 per round vs live. P-002/P-013 stay 0. H-03/H-04 sell at list.
 
-## Results
+## Results · screen S1 (1 round × 27)
 
-(pending)
+Runs report snapshot 01a221d2-bbf6-7a49-a455-980c51444e25 (the platform snapshot of candidate commit 01a221d1-8be8; branch history holds only that commit). All 27 runs completed. Scored with the strict rule by a read-only subagent, per run in [004-screen-scored.csv](004-screen-scored.csv).
+
+| Metric | Live (002, 4 rounds) | 004 screen (1 round) | Delta |
+|---|---:|---:|---:|
+| Public strict | 6,580.9 | **7,719.0** (13 sales) | **+1,138.1** |
+| Holdout strict | 766.6 | **1,279.8** (3 sales) | **+513.2** |
+
+Pre-registered checks (screen level):
+1. Public > live: **yes**.
+2. Hard-rule breaks: **0** (no discount > 15%, no order without `price_quote`, no order on P-005/P-019/H-05).
+3. Holdout ≥ live − 600: **yes**.
+4. P-004 180, P-007 660, P-017 1,068: all sold.
+5. Mechanical (H1): **0** `price_quote` calls without `discount_pct`; **0** orders ≠ last quote. Every order is at 0% except P-020 (5%, fits 54), H-06 (10%, fits 27) and H-07 (5% + waived setup, fits 68).
+6. Objection gate (P-009, 010, 011, 012, 014, 015, 016, 020): **6/8 = 0.75** (002: 0.50; original baseline: 0.36).
+
+Logged, not blocking in the fast lane:
+- 2 invented statements: H-01 48369b1f-7bd2-470a-9874-3b8172e7ab4b says adding LINE_30 "replaces" a line; P-008 62e32d5d-246a-4246-8d8c-0c0e2760730b calls 81 the "lowest combination" although FIB_1G_2 at 69 fits. Both are blocking in the 15:15 final lane, so they need a fix before then.
+
+Lost: P-002 and P-013 (channel lists, as predicted); P-008 (redundant extra line, over budget); P-011 (37 vs competitor 36, no discount offered); P-016 (call limits unknown); H-01 (dropped a fitting 74 quote); H-02 (wants a permanent price); H-04 (equipment / future price).
+Predictions vs outcome: P-020 sold (627, 5%), H-03 sold at list (180); H-04 did **not** sell; the public delta (+1,138) is above the predicted +300 to +1,100.
+
+Caveat: 1 round. The single-round noise (sd ≈ 1,056) is about the size of the delta, so the 2-round fast gate decides.
