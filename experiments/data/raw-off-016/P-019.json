@@ -1,0 +1,102 @@
+{
+  "success": true,
+  "type": "ok",
+  "node": {
+    "node_id": "8633aa02-0134-47ce-8f35-d735670841f9",
+    "node_persistent_id": "01a21e8f-6b7f-7e9c-8b5b-b5cfe07e05ca",
+    "type": "agent",
+    "name": "Nimbus sales agent",
+    "status": "succeeded",
+    "error": null,
+    "output_keys": [
+      "now",
+      "from",
+      "name",
+      "agent",
+      "error",
+      "number",
+      "status",
+      "channel",
+      "duration",
+      "session_id",
+      "transcript",
+      "close_reason",
+      "tools_result",
+      "__e2e_temporal__",
+      "transcript_entries"
+    ]
+  },
+  "transcript": {
+    "total": 7,
+    "truncated": false,
+    "messages": [
+      {
+        "id": "317d72a6-5c58-4936-80c3-970b5bf52403",
+        "role": "assistant",
+        "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:21.559Z"
+      },
+      {
+        "id": "01a2229e-2c91-7540-a9aa-dede035ccbee",
+        "role": "user",
+        "content": "Hello, oh, I'm actually about to move abroad.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:21.676Z"
+      },
+      {
+        "id": "01a2229e-379d-7b8f-ab97-18f14e746ae8",
+        "role": "user",
+        "content": "Yes, I remember, but I’m moving to Germany next month for work, so I won’t need a new provider here.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:24.210Z"
+      },
+      {
+        "id": "2062787e-31dd-405f-be16-cae82d4f3b82",
+        "role": "assistant",
+        "content": "Understood, congratulations on the move to Germany! That makes sense, our plans are for Spain only, so a new contract wouldn't be much use to you abroad.\n\nJust so I don't miss anything: is anyone staying in the home here who might need fiber or a mobile line, or would you prefer I simply close your request?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:32.568Z"
+      },
+      {
+        "id": "01a2229e-61a2-72f9-a1d3-650698c35b7a",
+        "role": "user",
+        "content": "No, nobody’s staying here. Please just close my request.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:34.918Z"
+      },
+      {
+        "id": "27b54d0d-874f-42d2-8d15-a83bb7cf7112",
+        "role": "assistant",
+        "content": "No problem, I'll close your request right now and you won't hear from us again about it. Thank you for your time, and best of luck in Germany!",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01VcfZgTamtUrfpnezT4naRe",
+            "args": {},
+            "name": "hr_builtin_tool__end_conversation",
+            "type": "function",
+            "function": {
+              "name": "hr_builtin_tool__end_conversation",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:39.308Z"
+      },
+      {
+        "id": "41ca30fa-bc29-49c9-947c-820956e760e0",
+        "role": "event",
+        "content": "session_closed",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:39.448Z"
+      }
+    ]
+  }
+}

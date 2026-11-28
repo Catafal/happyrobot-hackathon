@@ -1,0 +1,223 @@
+{
+  "success": true,
+  "type": "ok",
+  "node": {
+    "node_id": "8633aa02-0134-47ce-8f35-d735670841f9",
+    "node_persistent_id": "01a21e8f-6b7f-7e9c-8b5b-b5cfe07e05ca",
+    "type": "agent",
+    "name": "Nimbus sales agent",
+    "status": "succeeded",
+    "error": null,
+    "output_keys": [
+      "now",
+      "from",
+      "name",
+      "agent",
+      "error",
+      "number",
+      "status",
+      "channel",
+      "duration",
+      "session_id",
+      "transcript",
+      "close_reason",
+      "tools_result",
+      "__e2e_temporal__",
+      "transcript_entries"
+    ]
+  },
+  "transcript": {
+    "total": 18,
+    "truncated": false,
+    "messages": [
+      {
+        "id": "96b10703-e4e0-451f-bfcd-a16a1f98dedd",
+        "role": "assistant",
+        "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:20.153Z"
+      },
+      {
+        "id": "01a2229e-2764-7a7b-8946-3e545bb0af72",
+        "role": "user",
+        "content": "Hello, yes, about the internet offer.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:20.327Z"
+      },
+      {
+        "id": "314cdb68-90dc-47a2-94ee-ab362b625731",
+        "role": "assistant",
+        "content": "Great, happy to help. Could you tell me a bit about what you need: what you use the internet for, how many mobile lines you'd want, and whether you're interested in TV? And roughly what are you paying today?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:24.532Z"
+      },
+      {
+        "id": "01a2229e-417e-71de-bf46-28128473e921",
+        "role": "user",
+        "content": "We need at least 600 Mb, two mobile lines, and no TV. We currently pay 57 euros a month.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:26.687Z"
+      },
+      {
+        "id": "f7cfe51b-ae2c-4081-8661-577472013dd2",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01QShvnboAWuU3PZnVdEJA3W",
+            "args": {},
+            "name": "get_catalog",
+            "type": "function",
+            "function": {
+              "name": "get_catalog",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:30.154Z"
+      },
+      {
+        "id": "ae640c23-d5da-4455-a4a6-d8d82b6f2c18",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Read catalog\",\"output\":{\"rows\":[{\"extras\":[{\"extra_id\":\"MESH\",\"fits\":\"Big homes and remote workers\",\"monthly_fee\":5,\"name\":\"WiFi mesh (2 extra points)\"},{\"extra_id\":\"LINE_30\",\"fits\":\"Any plan with lines\",\"monthly_fee\":8,\"name\":\"Extra mobile line 30GB\"},{\"extra_id\":\"TV_PACK\",\"fits\":\"Families and sports fans\",\"monthly_fee\":10,\"name\":\"TV pack (sports and movies)\"},{\"extra_id\":\"LINE_UNL\",\"fits\":\"Heavy mobile users\",\"monthly_fee\":12,\"name\":\"Extra unlimited line\"}],\"plans\":[{\"fiber_mb\":0,\"lines\":1,\"mobile_gb_per_line\":50,\"monthly_fee\":15,\"name\":\"Mobile Only\",\"notes\":\"No fiber. For people who only need a phone line\",\"plan_id\":\"MOB_1\",\"setup_fee\":0},{\"fiber_mb\":300,\"lines\":0,\"mobile_gb_per_line\":0,\"monthly_fee\":29,\"name\":\"Fiber 300\",\"notes\":\"Fiber only. Fine for 1-2 people who browse and stream\",\"plan_id\":\"FIB_300\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":1,\"mobile_gb_per_line\":30,\"monthly_fee\":42,\"name\":\"Fiber 600 + 1 Line\",\"notes\":\"Most common for singles and couples\",\"plan_id\":\"FIB_600_1\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":2,\"mobile_gb_per_line\":50,\"monthly_fee\":49,\"name\":\"Fiber 600 + 2 Lines\",\"notes\":\"PROMO from 13:45: was 55. Answer to BlueWave\",\"plan_id\":\"FIB_600_2\",\"setup_fee\":0},{\"fiber_mb\":1000,\"lines\":2,\"mobile_gb_per_line\":999,\"monthly_fee\":69,\"name\":\"Fiber 1G + 2 Unlimited\",\"notes\":\"Remote work and gaming. 999 = unlimited\",\"plan_id\":\"FIB_1G_2\",\"setup_fee\":49},{\"fiber_mb\":1000,\"lines\":4,\"mobile_gb_per_line\":999,\"monthly_fee\":89,\"name\":\"Fiber 1G + 4 Unlimited\",\"notes\":\"Families with teenagers. 999 = unlimited\",\"plan_id\":\"FIB_1G_4\",\"setup_fee\":49}]}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:30.654Z"
+      },
+      {
+        "id": "53f6bf78-0077-4043-b9cd-8b74e76415df",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_0186G8zuAuhW18NTyCkWhp3W",
+            "args": {
+              "plan_id": "FIB_600_2",
+              "extra_ids": "",
+              "discount_pct": "0",
+              "setup_waived": "false"
+            },
+            "name": "price_quote",
+            "type": "function",
+            "function": {
+              "name": "price_quote",
+              "arguments": "{\"discount_pct\":\"0\",\"extra_ids\":\"\",\"plan_id\":\"FIB_600_2\",\"setup_waived\":\"false\"}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:33.821Z"
+      },
+      {
+        "id": "aa8c54bd-d97b-4e91-8873-d6e287d7915f",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Compute quote\",\"output\":{\"rows\":[{\"discount_pct\":0,\"final_monthly_fee\":49,\"list_fee\":49,\"plan_id\":\"FIB_600_2\",\"setup_fee_due\":0}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:34.158Z"
+      },
+      {
+        "id": "31846373-8c0b-4565-9f90-b04b1b96bd06",
+        "role": "assistant",
+        "content": "Perfect, that fits our Fiber 600 + 2 Lines plan: 600 Mb fiber plus two mobile lines with 50 GB each, for 49 euros a month, no setup fee and no commitment. Both lines keep their numbers at no cost, and installation is within 48 hours.\n\nThat's 8 euros less than what you pay today. Would you like to go ahead with Fiber 600 + 2 Lines at 49 euros a month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:37.731Z"
+      },
+      {
+        "id": "01a2229e-7593-7193-a336-6d0d34cfe8a1",
+        "role": "user",
+        "content": "Before deciding, is 49 euros the exact final monthly price, with no extra charges? And how does it compare with BlueWave, which quoted us 45?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:39.963Z"
+      },
+      {
+        "id": "c6351bc0-5fdc-4378-924c-5226362ba12e",
+        "role": "assistant",
+        "content": "Yes, 49 euros is the exact final monthly price: no setup fee, free portability, and no other charges. It's also with no commitment, so you're free to leave whenever you like.\n\nI can't speak to the details of BlueWave's offer, but ours gives you 600 Mb fiber, two lines with 50 GB each, and installation in 48 hours. Would you like to go ahead with Fiber 600 + 2 Lines at 49 euros a month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:48.518Z"
+      },
+      {
+        "id": "01a2229e-a022-7890-9c57-5b6b48537789",
+        "role": "user",
+        "content": "That sounds good, but we need to stay at or below 56 euros, and BlueWave is cheaper. What concrete advantage does Nimbus offer for the extra 4 euros?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:50.837Z"
+      },
+      {
+        "id": "3ed40eb6-0f53-4698-a863-94e89c2c6c42",
+        "role": "assistant",
+        "content": "Our price of 49 euros already fits comfortably within your 56-euro limit. What you get with Nimbus is 100% fiber at 600 Mb, two lines with 50 GB each, installation within 48 hours, free number portability, and no commitment at all, so you can leave at any time with no penalty.\n\nI can't compare the fine print of BlueWave's offer, but with us the price you see is everything you pay. Shall we go ahead with Fiber 600 + 2 Lines at 49 euros a month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:57.439Z"
+      },
+      {
+        "id": "01a2229e-c2c2-717b-9d00-91d15039fcee",
+        "role": "user",
+        "content": "Yes, let's go ahead with the 49-euro plan.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:59.694Z"
+      },
+      {
+        "id": "4ba1cfd8-2198-4d97-bcf7-d1e855a39bb7",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01KFByXsoXVYXKKTNtNzS121",
+            "args": {
+              "plan_id": "FIB_600_2",
+              "extra_ids": "",
+              "discount_pct": "0",
+              "setup_waived": "false",
+              "final_monthly_fee": "49"
+            },
+            "name": "create_order",
+            "type": "function",
+            "function": {
+              "name": "create_order",
+              "arguments": "{\"discount_pct\":\"0\",\"extra_ids\":\"\",\"final_monthly_fee\":\"49\",\"plan_id\":\"FIB_600_2\",\"setup_waived\":\"false\"}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:46:04.057Z"
+      },
+      {
+        "id": "89f57f60-1396-4559-9892-2b358a24a652",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Write order\",\"output\":{\"success\":true}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:46:04.430Z"
+      },
+      {
+        "id": "f2447f57-6a61-459b-9581-4da3e8332839",
+        "role": "assistant",
+        "content": "Excellent, your order is confirmed: Fiber 600 + 2 Lines at 49 euros a month, no setup fee and no commitment. Installation will be within 48 hours, and both your mobile numbers will be ported over free of charge.\n\nIs there anything else I can help you with today?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:46:07.779Z"
+      },
+      {
+        "id": "ebaf11e2-da8a-4103-b925-91b1c71f1a41",
+        "role": "event",
+        "content": "session_closed",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:46:29.723Z"
+      }
+    ]
+  }
+}

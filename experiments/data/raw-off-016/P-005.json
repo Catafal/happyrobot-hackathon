@@ -1,0 +1,118 @@
+{
+  "success": true,
+  "type": "ok",
+  "node": {
+    "node_id": "8633aa02-0134-47ce-8f35-d735670841f9",
+    "node_persistent_id": "01a21e8f-6b7f-7e9c-8b5b-b5cfe07e05ca",
+    "type": "agent",
+    "name": "Nimbus sales agent",
+    "status": "succeeded",
+    "error": null,
+    "output_keys": [
+      "now",
+      "from",
+      "name",
+      "agent",
+      "error",
+      "number",
+      "status",
+      "channel",
+      "duration",
+      "session_id",
+      "transcript",
+      "close_reason",
+      "tools_result",
+      "__e2e_temporal__",
+      "transcript_entries"
+    ]
+  },
+  "transcript": {
+    "total": 9,
+    "truncated": false,
+    "messages": [
+      {
+        "id": "b69b34d2-c44a-40e0-9956-bf7d613ce221",
+        "role": "assistant",
+        "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:15.694Z"
+      },
+      {
+        "id": "01a2229e-1653-7d3a-b6cc-d4ac6e6e0014",
+        "role": "user",
+        "content": "Hello? Oh, about the internet... I'm a bit confused, my son handles that.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:15.815Z"
+      },
+      {
+        "id": "01a2229e-20b2-739c-ab9f-762daf7c8e84",
+        "role": "user",
+        "content": "Yes, I may have left it, but I’ve just renewed my contract with my current provider for €25 a month. I don’t need anything right now.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:18.165Z"
+      },
+      {
+        "id": "97680be2-6e85-4d94-9ca7-b4bc2dd3e295",
+        "role": "assistant",
+        "content": "I understand, and no problem at all. Just so I can tell you if it's even worth comparing: is that €25 for fiber only, or does it include mobile lines or TV too?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:24.723Z"
+      },
+      {
+        "id": "01a2229e-434c-7b9c-854b-c30573adfdef",
+        "role": "user",
+        "content": "It’s just the internet, I believe. But I’m moving to my daughter’s house in three months, so I don’t want to change anything now.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:27.094Z"
+      },
+      {
+        "id": "a5c2affa-6914-4110-91bc-e3b261997141",
+        "role": "assistant",
+        "content": "Completely understood, moving is not the time to change providers, and I won't insist. Just so you know for later: our base plans have no commitment and we install in 48 hours, so once you're settled at your daughter's it's easy to compare. Is there anything else I can help you with today?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:34.210Z"
+      },
+      {
+        "id": "01a2229e-67e0-706c-bdbf-baf8e94bfb74",
+        "role": "user",
+        "content": "No, thank you. That’s all for now.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:36.386Z"
+      },
+      {
+        "id": "92e76a05-938a-4e2a-9030-5a9fc743be0b",
+        "role": "assistant",
+        "content": "Thank you for your time, and good luck with the move. Have a great day!",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01M9SMUjVnC2WmEC8ytAAXjt",
+            "args": {},
+            "name": "hr_builtin_tool__end_conversation",
+            "type": "function",
+            "function": {
+              "name": "hr_builtin_tool__end_conversation",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:40.262Z"
+      },
+      {
+        "id": "a666ea20-8b6c-42ba-a3ca-98d6330176b1",
+        "role": "event",
+        "content": "session_closed",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:40.350Z"
+      }
+    ]
+  }
+}

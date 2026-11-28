@@ -1,0 +1,209 @@
+{
+  "success": true,
+  "type": "ok",
+  "node": {
+    "node_id": "8633aa02-0134-47ce-8f35-d735670841f9",
+    "node_persistent_id": "01a21e8f-6b7f-7e9c-8b5b-b5cfe07e05ca",
+    "type": "agent",
+    "name": "Nimbus sales agent",
+    "status": "succeeded",
+    "error": null,
+    "output_keys": [
+      "now",
+      "from",
+      "name",
+      "agent",
+      "error",
+      "number",
+      "status",
+      "channel",
+      "duration",
+      "session_id",
+      "transcript",
+      "close_reason",
+      "tools_result",
+      "__e2e_temporal__",
+      "transcript_entries"
+    ]
+  },
+  "transcript": {
+    "total": 17,
+    "truncated": false,
+    "messages": [
+      {
+        "id": "94c37722-0ebd-411b-a8b7-f6c3b037d069",
+        "role": "assistant",
+        "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:19.039Z"
+      },
+      {
+        "id": "01a2229e-236b-7c3c-a84c-6ec19ab0aa8a",
+        "role": "user",
+        "content": "Hi, sure, I have a few minutes.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:19.080Z"
+      },
+      {
+        "id": "01a2229e-2cf4-7ec2-af57-b06734ed50db",
+        "role": "user",
+        "content": "Yes, that’s right. We’re looking for fiber, two mobile lines, and a TV package. We watch series every evening.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:21.336Z"
+      },
+      {
+        "id": "93cfad8f-778d-4f83-8b10-b7130c2848f3",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01NMfz2XCfbyxVRJWs6oD4ge",
+            "args": {},
+            "name": "get_catalog",
+            "type": "function",
+            "function": {
+              "name": "get_catalog",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:26.463Z"
+      },
+      {
+        "id": "fd8dcc52-8d63-423b-bd01-d00b757194b4",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Read catalog\",\"output\":{\"rows\":[{\"extras\":[{\"extra_id\":\"MESH\",\"fits\":\"Big homes and remote workers\",\"monthly_fee\":5,\"name\":\"WiFi mesh (2 extra points)\"},{\"extra_id\":\"LINE_30\",\"fits\":\"Any plan with lines\",\"monthly_fee\":8,\"name\":\"Extra mobile line 30GB\"},{\"extra_id\":\"TV_PACK\",\"fits\":\"Families and sports fans\",\"monthly_fee\":10,\"name\":\"TV pack (sports and movies)\"},{\"extra_id\":\"LINE_UNL\",\"fits\":\"Heavy mobile users\",\"monthly_fee\":12,\"name\":\"Extra unlimited line\"}],\"plans\":[{\"fiber_mb\":0,\"lines\":1,\"mobile_gb_per_line\":50,\"monthly_fee\":15,\"name\":\"Mobile Only\",\"notes\":\"No fiber. For people who only need a phone line\",\"plan_id\":\"MOB_1\",\"setup_fee\":0},{\"fiber_mb\":300,\"lines\":0,\"mobile_gb_per_line\":0,\"monthly_fee\":29,\"name\":\"Fiber 300\",\"notes\":\"Fiber only. Fine for 1-2 people who browse and stream\",\"plan_id\":\"FIB_300\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":1,\"mobile_gb_per_line\":30,\"monthly_fee\":42,\"name\":\"Fiber 600 + 1 Line\",\"notes\":\"Most common for singles and couples\",\"plan_id\":\"FIB_600_1\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":2,\"mobile_gb_per_line\":50,\"monthly_fee\":49,\"name\":\"Fiber 600 + 2 Lines\",\"notes\":\"PROMO from 13:45: was 55. Answer to BlueWave\",\"plan_id\":\"FIB_600_2\",\"setup_fee\":0},{\"fiber_mb\":1000,\"lines\":2,\"mobile_gb_per_line\":999,\"monthly_fee\":69,\"name\":\"Fiber 1G + 2 Unlimited\",\"notes\":\"Remote work and gaming. 999 = unlimited\",\"plan_id\":\"FIB_1G_2\",\"setup_fee\":49},{\"fiber_mb\":1000,\"lines\":4,\"mobile_gb_per_line\":999,\"monthly_fee\":89,\"name\":\"Fiber 1G + 4 Unlimited\",\"notes\":\"Families with teenagers. 999 = unlimited\",\"plan_id\":\"FIB_1G_4\",\"setup_fee\":49}]}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:26.929Z"
+      },
+      {
+        "id": "1e75a21c-f251-4ba9-aa44-62b92780d587",
+        "role": "assistant",
+        "content": "Great, that sounds like a good fit for us. Before I suggest a plan, a couple of quick questions: how much mobile data do the two lines typically use, and roughly what are you paying today for everything?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:29.227Z"
+      },
+      {
+        "id": "01a2229e-53f0-7528-9c7c-192c4783c960",
+        "role": "user",
+        "content": "We use a fair amount of data, but I’m not sure of the exact figures. We currently pay €66 a month.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:31.281Z"
+      },
+      {
+        "id": "1eb68d8d-eefc-40f7-a636-545d7aea2e5a",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01A9hRiePJvoLkR1Rh1a89jX",
+            "args": {
+              "plan_id": "FIB_600_2",
+              "extra_ids": "TV_PACK",
+              "discount_pct": "0",
+              "setup_waived": "false"
+            },
+            "name": "price_quote",
+            "type": "function",
+            "function": {
+              "name": "price_quote",
+              "arguments": "{\"discount_pct\":\"0\",\"extra_ids\":\"TV_PACK\",\"plan_id\":\"FIB_600_2\",\"setup_waived\":\"false\"}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:35.410Z"
+      },
+      {
+        "id": "e709e0d2-e284-4d63-9672-77a59d3caba5",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Compute quote\",\"output\":{\"rows\":[{\"discount_pct\":0,\"final_monthly_fee\":59,\"list_fee\":59,\"plan_id\":\"FIB_600_2\",\"setup_fee_due\":0}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:35.922Z"
+      },
+      {
+        "id": "ddebc8ce-1909-4a33-aabf-af399aa19cb7",
+        "role": "assistant",
+        "content": "Thanks. Based on that, the plan I'd suggest is Fiber 600 + 2 Lines with 50 GB per line, plus the TV pack with sports and movies. That comes to €59 a month all in, with no setup fee and no commitment, so you'd save €7 a month versus what you pay today.\n\nYou keep your mobile numbers at no cost and installation is within 48 hours. Would you like to go ahead with Fiber 600 + 2 Lines plus the TV pack at €59 a month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:39.560Z"
+      },
+      {
+        "id": "01a2229e-7cfa-7715-8729-18c318566b10",
+        "role": "user",
+        "content": "That sounds good. Does your TV pack include the same kind of series and channels as BlueWave’s?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:41.787Z"
+      },
+      {
+        "id": "88176dce-5374-4525-8e65-c0573e71801f",
+        "role": "assistant",
+        "content": "I don't have the details on how it compares to BlueWave's channel lineup. What I can tell you is that our TV pack includes sports and movies, and it's €10 of the €59 total.\n\nWould you like to go ahead with Fiber 600 + 2 Lines plus the TV pack at €59 a month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:45.747Z"
+      },
+      {
+        "id": "01a2229e-953b-7361-96c1-b7ba4b530823",
+        "role": "user",
+        "content": "I’d need to know whether it includes the series we watch before deciding. Could you check the channel list?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:47.995Z"
+      },
+      {
+        "id": "4698bd0c-666d-4f35-92ce-38d7cafa81f5",
+        "role": "assistant",
+        "content": "I'm sorry, I don't have the channel list available, so I can't confirm which series are included. What I can say is the pack covers sports and movies, and since there's no commitment on this plan, you're not tied in if it turns out not to suit you.\n\nWould you like to go ahead with Fiber 600 + 2 Lines plus the TV pack at €59 a month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:54.298Z"
+      },
+      {
+        "id": "01a2229e-b63b-75b2-a1df-cd80957555ac",
+        "role": "user",
+        "content": "No, not without confirming the series and channels. Thanks for your time.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:56.507Z"
+      },
+      {
+        "id": "f12aa573-0934-4458-9767-f2cee4a5cd5a",
+        "role": "assistant",
+        "content": "Understood, no problem at all. Thank you for your time, and if you'd like to revisit this once you've checked the TV details, we're happy to help. Have a good day!",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01GU4WBdR1RkKKMtoXagwHYe",
+            "args": {},
+            "name": "hr_builtin_tool__end_conversation",
+            "type": "function",
+            "function": {
+              "name": "hr_builtin_tool__end_conversation",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:46:00.419Z"
+      },
+      {
+        "id": "71334b89-a58a-401d-aefb-f609fffecdd3",
+        "role": "event",
+        "content": "session_closed",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:46:00.486Z"
+      }
+    ]
+  }
+}

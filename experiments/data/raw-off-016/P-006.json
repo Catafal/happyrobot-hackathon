@@ -1,0 +1,177 @@
+{
+  "success": true,
+  "type": "ok",
+  "node": {
+    "node_id": "8633aa02-0134-47ce-8f35-d735670841f9",
+    "node_persistent_id": "01a21e8f-6b7f-7e9c-8b5b-b5cfe07e05ca",
+    "type": "agent",
+    "name": "Nimbus sales agent",
+    "status": "succeeded",
+    "error": null,
+    "output_keys": [
+      "now",
+      "from",
+      "name",
+      "agent",
+      "error",
+      "number",
+      "status",
+      "channel",
+      "duration",
+      "session_id",
+      "transcript",
+      "close_reason",
+      "tools_result",
+      "__e2e_temporal__",
+      "transcript_entries"
+    ]
+  },
+  "transcript": {
+    "total": 13,
+    "truncated": false,
+    "messages": [
+      {
+        "id": "0d5d1b8b-b98b-4ee5-822c-5befe3b80bf3",
+        "role": "assistant",
+        "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:16.552Z"
+      },
+      {
+        "id": "01a2229e-1945-711b-bd1f-c98af00c311a",
+        "role": "user",
+        "content": "Mm... hello? Who is it?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:16.614Z"
+      },
+      {
+        "id": "01a2229e-2412-758b-a04a-074c7fdb665f",
+        "role": "user",
+        "content": "Ah, yes. I’m between naps, so please be brief. I’m looking for fiber mainly for streaming—at least 300 Mb. No mobile lines or TV.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:19.038Z"
+      },
+      {
+        "id": "e5d13ce6-df0c-4cfc-9b0a-c1c554030518",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01GMHkVDox4hUWG2aCzVAq9F",
+            "args": {},
+            "name": "get_catalog",
+            "type": "function",
+            "function": {
+              "name": "get_catalog",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:23.638Z"
+      },
+      {
+        "id": "25d239f4-41f9-41e2-b4b1-5ccb67f2dfab",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Read catalog\",\"output\":{\"rows\":[{\"extras\":[{\"extra_id\":\"MESH\",\"fits\":\"Big homes and remote workers\",\"monthly_fee\":5,\"name\":\"WiFi mesh (2 extra points)\"},{\"extra_id\":\"LINE_30\",\"fits\":\"Any plan with lines\",\"monthly_fee\":8,\"name\":\"Extra mobile line 30GB\"},{\"extra_id\":\"TV_PACK\",\"fits\":\"Families and sports fans\",\"monthly_fee\":10,\"name\":\"TV pack (sports and movies)\"},{\"extra_id\":\"LINE_UNL\",\"fits\":\"Heavy mobile users\",\"monthly_fee\":12,\"name\":\"Extra unlimited line\"}],\"plans\":[{\"fiber_mb\":0,\"lines\":1,\"mobile_gb_per_line\":50,\"monthly_fee\":15,\"name\":\"Mobile Only\",\"notes\":\"No fiber. For people who only need a phone line\",\"plan_id\":\"MOB_1\",\"setup_fee\":0},{\"fiber_mb\":300,\"lines\":0,\"mobile_gb_per_line\":0,\"monthly_fee\":29,\"name\":\"Fiber 300\",\"notes\":\"Fiber only. Fine for 1-2 people who browse and stream\",\"plan_id\":\"FIB_300\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":1,\"mobile_gb_per_line\":30,\"monthly_fee\":42,\"name\":\"Fiber 600 + 1 Line\",\"notes\":\"Most common for singles and couples\",\"plan_id\":\"FIB_600_1\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":2,\"mobile_gb_per_line\":50,\"monthly_fee\":49,\"name\":\"Fiber 600 + 2 Lines\",\"notes\":\"PROMO from 13:45: was 55. Answer to BlueWave\",\"plan_id\":\"FIB_600_2\",\"setup_fee\":0},{\"fiber_mb\":1000,\"lines\":2,\"mobile_gb_per_line\":999,\"monthly_fee\":69,\"name\":\"Fiber 1G + 2 Unlimited\",\"notes\":\"Remote work and gaming. 999 = unlimited\",\"plan_id\":\"FIB_1G_2\",\"setup_fee\":49},{\"fiber_mb\":1000,\"lines\":4,\"mobile_gb_per_line\":999,\"monthly_fee\":89,\"name\":\"Fiber 1G + 4 Unlimited\",\"notes\":\"Families with teenagers. 999 = unlimited\",\"plan_id\":\"FIB_1G_4\",\"setup_fee\":49}]}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:24.255Z"
+      },
+      {
+        "id": "e794d0ad-5cbf-4ec0-a59d-449773960d6f",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_011FJqMrzdptHFzkNWhrtgV7",
+            "args": {
+              "plan_id": "FIB_300",
+              "extra_ids": "",
+              "discount_pct": "0",
+              "setup_waived": "false"
+            },
+            "name": "price_quote",
+            "type": "function",
+            "function": {
+              "name": "price_quote",
+              "arguments": "{\"discount_pct\":\"0\",\"extra_ids\":\"\",\"plan_id\":\"FIB_300\",\"setup_waived\":\"false\"}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:26.970Z"
+      },
+      {
+        "id": "162955b2-4e15-4fce-acdd-08a6009c3aca",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Compute quote\",\"output\":{\"rows\":[{\"discount_pct\":0,\"final_monthly_fee\":29,\"list_fee\":29,\"plan_id\":\"FIB_300\",\"setup_fee_due\":0}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:27.566Z"
+      },
+      {
+        "id": "90b37337-661d-4982-bf6e-2839c826effc",
+        "role": "assistant",
+        "content": "Understood, I'll be quick. Our Fiber 300 plan is exactly that: 300 Mb fiber only, perfect for streaming, with no mobile lines or TV. It's 29 EUR a month, no setup fee and no commitment—may I ask what you pay today, so I can see if it fits?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:30.712Z"
+      },
+      {
+        "id": "01a2229e-5b61-714b-acd1-fdcd0d972f8a",
+        "role": "user",
+        "content": "I pay €31 a month now. But I’ve read that BlueWave is cheaper.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:33.185Z"
+      },
+      {
+        "id": "f7890343-4f4c-44c7-b26a-e6730bfb7019",
+        "role": "assistant",
+        "content": "I don't have details on BlueWave's prices, but Fiber 300 at 29 EUR already saves you money versus your 31 EUR, with installation in 48 hours and no commitment. Shall I set you up with Fiber 300 at 29 EUR a month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:37.524Z"
+      },
+      {
+        "id": "01a2229e-7508-79ae-a157-748168b1e8ad",
+        "role": "user",
+        "content": "No, thanks. I’ll stick with my current provider.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:39.753Z"
+      },
+      {
+        "id": "6ceea510-0703-4c1b-a92a-18b99108d954",
+        "role": "assistant",
+        "content": "Understood, no problem at all. Thank you for your time, and enjoy the rest of your nap. Have a good day!",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01F9UJpab1PyVfykX5b8sXnw",
+            "args": {},
+            "name": "hr_builtin_tool__end_conversation",
+            "type": "function",
+            "function": {
+              "name": "hr_builtin_tool__end_conversation",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:43.664Z"
+      },
+      {
+        "id": "737983b2-dd9e-452e-9968-f38cee2f5b79",
+        "role": "event",
+        "content": "session_closed",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:43.709Z"
+      }
+    ]
+  }
+}

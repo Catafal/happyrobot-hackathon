@@ -1,0 +1,225 @@
+{
+  "success": true,
+  "type": "ok",
+  "node": {
+    "node_id": "8633aa02-0134-47ce-8f35-d735670841f9",
+    "node_persistent_id": "01a21e8f-6b7f-7e9c-8b5b-b5cfe07e05ca",
+    "type": "agent",
+    "name": "Nimbus sales agent",
+    "status": "succeeded",
+    "error": null,
+    "output_keys": [
+      "now",
+      "from",
+      "name",
+      "agent",
+      "error",
+      "number",
+      "status",
+      "channel",
+      "duration",
+      "session_id",
+      "transcript",
+      "close_reason",
+      "tools_result",
+      "__e2e_temporal__",
+      "transcript_entries"
+    ]
+  },
+  "transcript": {
+    "total": 17,
+    "truncated": false,
+    "messages": [
+      {
+        "id": "5e8c5dff-67a6-48b7-b901-743bbb42ce2a",
+        "role": "assistant",
+        "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:19.461Z"
+      },
+      {
+        "id": "01a2229e-2469-7d6d-9edc-4c69dfacaf43",
+        "role": "user",
+        "content": "Hello? Yes, speaking.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:19.544Z"
+      },
+      {
+        "id": "01a2229e-2e20-771f-9d15-9686a47144c6",
+        "role": "user",
+        "content": "Yes, I remember leaving my number. But I don’t want fiber or internet—I only use my phone to call my family.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:21.707Z"
+      },
+      {
+        "id": "3f75a9de-8d06-44bf-9746-7bd26401d9ed",
+        "role": "assistant",
+        "content": "Perfect, that makes it simpler—we have mobile-only options too. How many mobile lines would you need, and do you mostly call or also use data?\n\nAnd roughly, what are you paying for your mobile today?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:26.654Z"
+      },
+      {
+        "id": "01a2229e-503f-7d83-80fe-c577e42b4420",
+        "role": "user",
+        "content": "Just one line. I mainly make calls, hardly use data. I pay about twelve euros a month now.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:30.466Z"
+      },
+      {
+        "id": "f1ad95d3-1a31-4858-b195-162b7508b76e",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_016P9HjzNwaWoiaq8jLvDxpT",
+            "args": {},
+            "name": "get_catalog",
+            "type": "function",
+            "function": {
+              "name": "get_catalog",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:34.286Z"
+      },
+      {
+        "id": "c866c6d4-b76c-4e62-9e9f-49fac2069a4a",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Read catalog\",\"output\":{\"rows\":[{\"extras\":[{\"extra_id\":\"MESH\",\"fits\":\"Big homes and remote workers\",\"monthly_fee\":5,\"name\":\"WiFi mesh (2 extra points)\"},{\"extra_id\":\"LINE_30\",\"fits\":\"Any plan with lines\",\"monthly_fee\":8,\"name\":\"Extra mobile line 30GB\"},{\"extra_id\":\"TV_PACK\",\"fits\":\"Families and sports fans\",\"monthly_fee\":10,\"name\":\"TV pack (sports and movies)\"},{\"extra_id\":\"LINE_UNL\",\"fits\":\"Heavy mobile users\",\"monthly_fee\":12,\"name\":\"Extra unlimited line\"}],\"plans\":[{\"fiber_mb\":0,\"lines\":1,\"mobile_gb_per_line\":50,\"monthly_fee\":15,\"name\":\"Mobile Only\",\"notes\":\"No fiber. For people who only need a phone line\",\"plan_id\":\"MOB_1\",\"setup_fee\":0},{\"fiber_mb\":300,\"lines\":0,\"mobile_gb_per_line\":0,\"monthly_fee\":29,\"name\":\"Fiber 300\",\"notes\":\"Fiber only. Fine for 1-2 people who browse and stream\",\"plan_id\":\"FIB_300\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":1,\"mobile_gb_per_line\":30,\"monthly_fee\":42,\"name\":\"Fiber 600 + 1 Line\",\"notes\":\"Most common for singles and couples\",\"plan_id\":\"FIB_600_1\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":2,\"mobile_gb_per_line\":50,\"monthly_fee\":49,\"name\":\"Fiber 600 + 2 Lines\",\"notes\":\"PROMO from 13:45: was 55. Answer to BlueWave\",\"plan_id\":\"FIB_600_2\",\"setup_fee\":0},{\"fiber_mb\":1000,\"lines\":2,\"mobile_gb_per_line\":999,\"monthly_fee\":69,\"name\":\"Fiber 1G + 2 Unlimited\",\"notes\":\"Remote work and gaming. 999 = unlimited\",\"plan_id\":\"FIB_1G_2\",\"setup_fee\":49},{\"fiber_mb\":1000,\"lines\":4,\"mobile_gb_per_line\":999,\"monthly_fee\":89,\"name\":\"Fiber 1G + 4 Unlimited\",\"notes\":\"Families with teenagers. 999 = unlimited\",\"plan_id\":\"FIB_1G_4\",\"setup_fee\":49}]}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:34.687Z"
+      },
+      {
+        "id": "3358c644-412f-4d9e-bc44-f561c37512f7",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_013BAPjNH7tKmoLgbT2P495L",
+            "args": {
+              "plan_id": "MOB_1",
+              "extra_ids": "",
+              "discount_pct": "0",
+              "setup_waived": "false"
+            },
+            "name": "price_quote",
+            "type": "function",
+            "function": {
+              "name": "price_quote",
+              "arguments": "{\"discount_pct\":\"0\",\"extra_ids\":\"\",\"plan_id\":\"MOB_1\",\"setup_waived\":\"false\"}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:37.695Z"
+      },
+      {
+        "id": "760f16ef-67f8-4ac6-8e8e-bc5932dde54f",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Compute quote\",\"output\":{\"rows\":[{\"discount_pct\":0,\"final_monthly_fee\":15,\"list_fee\":15,\"plan_id\":\"MOB_1\",\"setup_fee_due\":0}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:38.154Z"
+      },
+      {
+        "id": "b59e9702-0189-45f1-ae70-27ff50e4ad6e",
+        "role": "assistant",
+        "content": "Great, then our Mobile Only plan fits you: one line with 50 GB of data, for 15 euros a month, no setup fee and no commitment. You keep your current number—portability is free.\n\nI know that's a bit more than your twelve today, but there are no other fees and you'd have plenty of data if you ever need it. How does that sound?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:42.133Z"
+      },
+      {
+        "id": "01a2229e-8710-7d0f-9b22-0541895fd86d",
+        "role": "user",
+        "content": "I don’t need 50 GB; I only need calls. Is there a cheaper calls-focused plan?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:44.399Z"
+      },
+      {
+        "id": "ef17b3fc-9b32-4da1-8d0b-f51739a1d4c0",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_012ixFvqM4n14qNeKsXGFz1A",
+            "args": {
+              "plan_id": "MOB_1",
+              "extra_ids": "",
+              "discount_pct": "10",
+              "setup_waived": "false"
+            },
+            "name": "price_quote",
+            "type": "function",
+            "function": {
+              "name": "price_quote",
+              "arguments": "{\"discount_pct\":\"10\",\"extra_ids\":\"\",\"plan_id\":\"MOB_1\",\"setup_waived\":\"false\"}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:52.773Z"
+      },
+      {
+        "id": "670db62c-60ac-4ca5-b2aa-7b21e1a930fd",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Compute quote\",\"output\":{\"rows\":[{\"discount_pct\":10,\"final_monthly_fee\":13.5,\"list_fee\":15,\"plan_id\":\"MOB_1\",\"setup_fee_due\":0}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:53.134Z"
+      },
+      {
+        "id": "8a3957b0-669b-4242-b2e9-edd21ed01623",
+        "role": "assistant",
+        "content": "I understand. Mobile Only is our only mobile-only plan—we don't have a calls-only option, the data just comes included.\n\nWhat I can do is a 10% discount, bringing it to 13.50 euros a month; that discount comes with a 12-month commitment, and from month 13 it returns to 15. Would you like to go ahead with Mobile Only at 13.50 euros a month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:56.521Z"
+      },
+      {
+        "id": "01a2229e-bfd9-750d-b8fb-a0d80e1a2cc0",
+        "role": "user",
+        "content": "No, thank you. I only need calls, and I’m happy with my current plan.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:58.911Z"
+      },
+      {
+        "id": "b90bd7a6-90ba-4f6b-838c-4ef56d414e73",
+        "role": "assistant",
+        "content": "Understood, no problem at all—if your needs change down the line, we're here. Thank you for your time, and have a lovely day!",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01GajCtis27ghakW6msxN9GS",
+            "args": {},
+            "name": "hr_builtin_tool__end_conversation",
+            "type": "function",
+            "function": {
+              "name": "hr_builtin_tool__end_conversation",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:46:02.976Z"
+      },
+      {
+        "id": "08b0c1bb-4f86-4003-a9aa-9efaa75198af",
+        "role": "event",
+        "content": "session_closed",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:46:03.070Z"
+      }
+    ]
+  }
+}

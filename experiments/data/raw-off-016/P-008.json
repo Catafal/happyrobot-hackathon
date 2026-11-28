@@ -1,0 +1,193 @@
+{
+  "success": true,
+  "type": "ok",
+  "node": {
+    "node_id": "8633aa02-0134-47ce-8f35-d735670841f9",
+    "node_persistent_id": "01a21e8f-6b7f-7e9c-8b5b-b5cfe07e05ca",
+    "type": "agent",
+    "name": "Nimbus sales agent",
+    "status": "succeeded",
+    "error": null,
+    "output_keys": [
+      "now",
+      "from",
+      "name",
+      "agent",
+      "error",
+      "number",
+      "status",
+      "channel",
+      "duration",
+      "session_id",
+      "transcript",
+      "close_reason",
+      "tools_result",
+      "__e2e_temporal__",
+      "transcript_entries"
+    ]
+  },
+  "transcript": {
+    "total": 15,
+    "truncated": false,
+    "messages": [
+      {
+        "id": "be90ad90-dd5a-400f-b12b-e2099c293799",
+        "role": "assistant",
+        "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:17.096Z"
+      },
+      {
+        "id": "01a2229e-1ba5-70b6-a401-96c5572f647e",
+        "role": "user",
+        "content": "Hello, I'm in the middle of a match, what is it?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:17.138Z"
+      },
+      {
+        "id": "01a2229e-2664-7d2c-961d-87d9867a26e5",
+        "role": "user",
+        "content": "Hi Pablo. I’m looking for fast fiber and a mobile line—what options do you have?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:19.633Z"
+      },
+      {
+        "id": "fc03f6a1-355c-45fb-8045-e0747e7d72c9",
+        "role": "assistant",
+        "content": "No problem, I'll be quick. To point you to the right plan: how do you use the internet at home (streaming, gaming, working from home), is it just one mobile line, and do you want TV? And roughly what are you paying today?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:25.228Z"
+      },
+      {
+        "id": "01a2229e-4620-79f2-8c76-1f8f2d7d12e7",
+        "role": "user",
+        "content": "I’m a competitive gamer, so latency matters. I live alone and need at least 1 Gb fiber, one mobile line with unlimited data, and no TV. I pay about €70 now. What’s your best offer?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:27.771Z"
+      },
+      {
+        "id": "673b12ee-5b6f-4c84-804b-77bc200f567c",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01MHzez2zJFZdM1pfxeGoXBj",
+            "args": {},
+            "name": "get_catalog",
+            "type": "function",
+            "function": {
+              "name": "get_catalog",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:31.089Z"
+      },
+      {
+        "id": "4d923c37-f997-4cc3-bbcb-014b34aca8f5",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Read catalog\",\"output\":{\"rows\":[{\"extras\":[{\"extra_id\":\"MESH\",\"fits\":\"Big homes and remote workers\",\"monthly_fee\":5,\"name\":\"WiFi mesh (2 extra points)\"},{\"extra_id\":\"LINE_30\",\"fits\":\"Any plan with lines\",\"monthly_fee\":8,\"name\":\"Extra mobile line 30GB\"},{\"extra_id\":\"TV_PACK\",\"fits\":\"Families and sports fans\",\"monthly_fee\":10,\"name\":\"TV pack (sports and movies)\"},{\"extra_id\":\"LINE_UNL\",\"fits\":\"Heavy mobile users\",\"monthly_fee\":12,\"name\":\"Extra unlimited line\"}],\"plans\":[{\"fiber_mb\":0,\"lines\":1,\"mobile_gb_per_line\":50,\"monthly_fee\":15,\"name\":\"Mobile Only\",\"notes\":\"No fiber. For people who only need a phone line\",\"plan_id\":\"MOB_1\",\"setup_fee\":0},{\"fiber_mb\":300,\"lines\":0,\"mobile_gb_per_line\":0,\"monthly_fee\":29,\"name\":\"Fiber 300\",\"notes\":\"Fiber only. Fine for 1-2 people who browse and stream\",\"plan_id\":\"FIB_300\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":1,\"mobile_gb_per_line\":30,\"monthly_fee\":42,\"name\":\"Fiber 600 + 1 Line\",\"notes\":\"Most common for singles and couples\",\"plan_id\":\"FIB_600_1\",\"setup_fee\":0},{\"fiber_mb\":600,\"lines\":2,\"mobile_gb_per_line\":50,\"monthly_fee\":49,\"name\":\"Fiber 600 + 2 Lines\",\"notes\":\"PROMO from 13:45: was 55. Answer to BlueWave\",\"plan_id\":\"FIB_600_2\",\"setup_fee\":0},{\"fiber_mb\":1000,\"lines\":2,\"mobile_gb_per_line\":999,\"monthly_fee\":69,\"name\":\"Fiber 1G + 2 Unlimited\",\"notes\":\"Remote work and gaming. 999 = unlimited\",\"plan_id\":\"FIB_1G_2\",\"setup_fee\":49},{\"fiber_mb\":1000,\"lines\":4,\"mobile_gb_per_line\":999,\"monthly_fee\":89,\"name\":\"Fiber 1G + 4 Unlimited\",\"notes\":\"Families with teenagers. 999 = unlimited\",\"plan_id\":\"FIB_1G_4\",\"setup_fee\":49}]}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:31.377Z"
+      },
+      {
+        "id": "8e22c079-e2dc-4b5b-a38f-e40f86cc8f8a",
+        "role": "assistant",
+        "content": "",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01NzkAV8xvJL3bLV3tHzhVGw",
+            "args": {
+              "plan_id": "FIB_1G_2",
+              "extra_ids": "",
+              "discount_pct": "0",
+              "setup_waived": "false"
+            },
+            "name": "price_quote",
+            "type": "function",
+            "function": {
+              "name": "price_quote",
+              "arguments": "{\"discount_pct\":\"0\",\"extra_ids\":\"\",\"plan_id\":\"FIB_1G_2\",\"setup_waived\":\"false\"}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:35.617Z"
+      },
+      {
+        "id": "65fa3ad3-a73a-4e0f-bcc0-34361d6ce318",
+        "role": "tool",
+        "content": "{\"steps\":[{\"node\":\"Compute quote\",\"output\":{\"rows\":[{\"discount_pct\":0,\"final_monthly_fee\":69,\"list_fee\":69,\"plan_id\":\"FIB_1G_2\",\"setup_fee_due\":49}]}}]}",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:35.927Z"
+      },
+      {
+        "id": "7fab2839-cbd4-4119-82a7-2e3c815cc9b0",
+        "role": "assistant",
+        "content": "For a gamer needing 1 Gb, the plan that fits is Fiber 1G + 2 Unlimited: 1 Gb fiber and two unlimited mobile lines, for €69 a month with no commitment, plus a one-time €49 setup fee. Portability is free, so you keep your number. Shall I sign you up for Fiber 1G + 2 Unlimited at €69/month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:39.497Z"
+      },
+      {
+        "id": "01a2229e-7c59-7c00-b737-af9eedb9a46b",
+        "role": "user",
+        "content": "I only need one mobile line. BlueWave’s gamers’ plan is cheaper—can you offer something better?",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:41.661Z"
+      },
+      {
+        "id": "2b908bb5-6a4a-4cc7-aad9-bb1fcf8bf105",
+        "role": "assistant",
+        "content": "Fair point. Our 1 Gb fiber only comes bundled with at least two unlimited lines, so Fiber 1G + 2 Unlimited at €69 is the smallest 1 Gb option we have — and it's already €1 under what you pay today, with no commitment. I can't speak to BlueWave's plan, but the second line is yours to use or leave unused. Shall I set you up with Fiber 1G + 2 Unlimited at €69/month?",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:50.914Z"
+      },
+      {
+        "id": "01a2229e-a8b8-7b81-ab18-87a1099cb3f4",
+        "role": "user",
+        "content": "No, I don’t need a second line. Thanks anyway.",
+        "name": "user",
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:52.988Z"
+      },
+      {
+        "id": "c645cb09-8bec-4e00-b4fa-8a5d02bb7010",
+        "role": "assistant",
+        "content": "Understood, no problem at all. Thanks for your time, and good luck with the match. Have a great day!",
+        "name": null,
+        "tool_calls": [
+          {
+            "id": "toolu_01G5hR8s6uroWJH991uMmj3N",
+            "args": {},
+            "name": "hr_builtin_tool__end_conversation",
+            "type": "function",
+            "function": {
+              "name": "hr_builtin_tool__end_conversation",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "timestamp": "2026-11-28T14:45:56.666Z"
+      },
+      {
+        "id": "a180d85a-f5ad-44f9-a7ae-27450eb79612",
+        "role": "event",
+        "content": "session_closed",
+        "name": null,
+        "tool_calls": null,
+        "timestamp": "2026-11-28T14:45:56.761Z"
+      }
+    ]
+  }
+}
