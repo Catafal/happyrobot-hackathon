@@ -15,13 +15,14 @@ for f in glob.glob('/tmp/ev-all/*.jsonl'):
         if r['variant'] == '008b': live[r['buyer']].append(s['value'])
 print(f"| set | buyers | optimum/round | 008b live/round | % of optimum | best seen per buyer/round |\n|---|---|---|---|---|---|")
 tot = [0, 0, 0]
-for st in 'PHGD':
+nb = 0
+for st in 'PHGDB':
     bs = sorted(b for b in specs if b.startswith(st))
     c = sum(ceil[b]['value'] for b in bs); lv = sum(sum(live[b])/len(live[b]) for b in bs if live[b])
     best = sum(max((sum(v)/len(v) for v in obs[b].values()), default=0) for b in bs)
-    tot = [tot[0]+c, tot[1]+lv, tot[2]+best]
-    print(f"| {st} | {len(bs)} | {c:,.0f} | {lv:,.0f} | {100*lv/c:.0f}% | {best:,.0f} |")
-print(f"| all | {len(specs)} | {tot[0]:,.0f} | {tot[1]:,.0f} | {100*tot[1]/tot[0]:.0f}% | {tot[2]:,.0f} |")
+    tot = [tot[0]+c, tot[1]+lv, tot[2]+best]; nb += len(bs)
+    print(f"| {st} | {len(bs)} | {c:,.0f} | {lv:,.0f} | {100*lv/c if c else 0:.0f}% | {best:,.0f} |")
+print(f"| all | {nb} | {tot[0]:,.0f} | {tot[1]:,.0f} | {100*tot[1]/tot[0]:.0f}% | {tot[2]:,.0f} |")
 print("\nPublic gap per buyer (optimum - 008b mean):")
 gaps = sorted(((ceil[b]['value'] - (sum(live[b])/len(live[b]) if live[b] else 0)), b) for b in specs if b.startswith('P'))
 for g, b in reversed(gaps):
