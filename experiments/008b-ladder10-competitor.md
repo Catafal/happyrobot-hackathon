@@ -33,4 +33,16 @@ Buyer movers (strict per run, live → 008b): H-02 0,0 → 684,684 · H-07 0,0 �
 
 **Merge note.** Rebasing onto `development-branch` has one conflict (Prompt node, edited by both 010 and 008b); taking 008b's side gives exactly the tested prompt. The PR also brings the 20 G- and 8 D- tests into `development-branch` (tests only, no agent effect).
 
-Generated and D- batches: still extracting at gate time (secondary, not gating).
+## Generated and D- (extracted after the deploy; not gating, but a warning)
+
+Full screen: [scores](data/008b-scores.csv), [summary](data/008b-summary.md). `extract.py check`: 0 problems.
+
+| Set | Live 002p | 008 | 008b |
+| --- | ---: | ---: | ---: |
+| Generated strict EUR/round | 7,006.4 (11.0 sales) | 6,873.0 | **5,779.7** (9.5) |
+| D- valid / fit quote (diagnosis only) | 4/16, 8/16 | 3/16, 11/16 | **1/16**, 9/16 |
+| Public + holdout + generated | 12,494.7 | 14,160.6 | 13,446.5 |
+
+**Generated −1,226.7 vs live.** Per buyer it is single lost runs at high-value buyers, not a broad drop: G-19 (1,237 → one of two runs lost after 1 quote, no order), G-11 (−324), G-03 (−294), G-05 (−239); G-02 +174, G-04 +100, the rest flat. 008 (same ladder with a 15% step) was −133 on this set, so the extra 008b lines (cap at 10, competitor price as target) or 2-round variance explain it; 2 rounds can't separate them. Over all three sets 008b is still +951.8/round vs live.
+
+**Follow-up for the final lane (15:15–15:55):** re-measure 008b and the previous live (010) on public + holdout + generated with more rounds before 15:55; if the generated drop holds, the candidates to compare are 008 with its ladder capped at 10 only, or 010.
