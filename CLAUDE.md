@@ -28,7 +28,7 @@ Increase valid sales value in EUR for unseen buyers while protecting existing wi
 3. **Push evidence right away.** Commit and push after every phase (runs started, runs scored, decision). No experiment file stays untracked or unpushed for more than 15 minutes. Results only on your laptop don't count.
 4. **Register branches.** Add every new HappyRobot branch to the [branch registry](experiments/README.md#happyrobot-branch-registry) in the same push that claims the lock.
 5. **One number everywhere.** Attempt `NNN` uses HappyRobot branch `coach-NNN-<slug>`, report `experiments/NNN-<slug>.md` and CHANGELOG heading `NNN · <slug>`. Take the next free number from the index.
-6. **Label every ID.** Write full UUIDs and say what each one is: `commit`, `branch id` or `run snapshot`. The baseline commit is the `development-branch` head, never its branch id or a run snapshot.
+6. **Label every ID.** Write full UUIDs and say what each one is: `commit`, `branch id` or `run snapshot`. The baseline commit is the `development-branch` head, never its branch id or a run snapshot. Runs on a branch report its *working* commit id, which later becomes the id of the next commit; record the branch head at launch as the tested commit and check `get_commit_history` before calling a mismatch (attempt 004 hit this 3 times).
 7. **Fork base.** Fork candidates from the current `development-branch` head. It carries the 7 holdout tests since attempt 002 was merged. Never read holdout transcripts while diagnosing.
 8. **The PR approval is the gate.** `development-branch` accepts changes only through a HappyRobot PR. Nobody approves one without a `/pr-gate` PASS.
 9. **These files rule.** `coach/CLAUDE.md` is the organizers' starter template. Ignore it.
@@ -47,7 +47,7 @@ Read the [experiment index and guide](experiments/README.md) before running or r
 - **Baseline.** Save the starting results in `experiments/000-baseline.md`. Record the original commit and, for every buyer, the run IDs, repetitions, valid sales, and estimated EUR. Link the baseline in the experiment index. Use that original commit for overall uplift.
 - **Potential improvements.** Log evidence-backed hypotheses in the index backlog with affected buyers and an existing win or rule to protect. Check for an existing attempt before starting the same change.
 - **Attempts.** Copy the [template](experiments/TEMPLATE.md) to a numbered file in `experiments/` for each change. Record the exact edit, reference and candidate commits, buyer-level evidence, and decision, including screens that end in a discard and incomplete comparisons. Update the index with the outcome.
-- **EUR results.** Record the attempt's estimated valid sales delta versus its reference commit, and overall uplift versus the original baseline when the buyers and repetitions match. Label screen and full-set results separately.
+- **EUR results.** Record the attempt's estimated valid sales delta versus its reference commit, and overall uplift versus the original baseline when the buyers and repetitions match. Label screen and full-set results separately. Score with `coach/score.py` and `coach/funnel.py` (deterministic, from raw tool calls); use AI transcript reading only to diagnose losses, not to compute EUR.
 - **Scoreboard.** Update [SCOREBOARD.md](SCOREBOARD.md) with each decision and its matched EUR result. After a deployment, update the live commit from HappyRobot. Add a public leaderboard observation only from a displayed score, with its observation time and source.
 
 ## Rules for the coach
