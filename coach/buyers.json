@@ -283,5 +283,20 @@
   "fiber_max": 0,
   "lines": 1,
   "budget": 13
+ },
+ "B-01": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 52
+ },
+ "B-02": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 47
+ },
+ "B-03": {
+  "fiber_min": 600,
+  "lines": 2,
+  "budget": 44
  }
 }
