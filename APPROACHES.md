@@ -26,6 +26,7 @@ Live now: **008b · forced ladder (cap 10) + competitor price**, commit `01a2224
 | 008b | 008 with the ladder capped at 10 + "a cheaper competitor offer counts as their number" (BlueWave 45 vs 49 at 10% = 44.10) | Jordi (approaches session) | `coach-008b-ladder10-competitor` | **Deployed 14:08** | vs live re-measure: +987 public, +1,192 holdout, 0 rule breaks | [CHANGELOG v10](CHANGELOG.md) |
 | 010 | Hotfix: discount steps "5 or 10" after the organizers' 10% cap | Jordi (approaches session) | `coach-010-cap10-hotfix` | Deployed 13:55, replaced by 008b at 14:08 | rule-compliance, not measured | [CHANGELOG v9](CHANGELOG.md) |
 | 011 | Competitor rule only, on live 010: named cheaper rival (BlueWave 45) -> quote the smallest step that beats it (10% = 44.10), never above 10%. Isolates the competitor answer from 008b's forced ladder | Jordi (competitor-drop side session) | `coach-011-competitor-rule` (01a2223f-a6c2), commit 01a2223f-a8cd | Discarded 14:20: superseded by 008b (live 14:08, same competitor lever); screen not scored | — | [011](experiments/011-competitor-rule.md) |
+| 012 | Agent model upgrade only, on live 008b: gpt-5.6-luna (cost tier) -> gpt-6.1-sol. Losses are instruction-following misses (ladder not climbed, order != quote, hedging) the prompt already covers | Jordi (competitor-drop side session) | `coach-012-model-sol` (01a2224b-7e9f) | Building | — | [012](experiments/012-model-sol.md) |
 
 ## Conversion vs average sale, compared with live 002
 
