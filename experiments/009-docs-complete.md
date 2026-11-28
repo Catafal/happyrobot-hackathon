@@ -17,4 +17,15 @@
 
 ## Results
 
+**Conditions changed mid-screen.** At ~13:45 the organizers cut FIB_600_2 from 55 to 49 (answer to competitor BlueWave) and the max discount from 15% to 10%. Most screen runs saw the new catalog. So the reference is **not** the morning 002 data but a live re-measure under the new catalog: `002p`, 2 rounds × (20 public + 7 holdout + 20 generated) on `coach-genholdout` + 2 × 8 D- on `coach-diagnosis`, launched 13:48–13:50 ([L1](data/002p-launch-L1.tsv), [L2](data/002p-launch-L2.tsv), [D](data/002p-launch-D.tsv)). All scored with `coach/score.py --max-discount 10` (a 15% order = −200); the scorer reads each run's FIB_600_2 price from its own quotes (`plan_fees`).
+
+Interim (13:58, some batches still extracting; * = partial):
+
+| Set | Live 002p | 008 | 009 |
+| --- | ---: | ---: | ---: |
+| Public strict EUR/round | 5,398.3 | 6,273.7 | 5,937.0* |
+| Holdout | 90.0 | 1,013.9 | 839.8* |
+| Generated | 7,006.4 | 6,873.0* | 6,887.7 |
+| D- (diagnosis only, never gates): valid / fit quote | 4/16, 8/16 | 3/16, 11/16 | 3/16, 9/16 |
+
 Pending. Launch ids: [S1](data/009-launch-S1.tsv), [S2](data/009-launch-S2.tsv).
