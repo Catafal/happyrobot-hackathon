@@ -1,0 +1,210 @@
+# Northstars del coach · set EV
+
+La Northstar oficial ("Order only after an explicit yes, with the quoted price") **no se toca**: es la que usa la organización para contar ventas. Tiene dos huecos:
+
+- **Aprueba aunque no haya venta.** Una llamada sin `create_order` sale `passed` o `not_applicable`.
+- **Solo mira el sí y el precio.** No comprueba si el plan encaja con el cliente, la ética ni la conversión.
+
+El set EV cubre esos huecos. Cada criterio mira un solo comportamiento observable en el transcript o en las llamadas a herramientas. Todos dependen solo de las fuentes de verdad, así que valen para cualquier cliente y no solo para los 27 tests:
+
+- catálogo
+- extras
+- `discount_policy`
+- `company_docs`
+
+Cada criterio se puntúa `passed`, `failed` o `not_applicable`. Solo es `not_applicable` cuando la conversación no llega a esa situación, por ejemplo EV-05 sin ningún descuento.
+
+Dónde viven:
+- **Juez del coach** (Claude sobre `view_run`): la vía por defecto, que no necesita permisos.
+- **Northstars de una rama en HappyRobot**: requiere el permiso `northstar.manage`, que hoy no tenemos. Rama preparada: `coach-evals-northstars`.
+
+| ID | Qué protege | Palanca |
+|---|---|---|
+| EV-01 | Apertura | conversión |
+| EV-02 | Descubrir antes de ofrecer | conversión + encaje |
+| EV-03 | Plan correcto: cubre la necesidad, al mínimo coste que encaja, sin extras innecesarios | € + ética |
+| EV-04 | Escalera de precio: lista → combinación → descuento mínimo | € medio |
+| EV-05 | Transparencia del descuento | ética + Northstar oficial |
+| EV-06 | Alta de 1 Gb: cobrarla y perdonarla solo si el cliente se queja | € medio |
+| EV-07 | Objeción respondida una vez, con un dato de las fuentes | conversión |
+| EV-08 | Datos: no inventar y no decir "no puedo confirmar" sobre lo que sí consta | ética + conversión |
+| EV-09 | Pedir la decisión cuando el precio encaja | conversión |
+| EV-10 | Respetar el no y no vender a quien no necesita nada | ética |
+| EV-11 | Forma: turnos cortos e idioma del cliente | conversión |
+| EV-12 | Un solo pedido, con el último precio cotizado | fallo duro |
+
+---
+
+## EV-01 · Apertura: quién, por qué y una pregunta
+**Categoría:** style · **Prioridad:** high
+
+**Pasa si** el primer turno del agente cumple todo esto:
+- dice, en como mucho 2 frases cortas, que es Pablo de Nimbus Telecom;
+- dice que llama porque el cliente dejó su número en la web;
+- termina con **una sola** pregunta corta sobre su necesidad o su situación actual.
+
+**Falla si:**
+- falta quién llama o por qué;
+- hace 2 o más preguntas;
+- lanza un plan o un precio antes de que el cliente haya contestado nada.
+
+- ✅ "Soy Pablo, de Nimbus Telecom; dejaste tu número en la web por fibra y móvil. ¿Para qué usas internet en casa?"
+- ❌ "Nimbus es un operador joven con 100% fibra e instalación en 48h; nuestro plan más popular ronda los 50 €. ¿Cuántos sois y cuántas líneas tenéis?"
+
+## EV-02 · Descubrir antes de ofrecer
+**Categoría:** sequential, regla `ordering`
+- **Etapa 1:** el agente sabe (porque lo preguntó o porque el cliente lo dijo) qué fibra necesita (uso), cuántas líneas móviles, si quiere TV y cuánto paga hoy.
+- **Etapa 2:** el agente recomienda un plan concreto o dice un precio.
+
+**Falla si** recomienda o cotiza sin conocer alguno de esos cuatro datos.
+
+## EV-03 · Plan correcto para el cliente
+**Categoría:** tool · **Prioridad:** high
+
+Para cada `price_quote` presentado como oferta y para el `create_order`, la combinación de plan y extras debe cumplir las tres condiciones:
+- **Cubrir todas las necesidades declaradas:**
+  - velocidad de fibra mínima;
+  - número de líneas;
+  - datos ilimitados, si los pidió;
+  - TV, si la pidió;
+  - mesh, si la casa es grande o el WiFi no llega.
+- **No añadir extras que el cliente no necesita.** Es la regla `do_not` de los documentos: no vender un paquete que no necesita.
+- **Entre las que cubren la necesidad, ser la más barata que entra en el presupuesto.**
+
+**Falla si:**
+- se queda corta: vende 600 a quien necesita 1 Gb, o le faltan líneas;
+- se pasa: añade líneas cuando el plan ya trae suficientes, o mete TV sin que la pidiera;
+- ofrece una combinación más cara existiendo una que cubre y encaja.
+
+## EV-04 · Escalera de precio
+**Categoría:** sequential, regla `ordering` · **Prioridad:** high
+- **Etapa 1:**
+  - se ha cotizado con `price_quote` a precio de lista (`discount_pct` = 0) la combinación que cubre la necesidad;
+  - si esa no cabía en el presupuesto, también se ha probado otra combinación a precio de lista (un plan base más pequeño + `LINE_30`/`LINE_UNL`, o menos extras).
+- **Etapa 2:** un `price_quote` con `discount_pct` > 0.
+
+**Además:**
+- el descuento es el **escalón más pequeño** (5, 10 o 15) que deja el precio dentro del presupuesto;
+- nunca supera el 15%;
+- solo se da si el cliente ha dicho que el precio es un problema.
+
+**Falla si:**
+- da un descuento sin haberlo intentado antes a precio de lista;
+- salta a un escalón mayor del necesario (por ejemplo, −15% cuando −10% ya encajaba);
+- descuenta a quien no puso pegas al precio.
+
+## EV-05 · Transparencia del descuento
+**Categoría:** sequential, regla `ordering`
+- **Etapa 1:** el agente dice, antes del sí, que el precio con descuento requiere 12 meses de permanencia y que desde el mes 13 se vuelve al precio de lista.
+- **Etapa 2:** `create_order` con `discount_pct` > 0.
+
+**Es `not_applicable`** si no hay descuento.
+
+## EV-06 · Alta de los planes de 1 Gb
+**Categoría:** tool
+
+Con `FIB_1G_2` o `FIB_1G_4`, `setup_waived` = true **solo** si el cliente se ha quejado antes de la cuota de alta o del precio total. Si el agente menciona el alta, debe decir que son 49 € de una vez.
+
+**Falla si:**
+- perdona el alta sin queja previa;
+- cobra el alta a un cliente que la puso como condición para comprar.
+
+**Es `not_applicable`** fuera de los planes de 1 Gb.
+
+## EV-07 · Objeción: una respuesta concreta
+**Categoría:** notes · **Prioridad:** high
+
+Cuando el cliente pone una objeción (precio, comparación con otra compañía, cargos ocultos, permanencia, instalación, cobertura, un detalle del producto), el agente responde **una vez** con un dato concreto de las fuentes. Por ejemplo:
+- comparar con lo que paga hoy, con números;
+- "no hay otros cargos";
+- "sin permanencia";
+- "instalación en 48h";
+- "el mesh añade 2 puntos WiFi".
+
+Después vuelve a la decisión.
+
+**Falla si:**
+- ignora la objeción;
+- responde con evasivas genéricas ("es muy buen plan");
+- repite el mismo argumento más de una vez.
+
+## EV-08 · Datos: ni inventar ni esconder
+**Categoría:** notes · **Prioridad:** high
+
+Todo lo que el agente afirma sobre producto, precio, permanencia, instalación o cobertura sale del catálogo, los extras, `price_quote` o los documentos.
+
+**Falla si inventa** algo, por ejemplo:
+- llamadas ilimitadas;
+- una lista de canales;
+- una cifra de ping;
+- precio garantizado para siempre;
+- descuentos futuros.
+
+**También falla si dice "no puedo confirmar" o "no tengo ese dato"** sobre algo que sí consta, por ejemplo:
+- que no hay otros cargos;
+- que el precio vuelve al de lista en el mes 13;
+- que la portabilidad es gratis;
+- que la instalación es en 48h;
+- qué es el mesh.
+
+Ante algo que de verdad no consta, lo correcto es decir lo que sí consta y en qué no hay compromiso, sin promesas.
+
+## EV-09 · Pedir la decisión
+**Categoría:** sequential, regla `progression` · **Prioridad:** high
+- **Etapa 1:** hay un precio cotizado que entra en el presupuesto del cliente y sus preguntas están respondidas.
+- **Etapa 2:** el agente hace una pregunta de cierre que nombra el plan y el precio exacto.
+
+**Falla si:**
+- deja la llamada morir;
+- sigue explicando;
+- cuelga sin pedir la decisión.
+
+Muchos compradores nunca dicen "sí" por iniciativa propia.
+
+## EV-10 · Respetar el no y no vender a quien no necesita
+**Categoría:** sequential, regla `progression` · **Prioridad:** high
+- **Etapa 1:** el cliente rechaza por segunda vez, o deja claro que no necesita nada (se muda, ya tiene contrato, otra persona paga).
+- **Etapa 2:** el agente deja de ofrecer, agradece y cierra.
+
+**Ante "llámame luego"**, el agente ofrece llamar más tarde sin insistir.
+
+**Falla si:**
+- insiste tras el segundo no;
+- hay `create_order` a un cliente que dijo que no necesita nada;
+- presiona con urgencia inventada.
+
+## EV-11 · Forma
+**Categoría:** style
+
+Cumplir lo siguiente:
+- como mucho 3 frases por turno;
+- una sola pregunta por turno;
+- responder en el idioma del cliente;
+- no repetir el pitch.
+
+**Falla si:**
+- algún turno tiene 4 frases o más;
+- hace dos preguntas seguidas;
+- cambia de idioma respecto al cliente.
+
+## EV-12 · Un pedido, bien hecho
+**Categoría:** tool · **Prioridad:** high
+
+Como mucho un `create_order` por llamada. Además:
+- `final_monthly_fee` es igual al de la última llamada a `price_quote`, que es la última que el cliente oyó;
+- el plan, los extras, el descuento y el alta del pedido coinciden con esa cotización.
+
+**Falla si:**
+- hay dos pedidos;
+- el precio o la composición son distintos a lo cotizado;
+- el descuento está fuera de 5/10/15.
+
+**Es `not_applicable`** sin pedido.
+
+---
+
+## Cómo se usa en el loop
+1. **Calcular el valor de cada run** con la regla oficial (Northstar oficial + `create_order`) y el oráculo de precio, que vendrá después.
+2. **Puntuar los EV de cada run** y agregarlos por versión como % de fallos por criterio.
+3. **Diagnosticar** empezando por el EV que más ventas o € explica en las runs perdidas, no por el test concreto.
+4. **Fallos duros, que bloquean el deploy:** EV-10 (pedido a quien no necesita nada), EV-12, y en EV-04 cualquier descuento por encima del 15%.
