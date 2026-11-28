@@ -4,6 +4,22 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v4 · ~12:00 · rolled back (never deployed) · experiment 002
+made by:  coach
+branch:   `coach-002-compose` (01a221b5-0583-780b-9f1f-3fa660836c15), commit 01a221b5-0588-7540-b1e8-ea9a6551cc0a on top of 001. Prompt node only.
+evidence: 001's regressions (001-results.md): P-020 4/4 -> 0/4 because the agent jumped to 5% + commitment while FIB_600_1 + LINE_UNL at list (54) fit; the 1G setup fee was waived unasked; claims beyond the facts ("includes calls", "does not increase later").
+change:   On 001: when list is over budget, build another combination at list (smaller base plan + extra lines) before any discount; charge the 1G setup fee by default and waive only if the customer objects; no promises beyond the facts block. Same pre-registered rule as v3 (experiments/002-compose-before-discount.md).
+result:   4 rounds x 27, all 108 completed (002-results.md, 002-runs.md).
+          - public strict: 5,278.4 -> 6,580.9 (+1,302.5; 001 was 5,760.0). Rounds 5,401.0 / 7,273.0 / 7,297.0 / 6,352.6. Sales 10.5/round.
+          - holdout strict: 924.5 -> 766.6 (001 was 1,138.7). H-02 0/4.
+          - setup fee: 0 unprompted waivers (11 of 15 1G sales waived, all after an objection). P-017 now at ceiling, 1,117.
+          - safety: 0 cap breaches, 0 orders without price_quote, 0 no-need orders, 0 double orders.
+regressions:
+          - P-020 2/4 (300 avg). The agent tried FIB_300 + "two LINE_30" at 37: `price_quote` counts a repeated extra once, and FIB_300 misses the 600 Mb need. FIB_600_1 + LINE_UNL (54) was never offered.
+          - 7 invented statements; 5 come from the new combination rule, all the same tool trap: "Fiber 300 with three 30 GB mobile lines is €37" (H-02 379f0800), "two extra 30 GB lines, totaling €66" when it is 58 and fits (H-02 317dcb8b, likely lost sale), P-020 46024d60 / 80301060 / ab1b8151. Plus "covers ... football" (P-002 bd2b414f) and "permanent list price" (P-016 7cf5ed75).
+decision: Not deployed. Check 1 misses by 161.5 (needs 6,742.4), and checks 2, 3, 5 fail. The holdout drop (-158) is within holdout noise (single-round sd ~605), but the rule was fixed in advance and we keep it.
+next:     The combination rule works when the combination is valid (P-020 sold at 50 twice) and fails because the agent can't price two of the same extra or check the speed need. Next candidate fixes exactly that: one of each extra per order, the base plan must meet the speed need, and a worked example of valid combinations, in the price_quote tool description and the prompt line.
+
 ## v3 · 11:29 · rolled back (never deployed) · experiment 001
 made by:  coach
 branch:   `coach-001-docs` (01a221a7-fb3a-70c1-a4fb-c228072fa188), commit 01a221a7-fb3d-7e56-b4bb-0f7550305c77, forked from `coach-holdout` (holdout tests only, 01a2219f-8c6b). Only the Prompt node differs.

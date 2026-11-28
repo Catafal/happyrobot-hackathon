@@ -13,6 +13,8 @@ Estimated valid simulated sales in EUR. Each row states the test set and repetit
 | v1 · Starting Pablo | Original baseline, live at last check | 20 public buyers × 2 | €5,321.80 | — | €0.00 | [Baseline runs](CHANGELOG.md#v1--1036--starting-agent-baseline) |
 | v2 · Nimbus facts and policy | Discarded | 20 public buyers × 2 | €5,484.00 | ≈ +€162 | ≈ +€162 | [Comparison and regressions](CHANGELOG.md#v2--1053--rolled-back-never-deployed) |
 | v3 · 001 process matches company_docs | Discarded | 20 public × 4 (reference: baseline 4 rounds, €5,278.40) + 7 holdout × 4 | €5,760.00 public, €1,138.70 holdout | +€481.60 public (below the 1,464 noise threshold), +€214.20 holdout | +€481.60 vs the 4-round baseline | [001 results](experiments/001-results.md) |
+| v4 · 002 compose before discount | Discarded (gate FAIL) | 20 public × 4 + 7 holdout × 4 | €6,580.90 public, €766.60 holdout | +€1,302.50 public (threshold 1,464), −€157.90 holdout | +€1,302.50 vs the 4-round baseline | [002 results](experiments/002-results.md) |
+| exp-2 · answer objections (Priscilla) | Discarded | 20 public × 3, no holdout | €4,233.40 | −€1,045.00 | −€1,045.00 | [exp-2 results](experiments/exp2-results.md) |
 
 Add each candidate's decision and link its evidence. Label incomplete or screen-only results and use fresh-buyer rows when available. Update the deployment entry from HappyRobot after verifying a new live commit.
 
