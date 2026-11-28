@@ -27,7 +27,7 @@ Add a row when a 1-round screen beats live. The lock holder takes the top row.
 
 | Candidate | Branch and commit | Owner | Screen EUR vs live | Status |
 | --- | --- | --- | --- | --- |
-| 004 · price guard (tool descriptions) + objection handling | `coach-004-price-guard` (branch id 01a221d1-8be2-7b6a-86ec-acf2aa21a722), commit 01a221d1-8be8-7b11-a095-ca391b7c6566 | Jordi · revenue-anatomy session | Public 7,719.0 vs 6,580.9 (+1,138.1); holdout 1,279.8 vs 766.6 (+513.2); 1 round; 0 hard-rule breaks; [report](experiments/004-price-guard-objections.md) | **Not ready.** 004b S2: public 6,100.0 (below live), holdout 180.0. The fix removed the invented statements but likely suppressed MESH quotes. Do not gate 004/004b; 004c pending |
+| 004 · price guard (tool descriptions) + objection handling | `coach-004-price-guard` (branch id 01a221d1-8be2-7b6a-86ec-acf2aa21a722), commit 01a221d1-8be8-7b11-a095-ca391b7c6566 | Jordi · revenue-anatomy session | Public 7,719.0 vs 6,580.9 (+1,138.1); holdout 1,279.8 vs 766.6 (+513.2); 1 round; 0 hard-rule breaks; [report](experiments/004-price-guard-objections.md) | **Not ready.** 004b S2: public 6,100.0 (below live), holdout 180.0. The fix removed the invented statements but likely suppressed MESH quotes. Do not gate 004/004b; **004c (01a221dd-841c) screening, S3 running** |
 | 003 · price_quote trap fix (one of each extra, base plan meets speed, worked examples) | to be forked from `development-branch` | Coach session | — | To build |
 | exp-3 v7 · list first, cheapest combo, discount last | `coach-exp-3` 01a221bc-a959-7a25-b33c-3b73a50a0f88 | Alicia | screen being scored | Screening |
 

@@ -84,3 +84,11 @@ Re-screen S2 (1 round × 27) run IDs in [004-runs.md](004-runs.md). Runs report 
 - **But 004b does not beat live** (public −480.9, holdout −586.6, just inside the −600 limit). Per the pre-registered rule, 004b is not queued.
 - **Likely regression caused by the fix wording:** both buyers whose need calls for MESH lost the sale without MESH being quoted (P-003 828 → 0, P-009 816 → 0; in S1 P-009 sold with MESH). The new extra_ids text "Leave it empty when the plan's own lines already cover the need" can be read as "no extras at all". The other changes S1 → S2 (P-010, P-014, H-06, H-07 lost; P-016 won) are FACT/OBJECTION losses unrelated to the edit and look like round-to-round noise (sd ≈ 1,056).
 - Next candidate (004c): narrow the wording to line extras only, and say MESH / TV_PACK are added when the need calls for them.
+
+## 004c · narrow the extras wording (commit 01a221dd-841c-7f72-b28d-600ab94fcac3)
+
+- `price_quote.extra_ids`: "Include every extra the customer's needs call for: MESH when WiFi must reach a big home, other floors or rooms; TV_PACK when they want TV. Extras are added on top of the plan and never replace anything: LINE_30 or LINE_UNL adds one more line, so only add a line extra when the plan has fewer lines than needed. A spare line already included in the plan costs nothing extra."
+- The prompt bullet now says the spare-line rule "is about lines only: still add MESH or TV_PACK when the need calls for them".
+- `compare_commits` vs live: still exactly Prompt, price_quote, create_order.
+
+Screen S3 (1 round × 27) run IDs in [004-runs.md](004-runs.md). Results pending. Watch P-003 and P-009 (MESH quoted?) plus P-008 and H-01 (no line swaps).
