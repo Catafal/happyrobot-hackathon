@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `free` (`free` / `taken`) |
-| Owner (person + session) | none. Released by the approaches session at 14:10 after deploying 008b |
-| Attempt | — (last: 008b deployed, [report](experiments/008b-ladder10-competitor.md); 008 superseded, 009 discarded, 010 hotfix replaced) |
-| HappyRobot branch | — |
-| Started (Madrid) | — |
-| Current step | — |
-| Next action | Next attempt takes the lock; live = 01a22244-7cda (008b). Note `coach-011-competitor-rule` exists and overlaps 008b's competitor line |
-| Last updated (Madrid) | 2026-11-28 14:10 |
+| Status | `taken` (`free` / `taken`) |
+| Owner (person + session) | Jordi · Claude Code "approaches" session, taken 14:16 for the 008b re-measure |
+| Attempt | 008b re-measure: 008b (live) rounds 3-4 vs 010 rounds 1-2 on public + holdout + generated, to check 008b's generated −1,227 |
+| HappyRobot branch | `coach-008b-ladder10-competitor` (runs only); `coach-010g-remeasure` (new: coach-genholdout + the 010 edit) |
+| Started (Madrid) | 2026-11-28 14:16 |
+| Current step | Building coach-010g-remeasure |
+| Next action | Launch 4 × 47 runs, extract, score; keep 008b or roll back to 010 |
+| Last updated (Madrid) | 2026-11-28 14:16 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
