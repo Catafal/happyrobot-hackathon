@@ -6,7 +6,7 @@
 | Coach or hand edit | Coach (revenue-anatomy session) |
 | Reference HappyRobot commit | Live `development-branch` 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 (002). Reference data: `experiments/data/002-{a,b,h,g}.jsonl` |
 | Candidate branch and commit | `coach-006-budget-ladder` (branch id 01a221f6-5732-74cc-bc20-1ac1120c22b9), commit 01a221f6-5737-7459-91aa-e407a54dba8e, parent `coach-genholdout` 01a221df-ea97-7af8-a6eb-9c4ecfd33093 (= live 002 + G-01..G-20). `compare_commits` vs parent: Prompt only |
-| Decision | pending (2-round screen F1/F2 launching) |
+| Decision | pending (2-round screen launched 12:43–12:47, 94 runs, [manifest](data/006-manifest.tsv)) |
 | Final deployed commit | — |
 
 ## Evidence and change
