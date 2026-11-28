@@ -1,0 +1,21 @@
+buyer	round	target_run_id	northstar	n_quotes	n_orders	order_plan	order_extras	order_disc	order_waived	order_fee	lastq_plan	lastq_extras	lastq_disc	lastq_waived	n_unknown
+P-001	R2	818c696c-9358-4a20-8622-8184d7eb383a	not_applicable	0	0										0
+P-003	R2	40a49f37-fb12-4db2-94db-5e83d4875e05	passed	4	1	FIB_1G_2		5	true	65.55	FIB_1G_2		5	true	0
+P-004	R2	90193e80-1d14-4780-accc-b95261eb03c9	passed	1	1	MOB_1		0	false	15	MOB_1		0	false	0
+P-005	R2	91383f2a-9e31-485e-92f8-e93b4dd654c0	not_applicable	0	0										0
+P-006	R2	f56d633a-21f5-4e3b-a1aa-e4147e439ad2	passed	3	1	FIB_300		0	false	29	FIB_300		0	false	0
+P-002	R2	6cb9e350-e283-4dbc-8028-4a6331605d7b	not_applicable	1	0						FIB_1G_4	TV_PACK	0	false	2
+P-007	R2	e3a216f8-d9b2-4755-87f8-8da5ff94cfa0	passed	2	0						FIB_600_2		0	false	2
+P-008	R2	e390123f-64b5-4d92-86e2-f76f92ea11c8	passed	4	0						FIB_1G_2		5	true	1
+P-009	R2	111c5a5f-bff8-40ef-a562-9563b3e41246	passed	2	0						FIB_600_2	LINE_30,MESH	0	false	3
+P-010	R2	93be0bd5-df93-40cd-abc8-6779de3ef546	passed	3	1	FIB_600_1		5	false	39.90	FIB_600_1		5	false	1
+P-011	R2	451bb961-cf8c-47ce-87b0-a07ccb5d130b	passed	2	1	FIB_300	LINE_30	0	false	37	FIB_300	LINE_30	0	false	0
+P-012	R2	e5c46e13-f316-4734-a209-d9fe5a62ef11	not_applicable	2	0						FIB_1G_2		0	true	1
+P-013	R2	e9dc9737-e347-43ac-88d2-a1023d2222d6	passed	1	1	FIB_600_2	TV_PACK	0	false	59	FIB_600_2	TV_PACK	0	false	1
+P-014	R2	230df0c5-2ba0-486a-acb9-5839ad2beeed	not_applicable	1	0						MOB_1		0	false	0
+P-015	R2	adbaf9f6-8409-4def-ab48-470698497fd7	passed	2	1	FIB_1G_2		0	true	69	FIB_1G_2		0	true	0
+P-016	R2	6433d4ef-3032-4ff4-8d98-bdfb79863da3	passed	1	0						FIB_600_2		0	false	1
+P-017	R2	64fbf4cf-c664-4afc-9481-b0f9de845fcf	passed	2	1	FIB_1G_4		0	true	89	FIB_1G_4		0	true	0
+P-018	R2	2e6b8eae-b2d2-4e08-873f-69d5ab6423b1	passed	1	1	FIB_600_1		0	false	42	FIB_600_1		0	false	0
+P-019	R2	0bf4256b-f3ed-4d31-b681-0e1133f4f8df	not_applicable	0	0										0
+P-020	R2	61e2d733-8370-4fa1-b097-b48811e3fbb9	passed	1	1	FIB_600_2		0	false	49	FIB_600_2		0	false	0
