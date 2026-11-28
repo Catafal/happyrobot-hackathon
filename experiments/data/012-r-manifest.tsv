@@ -1,0 +1,7 @@
+buyer	round	scenario_run_id	target_run_id	northstar
+B-01	S1	b9626486-9ae1-4baa-9ec6-4586f9fce9a2	a8ab3922-76ae-4716-8176-04faeba1ede1	passed
+B-02	S1	c6b53aef-4cc3-4378-a706-8e74adfa3b13	fa6eb379-594c-4e26-98fb-e16beefcf669	passed
+B-03	S1	7f412e0e-cab6-4ea4-8d8a-9445a04eea22	2931c2e7-e5f9-4812-b865-d2a369a513ea	passed
+B-01	S2	21cb320e-8713-4957-93df-1629b0cee0fb	8da79c44-d28e-433d-aff0-efda6867651a	passed
+B-02	S2	bf37a411-1241-4831-91aa-418d629ef1cd	53008c0b-1a07-4938-b548-04c226fa6161	passed
+B-03	S2	5f44c97e-3522-478d-ae35-3239a6a63b55	92a827a1-3511-40e5-9a35-606a04e9b413	passed
