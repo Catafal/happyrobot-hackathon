@@ -5,8 +5,8 @@
 | Date and time (Madrid) | 2026-11-28 12:03 (lock), plan 12:20 |
 | Coach or hand edit | Coach (Claude Code, loop-1 session) |
 | Reference HappyRobot commit | `development-branch` head = live, commit 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 (Deployment af78cf5, attempt 002), checked 12:05 |
-| Candidate branch and commit | not created yet (`coach-005-risk-reversal` planned) |
-| Decision | Planned, waiting on plan review ([plan](../.claude/tasks/005-risk-reversal.md)) |
+| Candidate branch and commit | `coach-005-risk-reversal` (branch id 01a221f7-b21f-74fd-affb-8f6629b74de0), commit 01a221f7-b22b-7c2a-bfec-9da80e2c9caa, parent `coach-genholdout` commit 01a221df-ea97-7af8-a6eb-9c4ecfd33093 (= live 002 + G-01..G-20). `compare_commits`: Prompt node only |
+| Decision | Screening: 2 rounds × 47 (public + holdout + generated) in parallel with 006, on Jordi's request at ~12:55. Run without the lock (rule 10) |
 | Final deployed commit | — |
 
 ## Evidence and change
@@ -46,7 +46,13 @@
 
 **Takeaway.** "Honest + known facts + re-ask" is already live (16/16 re-ask, 12/16 PARTIAL), so it does not move these buyers. The missing step is risk reversal: tie the unknown detail to the true fact "no commitment on base plans". The agent offered a follow-up in 0 of 16 runs, although 3 buyers asked "could you check that?". P-008 and P-012 demand hard figures and are not expected to move.
 
-**Hypothesis, exact edit and rules.** See the [plan](../.claude/tasks/005-risk-reversal.md).
+**Hypothesis and rules.** See the [plan](../.claude/tasks/005-risk-reversal.md).
+
+**Exact edit** (one `find_replace` on the live 002 prompt, last section "Nimbus facts"):
+- Before: "If asked something not listed here, say in one sentence that you don't have that detail, then continue with the offer and ask for the decision."
+- After: "If they ask for a detail not listed here (channel list, ping, upload speed, router, coverage at an address), say once, in one short sentence, that you can't confirm it. Never guess it and never repeat that sentence. Then, if the quoted plan has no discount, reassure with what is certain: there is no commitment, so if it doesn't suit them they are not tied in. Then ask for the decision on the plan and the quoted price. Never say you lack details on setup or other fees: they are stated above."
+
+The "never repeat that sentence" clause responds to the [004 retro](004-price-guard-objections.md#retro): P-016 lost after the agent said "I don't have those details" twice.
 
 ## Results
 
