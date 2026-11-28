@@ -9,7 +9,7 @@ Scoring used throughout (README §4, §7): a counted sale needs exactly one `cre
 - **Trust the number first.** We built a deterministic scorer (`coach/score.py`) that rebuilds the leaderboard figure exactly from raw runs, so every decision rested on EUR we could reproduce, not on a feeling.
 - **Read every lost sale against the buyer's own rules.** Each loss was checked against that buyer's buy conditions (script + two blind coders with a fixed codebook) to find the turn where the sale died.
 - **Change one thing, compare on matched buyers.** One hypothesis per branch, ≥ 2 rounds on the same buyers, holdout never read while diagnosing.
-- **Deploy fast, roll back faster.** Fast lane until 15:15; every regression on the board was rolled back within ~20 minutes.
+- **Deploy fast, roll back faster.** Fast lane until 15:15; both versions that lost on the board were rolled back to 010 (008b after 42 min, 008c after 17 min).
 - **Result:** 6 deployments, 10 discarded attempts, all logged with run IDs. Final live version: 016 (010 prompt on Claude Fable), €5,341 on its only board reading.
 - **Biggest lessons:** measure on the buyers that are actually scored; one board round is noise (same agent: 2.7k to 7.8k); on scored buyers a discount only loses the sale (0/7).
 
