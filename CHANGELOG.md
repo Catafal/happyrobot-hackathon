@@ -4,6 +4,15 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200 (above 10% since the organizers' 13:45 rule change, see v9). "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## TL;DR · our approach (Ground Truth Coach)
+
+- **Trust the number first.** We built a deterministic scorer (`coach/score.py`) that rebuilds the leaderboard figure exactly from raw runs, so every decision rested on EUR we could reproduce, not on a feeling.
+- **Read every lost sale against the buyer's own rules.** Each loss was checked against that buyer's buy conditions (script + two blind coders with a fixed codebook) to find the turn where the sale died.
+- **Change one thing, compare on matched buyers.** One hypothesis per branch, ≥ 2 rounds on the same buyers, holdout never read while diagnosing.
+- **Deploy fast, roll back faster.** Fast lane until 15:15; every regression on the board was rolled back within ~20 minutes.
+- **Result:** 6 deployments, 10 discarded attempts, all logged with run IDs. Final live version: 016 (010 prompt on Claude Fable), €5,341 on its only board reading.
+- **Biggest lessons:** measure on the buyers that are actually scored; one board round is noise (same agent: 2.7k to 7.8k); on scored buyers a discount only loses the sale (0/7).
+
 ## Day recap · 10:36–16:00
 
 **Final live version at 16:00: v15 · 016 Fable** (010 prompt, model claude-fable-5-1), merge commit `01a2229d-d1c7`. Its only board reading: 5,341 (9 orders, `score.py` reproduces it).
