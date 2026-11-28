@@ -17,6 +17,17 @@ Increase valid sales value in EUR for unseen buyers while protecting existing wi
 6. **Decide.** If the matched comparison is complete, estimated EUR improves, existing wins hold, and there are no new rule violations, verify the reference is still live and merge the candidate PR into `development-branch` and deploy back-to-back. Verify the live commit equals the new branch head. Leave a rejected or inconclusive candidate undeployed. Finish merge and deploy by 15:55 Madrid time.
 7. **Log.** Complete the attempt report and update the experiment index before starting another loop. Add a short entry to [CHANGELOG.md](CHANGELOG.md) for every deployment or discard and link it to the attempt report.
 
+## Team coordination (mandatory, several people and agents share this repo)
+
+1. **Pull first.** Run `git pull` before reading any record and before every HappyRobot write.
+2. **Take the lock.** [HANDOFF.md](HANDOFF.md) is the team lock. Create a HappyRobot branch, run seller simulations or deploy only while you hold it. To take it, write yourself in, then commit and push before the first HappyRobot write. If the push is rejected or someone else holds the lock, stop and report who holds it. Release it (status `free`) when your attempt is logged.
+3. **Push evidence right away.** Commit and push after every phase (runs started, runs scored, decision). No experiment file stays untracked or unpushed for more than 15 minutes. Results only on your laptop don't count.
+4. **Register branches.** Add every new HappyRobot branch to the [branch registry](experiments/README.md#happyrobot-branch-registry) in the same push that claims the lock.
+5. **One number everywhere.** Attempt `NNN` uses HappyRobot branch `coach-NNN-<slug>`, report `experiments/NNN-<slug>.md` and CHANGELOG heading `NNN · <slug>`. Take the next free number from the index.
+6. **Label every ID.** Write full UUIDs and say what each one is: `commit`, `branch id` or `run snapshot`. The baseline commit is the `development-branch` head, never its branch id or a run snapshot.
+7. **Fork base.** Fork candidates from `coach-holdout`, which is the live agent plus the 7 holdout tests. If `development-branch` moves, rebase `coach-holdout` onto it first.
+8. **These files rule.** `coach/CLAUDE.md` is the organizers' starter template. Ignore it.
+
 ## HappyRobot branch hygiene
 
 - Keep `development-branch` as the release branch. Confirm its head matches the live development deployment before testing a candidate. If they differ, report both commits and stop before starting another experiment.

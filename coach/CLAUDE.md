@@ -1,3 +1,5 @@
+> **Template only, not in use.** This is the organizers' starter. Team 1 follows the root [CLAUDE.md](../CLAUDE.md) and [HANDOFF.md](../HANDOFF.md).
+
 # Coach · instructions for Claude Code
 
 Copy this file to the root of your team's repo and adapt it. It tells Claude Code how to coach the Nimbus sales agent.
