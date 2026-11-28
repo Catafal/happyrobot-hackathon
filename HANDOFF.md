@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `free` (`free` / `taken`) |
-| Owner (person + session) | none. Released by loop-1 at 13:21 after 005 was discarded (006 also discarded; nothing to gate) |
-| Attempt | — (last: 005 discarded, [report](experiments/005-risk-reversal.md)) |
-| HappyRobot branch | — |
-| Started (Madrid) | — |
-| Current step | — |
-| Next action | Next attempt takes the lock; live stays 01a221cd-adfd |
-| Last updated (Madrid) | 2026-11-28 13:21 |
+| Status | `taken` (`free` / `taken`) |
+| Owner (person + session) | Jordi · Claude Code "approaches" session, taken 13:40 for attempts 008 + 009 |
+| Attempt | 008 forced ladder + 009 docs-complete nested on 008 ([plan](.claude/tasks/008-009-ladder-and-docs.md)) |
+| HappyRobot branch | `coach-008-forced-ladder`, `coach-009-docs-complete` (to be created from `coach-genholdout` 01a221df-ea97) |
+| Started (Madrid) | 2026-11-28 13:40 |
+| Current step | Creating branches |
+| Next action | Screen 2 rounds × 55 per branch, score, fast gate on the winner |
+| Last updated (Madrid) | 2026-11-28 13:40 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
