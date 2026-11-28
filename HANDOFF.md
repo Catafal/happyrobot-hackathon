@@ -9,13 +9,13 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Field | Value |
 | --- | --- |
 | Status | `taken` (`free` / `taken`) |
-| Owner (person + session) | Jordi · Claude Code coach session (loop-1 session), handed over on Jordi's request at 12:03 |
-| Attempt | 005 · decision points on live 002 (slug set after diagnosis), input [000-decision-points](experiments/000-decision-points.md) |
-| HappyRobot branch | none yet, will be `coach-005-<slug>` forked from `development-branch` head 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 |
-| Started (Madrid) | 2026-11-28 12:03 |
-| Current step | 005 plan written (.claude/tasks/005-risk-reversal.md), parked: per Jordi 12:39, 006 fit-the-budget ladder goes first (004 objections section showed no lift) |
-| Next action | Wait for Jordi to confirm the order; run the fast gate on 006 if its screen passes. No coach-005 fork until then |
-| Last updated (Madrid) | 2026-11-28 12:42 |
+| Owner (person + session) | Jordi · Claude Code conversion-funnel session, taken on Jordi's request at 12:43 (005 parked by the loop-1 session) |
+| Attempt | 006 · budget-ladder, input [000-conversion-funnel](experiments/000-conversion-funnel.md), plan [.claude/tasks/006-budget-ladder.md](.claude/tasks/006-budget-ladder.md) |
+| HappyRobot branch | `coach-006-budget-ladder`, to be forked from `coach-genholdout` (branch id 01a221df-ea87-7c4e-9665-277f68e563be, commit 01a221df-ea97-7af8-a6eb-9c4ecfd33093 = live 002 + 20 generated tests) |
+| Started (Madrid) | 2026-11-28 12:43 |
+| Current step | Taking the lock; next: fork, prompt edit, commit |
+| Next action | 2-round screen × 47 tests, score with coach/score.py + coach/funnel.py vs live 002 |
+| Last updated (Madrid) | 2026-11-28 12:43 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 

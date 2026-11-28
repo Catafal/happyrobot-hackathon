@@ -25,6 +25,7 @@ Every branch in the "Nimbus sales agent (baseline)" workflow gets a row here, ad
 | Branch | Branch ID | Head commit | Owner | Purpose | Status |
 | --- | --- | --- | --- | --- | --- |
 | `development-branch` | 01a21e8f-6b4e-7374-aff0-07f028e1ddd1 | 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 | Team | Release branch. **Auto-deploys on every commit and merged PR.** Carries the holdout tests since 002 | **Live** (Deployment af78cf5), keep |
+| `coach-006-budget-ladder` | (creating) | — | Jordi (conversion-funnel session) | Attempt 006: ask monthly maximum + walk the discount ladder. Forked from `coach-genholdout` | Building |
 | `coach-004-price-guard` | 01a221d1-8be2-7b6a-86ec-acf2aa21a722 | 01a221d2-bbf6-7a49-a455-980c51444e25 | Jordi (coach session) | 004 + 004b: price_quote/create_order descriptions (always send discount_pct, order = last quote), objection handling, extras only add lines. Forked from live | Active candidate, no report in GitHub yet |
 | `coach-006-budget-ladder` | 01a221f6-5732-74cc-bc20-1ac1120c22b9 | forked from coach-genholdout 01a221df-ea97-7af8-a6eb-9c4ecfd33093 (= live 002 + G-01..G-20) | Jordi (revenue-anatomy session) | Attempt 006: fit-the-budget ladder ([plan](../.claude/tasks/006-fit-budget-ladder.md)) | Building, 2-round screen without lock |
 | `coach-combo-gaps` | 01a221c1-51d3-7e2a-be20-71723bd1d63c | 01a221c1-c0cf-7f80-91b6-ae88fb71ed70 | Alicia | One prompt combining 001 + 002 + exp-3 + gap fixes (v1, v2). Forked from `coach-holdout`, so it does **not** contain live 002 | Active candidate, not logged |

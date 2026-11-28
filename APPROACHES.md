@@ -20,6 +20,7 @@ Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b8
 | gen-holdout | 20 generated buyers from the public template (stand-in for unseen buyers); 002 bar 6,599.5/round, detectable ~674 over 3 rounds | Coach (deep-loop session) | `coach-genholdout` | Ready to use as a gate | 002: 6,599.5 generated | [generated holdout](experiments/000-generated-holdout.md) |
 | 004 | Price guard in tool descriptions (H1) + objection handling (H3) | Jordi (revenue-anatomy session) | `coach-004-price-guard` | Discarded 12:30 | 3 screens average = live; H1 guard works but EUR-neutral, H3 failed | [004](experiments/004-price-guard-objections.md) |
 | 005 | Risk reversal: no-commitment reassurance after a question the agent can't answer | Jordi (loop-1 session, holds lock) | not forked yet (`coach-005-risk-reversal` planned) | Plan waiting on review; Jordi put 006 ahead of it (12:39) | — | [005](experiments/005-risk-reversal.md) |
+| 006 | Fit-the-budget ladder: ask the monthly maximum, walk 5/10/15 until it fits, never ask for a decision above the maximum | Jordi (conversion-funnel session, holds lock) | `coach-006-budget-ladder` | Building | — | [plan](.claude/tasks/006-budget-ladder.md), [funnel](experiments/000-conversion-funnel.md) |
 | 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach | not forked yet | Two plans drafted by two sessions (A and B, see Active agents), waiting on Jordi's review; next lock slot. Alicia's `coach-exp-5-pb2-fit` may be the same idea | — | [plan](.claude/tasks/006-fit-budget-ladder.md), [funnel](experiments/000-conversion-funnel.md) |
 
 ## Active agents (snapshot 12:50 Madrid)
@@ -45,7 +46,7 @@ Hypotheses with evidence but no attempt number. Full evidence in the [backlog](e
 | H1 · always pass `discount_pct` (silent 15% default) | ~€1,079/round leak in exp-3 v7 | 004 |
 | H2 · facts block + list price first | FACT gap top in all variants | 002 (partly) |
 | H3 · answer the objection once with a concrete number, then ask again | concrete-argument gate fails 9/18 buyers | 004 |
-| H4 · fit-the-budget ladder (composition at list, then smallest 5/10/15 step that fits, state 12 months then list) | needs-discount buyers convert 1/20 on holdout + generated; NO_FIT_QUOTE = 7/22 reachable public losses | not attempted ([conversion funnel](experiments/000-conversion-funnel.md)) |
+| H4 · fit-the-budget ladder (composition at list, then smallest 5/10/15 step that fits, state 12 months then list) | needs-discount buyers convert 1/20 on holdout + generated; NO_FIT_QUOTE = 7/22 reachable public losses | 006 ([conversion funnel](experiments/000-conversion-funnel.md)) |
 
 ## Analysis and tooling (no agent change)
 
