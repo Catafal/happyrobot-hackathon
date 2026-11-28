@@ -6,7 +6,9 @@ Tools: load with ToolSearch `select:mcp__happyrobot__view_run,mcp__happyrobot__g
 
 For each run:
 1. `view_run` with `run_id` = target_run_id, action `overview`; take the node whose name is "Nimbus sales agent" (type agent); then `view_run` action `node` with that `node_id`.
-2. Walk `transcript.messages` in order and emit events:
+2. **Convert with code, never by hand** (006 retro: a hand-retyped batch could not be verified). Get the raw `view_run` node result into a file *unchanged*: if the tool saved it to a file (large output), use that file; otherwise write the tool result to `raw/<buyer>-<round>.json` exactly as returned, with no edits. Then run:
+   `python3 coach/extract.py convert raw/<buyer>-<round>.json --meta '{"variant":V,"buyer":B,"round":R,"scenario_run_id":S,"target_run_id":T,"commit_id":C,"northstar":G}' >> <output>.jsonl`
+   The script applies the rules below; a `WARNING` on stderr means a copied price doesn't match its arguments, so re-copy that raw file. Rules the script implements, for reference — walk `transcript.messages` in order and emit events:
    - role `assistant` with non-empty `content` -> `{"role":"assistant","text": <content verbatim>}`
    - role `assistant` with `tool_calls` -> one `{"role":"tool_call","name": <name>,"args": <args object verbatim, values exactly as given, e.g. "0", "false", "">}` per call. If `args` is empty but `function.arguments` has JSON, parse that instead.
    - role `user` -> `{"role":"user","text": <content verbatim>}`
@@ -15,7 +17,7 @@ For each run:
 3. Write ONE line of JSON per run (no pretty printing):
    `{"variant": V, "buyer": "P-0xx", "round": R, "scenario_run_id": S, "target_run_id": T, "commit_id": C, "northstar": G, "events": [...]}`
    `northstar` = the grade of the "Order only after an explicit yes, with the quoted price" remark (`passed` / `failed` / `not_applicable`), or the value given in your manifest.
-4. Append each line to your output file as you go (so partial work survives). After writing, re-read the file and check every line parses as JSON and the count matches your run list. Fix only copying errors.
+4. Append each line to your output file as you go (so partial work survives). When done, run `python3 coach/extract.py check <output>.jsonl` (it must print `0 problem(s)`) and confirm the line count matches your run list. Fix only copying errors.
 
 If `view_run` fails or the transcript is truncated, still write the line with `"events": []` and add `"error": "<message>"`.
 Return: output path, number of runs written, and any errors.
