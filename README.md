@@ -1,5 +1,51 @@
 ![Claude Community × HappyRobot](https://images.lumacdn.com/uploads/1c/87652ac4-f30b-4a53-a286-507bfc2040a1.png)
 
+# Team 1 · our coach
+
+A Claude Code coach that improves Pablo, the HappyRobot sales agent ("Nimbus sales agent (baseline)" workflow). It measures, reads lost calls, changes one thing, compares, and deploys only through a gated HappyRobot PR. Every change is logged in [CHANGELOG.md](CHANGELOG.md). The organizers' starter README follows below.
+
+## How to run it
+
+1. **Open the repo in Claude Code** with the HappyRobot MCP server connected to the Team 1 org. [CLAUDE.md](CLAUDE.md) is the coach's operating manual: the loop, team lock, branch naming, which buyers may be read, and when a human must approve.
+2. **Run one coaching attempt:** `/happyrobot-coach run` (or `/happyrobot-coach review` to read the experiment history first).
+3. **Gate a candidate before its PR is approved:** `/pr-gate <attempt> fast` (2 rounds vs live) or `/pr-gate <attempt>` (4 rounds, all 5 checks vs the original baseline). It returns PASS, FAIL or INCOMPLETE.
+4. **Close the attempt:** `/coach-retro <attempt>`, which compares candidate vs reference calls and reviews what slowed the coach down.
+
+## The loop
+
+`Measure → Read → Diagnose → Change one thing → Compare → Decide → Log` ([CLAUDE.md](CLAUDE.md#the-loop)).
+
+- **Reading is separate from judging.** Subagents copy each run's raw events verbatim from `view_run` ([coach/EXTRACT.md](coach/EXTRACT.md), [coach/extract.py](coach/extract.py)). Code does the scoring, with no AI involved: [coach/score.py](coach/score.py) replays the `price_quote` SQL and applies the official rules (README §7). It validated with 0 disagreements against hand scoring on 108 runs.
+  ```bash
+  python3 coach/score.py experiments/data/<attempt>-*.jsonl --max-discount 10 --csv out.csv --md out.md
+  python3 coach/funnel.py experiments/data/<attempt>-*.jsonl     # quoted → fit quote → ordered → valid
+  python3 -m unittest discover -s tests                          # scorer and extractor tests
+  ```
+- **Noise is measured before trusting a gain.** One round varies by about €1,056, so a screen needs 2 rounds and a final gate needs 4 ([noise floor](experiments/000-noise-floor.md)).
+- **Buyer sets with access rules** ([experiments/README.md](experiments/README.md)):
+  - public P- (diagnose and gate);
+  - holdout H-, generated G- and BlueWave W- (gate only, never read to design a change);
+  - diagnosis D- (budget below list price; read freely, never gates).
+- **Records:**
+  - [APPROACHES.md](APPROACHES.md): every idea and its status;
+  - [experiments/](experiments/): one report per attempt, with run IDs;
+  - [SCOREBOARD.md](SCOREBOARD.md): results and leaderboard readings;
+  - [HANDOFF.md](HANDOFF.md): the team lock, since several agents share this repo.
+
+## What it found
+
+| Version | Change | Result |
+| --- | --- | --- |
+| v1 | Starting agent | €5,278/round public (4 rounds), 49% conversion |
+| v5 · 002 | Build a plan that fits the budget at list price before any discount | **+€1,302/round** public, 58% conversion, deployed |
+| v9 · 010 | Organizers' 13:45 rule change (cap 15% → 10%, BlueWave competitor): cap the discount steps at 10% | Live within 10 minutes, no order over the cap |
+| v12 | 008b's "beat the competitor price" line lost €941/round on BlueWave buyers | Rolled back to 010 |
+| v13 · 008c | Forced ladder: ask the buyer's maximum, then quote 5% and 10% before replying | Beats 010 on BlueWave, public and holdout sets, 0 rule breaks, deployed |
+
+Discarded with evidence: facts and objection prompts (001, 004, 005), the budget ladder as a judgment call (006), the competitor-match rule (011), and a model swap (012). Details in [CHANGELOG.md](CHANGELOG.md).
+
+---
+
 # Agents coaching agents · Starter
 
 **Claude Community × HappyRobot hackathon** · Saturday, Nov 28 · Madrid
