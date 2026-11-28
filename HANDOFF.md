@@ -9,13 +9,13 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Field | Value |
 | --- | --- |
 | Status | `taken` (`free` / `taken`) |
-| Owner (person + session) | Jordi · Claude Code coach session |
-| Attempt | 002 · [compose before discount](experiments/002-compose-before-discount.md) (001 discarded, see [results](experiments/001-results.md)) |
-| HappyRobot branch | `coach-002-compose` (branch id 01a221b5-0583-780b-9f1f-3fa660836c15, commit 01a221b5-0588-7540-b1e8-ea9a6551cc0a) |
-| Started (Madrid) | 2026-11-28 ~11:35 |
-| Current step | 002 deployed via fast lane at 11:58 (Deployment af78cf5, commit 01a221cd-adfd) |
-| Next action | Take the top of the deploy queue and run `/pr-gate <NNN> fast` against af78cf5 |
-| Last updated (Madrid) | 2026-11-28 11:58 |
+| Owner (person + session) | Jordi · Claude Code coach session (loop-1 session), handed over on Jordi's request at 12:03 |
+| Attempt | 005 · decision points on live 002 (slug set after diagnosis), input [000-decision-points](experiments/000-decision-points.md) |
+| HappyRobot branch | none yet, will be `coach-005-<slug>` forked from `development-branch` head 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 |
+| Started (Madrid) | 2026-11-28 12:03 |
+| Current step | Read-only: re-coding D1–D3 rates on live 002 runs before picking the hypothesis |
+| Next action | Write the 005 plan, get Jordi's review, then fork the branch |
+| Last updated (Madrid) | 2026-11-28 12:03 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
