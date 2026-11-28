@@ -20,20 +20,26 @@ Use **deployed**, **discarded**, or **incomplete** for completed reports. State 
 
 ## HappyRobot branch registry
 
-Every branch in the "Nimbus sales agent (baseline)" workflow gets a row here, added in the same push that creates it. Checked against HappyRobot on 2026-11-28.
+Every branch in the "Nimbus sales agent (baseline)" workflow gets a row here, added in the same push that creates it. Last synced with HappyRobot on 2026-11-28 12:20 Madrid. Branch-name timestamps on `zz-scorer-*` are UTC.
 
 | Branch | Branch ID | Head commit | Owner | Purpose | Status |
 | --- | --- | --- | --- | --- | --- |
-| `development-branch` | 01a21e8f-6b4e-7374-aff0-07f028e1ddd1 | 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 | Team | Release branch, deployed to development; carries the holdout tests since 002 | Live, keep |
-| `coach-holdout` | 01a2219f-8c67-79d6-8c6a-3706d1647f80 | 01a2219f-8c6b-7822-9e1e-e78df24dec71 | Jordi | Live agent at 01a21e91 + 7 holdout tests | Superseded: fork from `development-branch` now |
-| `coach-exp-1` | 01a22183-909f-789e-a851-4007c74008e4 | 01a22183-90a3-7626-a826-ce8d266a5f77 | Coach (v2) | Nimbus facts block | Discarded, keep for evidence |
-| `coach-exp-2` | 01a2218c-7c62-7695-aa18-38825268bc25 | 01a2218c-7c65-7898-a6ad-30c03f80c79e | Priscilla | Answer objections, ask for the decision | Scored: −1,045/round, discarded ([results](exp2-results.md)) |
-| `coach-exp-3` | 01a2219d-f3eb-709d-a5a0-0e9cce5f599c | 01a221a2-976b-7e20-95b5-0c9897e68e2e | Alicia | Facts + order only after explicit yes + no-commitment price | **Unlogged:** owner to add report |
-| `coach-001-docs` | 01a221a7-fb3a-70c1-a4fb-c228072fa188 | 01a221a7-fb3d-7e56-b4bb-0f7550305c77 | Jordi | Attempt 001 | Discarded, keep for evidence (002 builds on it) |
-| `coach-002-compose` | 01a221b5-0583-780b-9f1f-3fa660836c15 | 01a221b5-0588-7540-b1e8-ea9a6551cc0a | Jordi (second coach session) | Attempt 002, forked from 001 commit | Merged and deployed 11:58 (PR #2), keep |
-| `coach-004-price-guard` | 01a221d1-8be2-7b6a-86ec-acf2aa21a722 | forked from development-branch 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 (live) | Jordi (revenue-anatomy session) | Attempt 004: H1 tool descriptions + H3 objections ([plan](../.claude/tasks/004-price-guard-objections.md)) | Building, screen without lock |
-| `zz-scorer-public-20261128-091502` | 01a2216f-cb8b-748b-a680-3a65895f874d | 01a21e91-2a7a-789b-8233-4a53f86c92a4 | Not Team 1 (likely organizers' scorer) | Unknown | Do not touch |
+| `development-branch` | 01a21e8f-6b4e-7374-aff0-07f028e1ddd1 | 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 | Team | Release branch. **Auto-deploys on every commit and merged PR.** Carries the holdout tests since 002 | **Live** (Deployment af78cf5), keep |
+| `coach-004-price-guard` | 01a221d1-8be2-7b6a-86ec-acf2aa21a722 | 01a221d2-bbf6-7a49-a455-980c51444e25 | Jordi (coach session) | 004 + 004b: price_quote/create_order descriptions (always send discount_pct, order = last quote), objection handling, extras only add lines. Forked from live | Active candidate, no report in GitHub yet |
+| `coach-combo-gaps` | 01a221c1-51d3-7e2a-be20-71723bd1d63c | 01a221c1-c0cf-7f80-91b6-ae88fb71ed70 | Alicia | One prompt combining 001 + 002 + exp-3 + gap fixes (v1, v2). Forked from `coach-holdout`, so it does **not** contain live 002 | Active candidate, not logged |
+| `coach-exp-3` | 01a2219d-f3eb-709d-a5a0-0e9cce5f599c | 01a221bc-a959-7a25-b33c-3b73a50a0f88 | Alicia | v2–v7: facts, explicit-yes close, catalog check, objections, discovery, list-first pricing. **Open PR #1 into development-branch** | Screened by Jordi's session: v7 6,424.7/round, below live 002 (6,580.9) ([results](exp3-results.md)). PR #1 should not be merged as is |
+| `coach-exp-4-pb1-facts` | 01a221c4-1e21-7869-a030-14782ad6c012 | 01a221c4-1e24-71d2-859c-0e2c42299427 | Alicia | v7 + answer fee / price-guarantee / after-12-months questions from company docs | Active, not logged (her own measure: 26/39 sales) |
+| `coach-exp-5-pb2-fit` | 01a221de-2b1d-70fe-80db-939943dfba0f | 01a221c4-1e24-71d2-859c-0e2c42299427 | Alicia (probably) | New, no commits of its own yet (same head as exp-4) | Just created, not logged |
+| `coach-002-compose` | 01a221b5-0583-780b-9f1f-3fa660836c15 | 01a221b5-0588-7540-b1e8-ea9a6551cc0a | Jordi | Attempt 002 | Merged (PR #2) and live. **Archive** |
+| `coach-001-docs` | 01a221a7-fb3a-70c1-a4fb-c228072fa188 | 01a221a7-fb3d-7e56-b4bb-0f7550305c77 | Jordi | Attempt 001 | Inside the 002 merge. **Archive** |
+| `coach-holdout` | 01a2219f-8c67-79d6-8c6a-3706d1647f80 | 01a2219f-8c6b-7822-9e1e-e78df24dec71 | Jordi | Old live agent + 7 holdout tests | Inside the 002 merge. **Archive** (check `coach-combo-gaps` no longer needs it as a base) |
+| `coach-exp-1` | 01a22183-909f-789e-a851-4007c74008e4 | 01a22183-90a3-7626-a826-ce8d266a5f77 | Coach (v2) | Nimbus facts block | Discarded, results in CHANGELOG v2. **Archive** |
+| `coach-exp-2` | 01a2218c-7c62-7695-aa18-38825268bc25 | 01a2218c-7c65-7898-a6ad-30c03f80c79e | Priscilla | Answer objections, ask for the decision | Discarded: −1,045/round ([results](exp2-results.md)). Priscilla to archive |
+| `zz-scorer-public-20261128-111503` | 01a221dd-a736-7eac-a88f-9bae43f9b161 | 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 | Leaderboard scorer | Snapshot of the live commit at 11:15 UTC (12:15 Madrid) for public scoring | Do not touch |
+| `zz-scorer-public-20261128-091502` | 01a2216f-cb8b-748b-a680-3a65895f874d | 01a21e91-2a7a-789b-8233-4a53f86c92a4 | Leaderboard scorer | Snapshot of the baseline at 09:15 UTC (10:15 Madrid) | Do not touch |
 | `staging-branch`, `production-branch` | — | 01a21e8f-6c9d-7345-9cf6-c00a48a7d166 | Org setup | Not used by the hackathon | Do not touch |
+
+**Open HappyRobot PRs:** #1 `coach-exp-3` → `development-branch` (Alicia, open since 11:37). Because development auto-deploys on merge, merging it would replace live 002 with a version that scored lower.
 
 ## Potential improvements
 
