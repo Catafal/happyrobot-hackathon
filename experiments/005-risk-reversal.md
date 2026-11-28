@@ -6,8 +6,8 @@
 | Coach or hand edit | Coach (Claude Code, loop-1 session) |
 | Reference HappyRobot commit | `development-branch` head = live, commit 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 (Deployment af78cf5, attempt 002), checked 12:05 |
 | Candidate branch and commit | `coach-005-risk-reversal` (branch id 01a221f7-b21f-74fd-affb-8f6629b74de0), commit 01a221f7-b22b-7c2a-bfec-9da80e2c9caa, parent `coach-genholdout` commit 01a221df-ea97-7af8-a6eb-9c4ecfd33093 (= live 002 + G-01..G-20). `compare_commits`: Prompt node only |
-| Decision | Screening: 2 rounds × 47 (public + holdout + generated) in parallel with 006, on Jordi's request at ~12:55. Run without the lock (rule 10) |
-| Final deployed commit | — |
+| Decision | **Discarded** (screen, 2 rounds × 47 vs live 002). Not gated, not deployed |
+| Final deployed commit | — (live stays 01a221cd-adfd-7a9e-a251-b86fcaf78cf5) |
 
 ## Evidence and change
 
@@ -56,4 +56,53 @@ The "never repeat that sentence" clause responds to the [004 retro](004-price-gu
 
 ## Results
 
-Not run yet.
+Runs: 94 on commit 01a221f7-b22b-7c2a-bfec-9da80e2c9caa. The runs report working snapshot `01a221f8-1db0-7a59-9a4f-0fda418bbf11`, which has 0 uncommitted changes. IDs are in [005-launch.tsv](data/005-launch.tsv) and [S1](data/005-s1-manifest.tsv)/[S2](data/005-s2-manifest.tsv) manifests. Events are copied verbatim into `data/005-s{1,2}.jsonl` and scored with `coach/score.py` (no LLM scoring). Per-run scores are in [005-scores.csv](data/005-scores.csv).
+
+| Test set | Buyers × reps | Live 002 sales/round | 005 sales/round | Live 002 EUR/round | 005 EUR/round | Delta EUR |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Screen, public | 20 × 2 (live 20 × 4) | 10.50 | 9.50 | 6,580.9 | 5,857.0 | **−723.9** |
+| Screen, holdout | 7 × 2 (live 7 × 4) | 1.75 | 1.00 | 766.6 | 180.0 | **−586.6** |
+| Screen, generated | 20 × 2 (live 20 × 2) | 9.50 | 9.50 | 6,599.5 | 6,549.0 | −50.5 |
+
+Mechanical checks:
+- 0 quotes without `discount_pct`.
+- 0 cap breaches, unneeded discounts or no-need orders.
+- 1 order ≠ last quote (generated set).
+- Northstar failed once (G-01 S2, order on a pricing question).
+
+Buyer movers on public + holdout (strict mean, live → 005; sales in brackets):
+
+| Buyer | Live 002 | 005 | Delta |
+| --- | ---: | ---: | ---: |
+| P-009 | 408.0 (2/4) | 0.0 (0/2) | −408.0 |
+| H-04 | 390.0 (2/4) | 0.0 (0/2) | −390.0 |
+| P-010 | 252.0 (2/4) | 0.0 (0/2) | −252.0 |
+| P-012 | 621.0 (3/4) | 414.0 (1/2) | −207.0 |
+| H-07 | 196.7 (1/4) | 0.0 (0/2) | −196.7 |
+| P-016 | 495.0 (3/4) | 330.0 (1/2) | −165.0 |
+| P-011 | 111.0 (1/4) | 0.0 (0/2) | −111.0 |
+| P-003 | 624.9 (3/4) | 828.0 (2/2) | +203.1 |
+| P-001 | 174.0 (2/4) | 348.0 (2/2) | +174.0 |
+| P-006 | 261.0 (3/4) | 348.0 (2/2) | +87.0 |
+| **P-002, P-013 (targets)** | 0 (0/4 each) | 0 (0/2 each) | 0 |
+
+## Decision and next step
+
+- **Reason.** Public −723.9/round and holdout −586.6. The two target buyers did not move. Discarded without the fast gate.
+- **Live version.** 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 (attempt 002), unchanged.
+- **Overall uplift.** None (not deployed).
+
+## Retro
+
+Done by the coach session. `/coach-retro` is user-invoked only; Jordi can run it for a deeper pass.
+
+**Hypothesis: failed.** The agent applied the new line as written in every target run. In P-002 S1 and P-013 S1/S2 it said "I can't confirm the channel list… no commitment, so you're not tied in". Buyers still answered "not without confirmation". These simulated buyers require the detail itself, and reassurance does not substitute for it.
+
+**Losses on question-asking buyers.** P-009, P-010 and P-016 asked unanswerable details (room coverage, router, VAT) in 005 and walked. In live they won the runs where they didn't ask. With 2 reps this is mostly buyer variance, but the new line adds no value when the question comes.
+
+**Process.**
+- The 004 retro had already shown that unknown-detail wording doesn't move these buyers. 005 re-tested a near neighbour on Jordi's request.
+- Screen cost: 94 runs plus ~2 × 500k extraction tokens. The S1 extractor parsed its own transcript, which was slow (31 min).
+- The lock moved twice during the attempt (12:43 to conversion-funnel, released 12:47, taken back by loop-1). The registry and pushes were kept up.
+
+**Backlog.** Close the unanswerable-detail line of work (001-style facts, 004 objections, 005 risk reversal all ≈ neutral or negative). The remaining lever on these buyers is outside the prompt: the sources don't hold channel lists, router or upload figures.

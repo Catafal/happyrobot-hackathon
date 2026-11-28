@@ -4,6 +4,19 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v8 · 13:21 · discarded (never deployed) · experiment 005
+made by:  coach (loop-1 session)
+branch:   `coach-005-risk-reversal` (01a221f7-b21f-74fd-affb-8f6629b74de0), commit 01a221f7-b22b-7c2a-bfec-9da80e2c9caa on `coach-genholdout` (= live 002 + 20 generated tests). Prompt only.
+evidence: re-code of [000-decision-points](experiments/000-decision-points.md) on live 002. Unanswerable-detail questions are the largest remaining loss (16 public runs, ≈3,500 EUR/round gross). The agent already answers honestly and re-asks, but never uses "no commitment" as reassurance.
+change:   The unknown-detail sentence now says: say once that you can't confirm it, never repeat that; at list price reassure "no commitment, so you're not tied in"; ask for the decision; never claim to lack setup or fee facts.
+result:   2 rounds × 47, scored with coach/score.py:
+          - public 5,857.0 (live 6,580.9)
+          - holdout 180.0 (766.6)
+          - generated 6,549.0 (6,599.5)
+          - targets P-002 and P-013 still 0/2
+          - losses on question-asking buyers P-009, P-010, H-04
+decision: Discarded. Buyers who demand a detail don't accept reassurance instead. Live stays 01a221cd-adfd. [Report](experiments/005-risk-reversal.md).
+
 ## v7 · 13:05 · discarded (never deployed) · experiment 006
 made by:  coach (revenue-anatomy session)
 branch:   `coach-006-budget-ladder` (01a221f6-5732-74cc-bc20-1ac1120c22b9), commit 01a221f6-5737-7459-91aa-e407a54dba8e on `coach-genholdout` (= live 002 + 20 generated tests). Prompt only.
