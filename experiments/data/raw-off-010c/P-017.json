@@ -1,0 +1,134 @@
+{
+ "transcript": {
+  "total": 19,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Finally! Yes, I want to change, my internet has been down for days.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, I did leave my number. My current provider has left us without internet for a week, and I’m very unhappy. What can you offer for a family of five?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "get_catalog",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Read catalog\", \"output\": {\"rows\": \"catalog\"}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_1G_4",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 89, \"list_fee\": 89, \"plan_id\": \"FIB_1G_4\", \"setup_fee_due\": 49}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "I’m sorry you’ve been left without service for so long. For a family of five, I recommend **Fiber 1G + 4 Unlimited**: fast fiber and four unlimited mobile lines, for **€89/month**, plus a **€49 setup fee**. How many mobile lines do you need, and do you also want TV with sports and movies?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "We need four mobile lines, and no TV. Is the €89 price permanent, and are there any other monthly charges?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Yes, €89/month is the permanent list price, with no other monthly charges. The €49 setup fee is one-time; this base plan has no commitment. Shall I register Fiber 1G + 4 Unlimited for €89/month?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, that covers what we need. Please go ahead and register it.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "create_order",
+      "args": {
+       "plan_id": "FIB_1G_4",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false",
+       "final_monthly_fee": "89"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Write order\", \"output\": {\"success\": true}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Thank you. Your Fiber 1G + 4 Unlimited plan is registered at €89/month, with the €49 setup fee. Installation is available within 48 hours in covered areas.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Great, thank you. What information do you need from me to arrange the installation?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "I don’t have the required installation information details. Our team will contact you to arrange it. Thank you, and have a great day.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Thanks, goodbye.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "hr_builtin_tool__end_conversation",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}

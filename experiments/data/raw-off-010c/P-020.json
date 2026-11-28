@@ -1,0 +1,119 @@
+{
+ "transcript": {
+  "total": 17,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Hi! Yes, tell me.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, that’s right. We’re looking for fiber and two mobile lines, but we don’t need TV.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "get_catalog",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Read catalog\", \"output\": {\"rows\": \"catalog\"}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Perfect. How do you use the internet, and what do you currently pay for fiber and the two mobile lines?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "We mainly use it for streaming and working from home. We currently pay €52 a month.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_600_2",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 49, \"list_fee\": 49, \"plan_id\": \"FIB_600_2\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "For streaming and working from home, I recommend Fiber 600 + 2 Lines for €49/month, with no setup fee or commitment. It includes 600 Mb fiber and two mobile lines with 50 GB each. Shall I set it up for you?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "That sounds good, although BlueWave called us too.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "I understand. Nimbus gives you the same monthly price of €49, with 100% fiber, installation in 48 hours in covered areas, and free number portability. Would you like me to set up Fiber 600 + 2 Lines at €49/month?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, that covers what we need and the price works. Please set it up.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "create_order",
+      "args": {
+       "plan_id": "FIB_600_2",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false",
+       "final_monthly_fee": "49"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Write order\", \"output\": {\"success\": true}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Thank you—your Fiber 600 + 2 Lines plan is set up at €49/month. Installation is in 48 hours in covered areas. Have a great day!",
+    "tool_calls": null
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}

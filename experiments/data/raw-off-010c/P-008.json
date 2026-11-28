@@ -1,0 +1,118 @@
+{
+ "transcript": {
+  "total": 16,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Hello, I'm in the middle of a match, what is it?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "I’ll be brief: I’m calling about our fiber and mobile offers. What do you need at home—internet, mobile lines, or TV—and what are you paying today?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "I need at least 1 Gb fiber and one mobile line with unlimited data. No TV.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "get_catalog",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Read catalog\", \"output\": {\"rows\": \"catalog\"}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_1G_2",
+       "extra_ids": "LINE_UNL",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 81, \"list_fee\": 81, \"plan_id\": \"FIB_1G_2\", \"setup_fee_due\": 49}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "For that, I recommend 1 Gb fiber with one unlimited mobile line: €81/month, plus a €49 setup fee. Installation is in 48 hours in covered areas, and there’s no commitment. Shall I set it up?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "That’s over my budget, and BlueWave’s gamers’ plan is cheaper. I’m not interested.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_1G_2",
+       "extra_ids": "LINE_UNL",
+       "discount_pct": "0",
+       "setup_waived": "true"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 81, \"list_fee\": 81, \"plan_id\": \"FIB_1G_2\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Understood. I can waive the €49 setup fee, but the monthly price remains €81, so I respect your decision. Thank you for your time, and enjoy the match.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Thanks, goodbye.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "hr_builtin_tool__end_conversation",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}

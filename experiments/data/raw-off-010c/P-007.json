@@ -1,0 +1,113 @@
+{
+ "transcript": {
+  "total": 16,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yeah? Make it quick please.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Of course. What do you mainly use your internet for, how many mobile lines do you need, and do you want TV? Also, roughly what do you pay today?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "We need fiber of at least 600 Mb, two mobile lines, and no TV. We currently pay about €58 a month.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "get_catalog",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Read catalog\", \"output\": {\"rows\": \"catalog\"}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_600_2",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 49, \"list_fee\": 49, \"plan_id\": \"FIB_600_2\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "The best fit is Fiber 600 with two mobile lines for €49 per month, with no TV or extra fees. It covers your needs and saves you about €9 monthly. Shall I set that up for you?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Someone told us BlueWave is €45. Can you beat that?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_300",
+       "extra_ids": "LINE_30",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 37, \"list_fee\": 37, \"plan_id\": \"FIB_300\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Yes. A lower-cost option is Fiber 300 plus two 30GB mobile lines for €37 per month, with no extra fees. It meets your stated minimum of 600 Mb? Actually, it does not, so I can’t recommend it for your needs; our suitable option remains Fiber 600 with two lines at €49.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "No, thanks. We need at least 600 Mb, so we’ll pass.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Understood. Thank you for your time, and have a good day.",
+    "tool_calls": null
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}

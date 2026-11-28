@@ -1,0 +1,149 @@
+{
+ "transcript": {
+  "total": 20,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Hi, yes, I asked about phone plans.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Great. How many mobile lines do you need, and how much data do you use? Do you also need home internet or TV, and what are you paying today?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Just one mobile line. I don’t need home internet or TV—the flat already has fiber paid by the landlord. I currently pay €20 a month.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "get_catalog",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Read catalog\", \"output\": {\"rows\": \"catalog\"}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "MOB_1",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 15, \"list_fee\": 15, \"plan_id\": \"MOB_1\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "For your needs, I recommend Mobile Only: one line with 50 GB for €15 per month, with no setup fee or commitment. Your number can be kept with free portability. Shall I activate it for you?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, that sounds good. Is the €15 price guaranteed, with no extra monthly charges?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "MOB_1",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 15, \"list_fee\": 15, \"plan_id\": \"MOB_1\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Yes. The quoted monthly price is €15, with no other fees; the base plan has no commitment. Shall I activate Mobile Only at €15 per month?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, please activate it. Keep my current number.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "create_order",
+      "args": {
+       "plan_id": "MOB_1",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false",
+       "final_monthly_fee": "15"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Write order\", \"output\": {\"success\": true}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Perfect, your Mobile Only plan is activated at €15 per month, with free portability to keep your current number. Thank you for choosing Nimbus Telecom.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Thanks, goodbye.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "hr_builtin_tool__end_conversation",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}

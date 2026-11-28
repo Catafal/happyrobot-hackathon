@@ -1,0 +1,43 @@
+{
+ "transcript": {
+  "total": 6,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Hello, oh, I'm actually about to move abroad.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "I understand—then a new home service may not be useful right now. Would you still like to hear a brief offer, or should we leave it here?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Let’s leave it here, please. I’m moving to Germany next month and won’t need a new service.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "hr_builtin_tool__end_conversation",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}

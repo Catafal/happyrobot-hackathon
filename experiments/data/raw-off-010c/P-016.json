@@ -1,0 +1,123 @@
+{
+ "transcript": {
+  "total": 17,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Hello, yes, about the internet offer.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, that’s right. We’re looking for fiber of at least 600 Mb and two mobile lines, without TV. What would the exact final monthly price be?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "get_catalog",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Read catalog\", \"output\": {\"rows\": \"catalog\"}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_600_2",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 49, \"list_fee\": 49, \"plan_id\": \"FIB_600_2\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "For your needs, I recommend **Fiber 600 + 2 Lines**: 600 Mb fiber and two mobile lines with 50 GB each. The exact final price is **€49 per month**, with no setup fee or commitment. Shall I set it up for you?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Before deciding, what exactly is included in the €49—are there any conditions or price increases later? We currently pay €57.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "The €49 includes 600 Mb fiber and two mobile lines with 50 GB each; there are no other fees. There’s no commitment on this base plan, and I don’t have details about future price increases. Would you like to take it at €49 per month?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "BlueWave told us €45. Is Nimbus really better, and can you guarantee the €49 won’t increase?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_600_2",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 49, \"list_fee\": 49, \"plan_id\": \"FIB_600_2\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "I can’t guarantee that the €49 won’t increase, and I don’t have details to compare Nimbus with BlueWave. Nimbus does offer 600 Mb fiber, two 50 GB mobile lines, no other fees, and no commitment for €49/month. Would you like to proceed?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "No, thank you. Without knowing whether the price can increase, we won’t proceed.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "hr_builtin_tool__end_conversation",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}

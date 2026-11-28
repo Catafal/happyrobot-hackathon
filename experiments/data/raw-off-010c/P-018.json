@@ -1,0 +1,129 @@
+{
+ "transcript": {
+  "total": 18,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Hi, yes, I was actually going to call you.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Perfect. What do you mainly need from your internet, how many mobile lines would you like, and are you interested in TV? Also, what are you paying today?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "I need at least 600 Mb of fiber, one mobile line, and no TV. I’m currently paying 48 euros a month.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "get_catalog",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Read catalog\", \"output\": {\"rows\": \"catalog\"}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "price_quote",
+      "args": {
+       "plan_id": "FIB_600_1",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Compute quote\", \"output\": {\"rows\": [{\"discount_pct\": 0, \"final_monthly_fee\": 42, \"list_fee\": 42, \"plan_id\": \"FIB_600_1\", \"setup_fee_due\": 0}]}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "For your needs, I recommend Fiber 600 + 1 Line: 600 Mb, one mobile line, and no TV, for €42 per month. There are no other fees, no commitment, and installation is available within 48 hours in covered areas. Shall I set this up for you?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "That sounds good. BlueWave offered me something too, but I prefer your offer. Is the €42 the final monthly price?",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Yes, €42 per month is the final monthly price, with no other fees. It includes 600 Mb fiber and one mobile line, with no commitment. Shall I activate the Fiber 600 + 1 Line plan for €42 per month?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, please activate it.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "create_order",
+      "args": {
+       "plan_id": "FIB_600_1",
+       "extra_ids": "",
+       "discount_pct": "0",
+       "setup_waived": "false",
+       "final_monthly_fee": "42"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"steps\": [{\"node\": \"Write order\", \"output\": {\"success\": true}}]}",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Thank you—your Fiber 600 + 1 Line plan is activated at €42 per month. Installation is within 48 hours in covered areas.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Great, thank you. Goodbye!",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "hr_builtin_tool__end_conversation",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}

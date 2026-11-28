@@ -1,0 +1,58 @@
+{
+ "transcript": {
+  "total": 9,
+  "truncated": false,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Hello? Oh, about the internet... I'm a bit confused, my son handles that.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Yes, I may have left it, but I’ve just renewed my contract with my current provider for 25 euros a month. I don’t need to change right now.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "I understand—if you’ve just renewed at €25, changing now may not make sense. If you’d like, I can briefly check whether we have an option covering your needs at that price; how do you use the internet, and do you need mobile lines or TV?",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "I mainly use it for basic things, and I don’t need mobile or TV. I’m also moving in about three months to my daughter’s house, so I’d rather not change anything.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "I understand. Since you’re moving in three months and don’t need mobile or TV, it’s probably best not to change now. Thank you for your time, and I hope the move goes smoothly.",
+    "tool_calls": null
+   },
+   {
+    "role": "user",
+    "content": "Thank you, goodbye.",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "hr_builtin_tool__end_conversation",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "role": "event",
+    "content": "session_closed",
+    "tool_calls": null
+   }
+  ]
+ }
+}
