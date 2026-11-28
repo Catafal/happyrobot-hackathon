@@ -4,6 +4,18 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v13 · 15:10 · deployed (fast lane) · experiment 008c
+made by:  coach (approaches session), deploy pre-approved by Jordi (14:48) on the condition below
+branch:   `coach-008c-ladder10-only` (01a2226c-8328), tested prompt commit 01a2226c-832a-7ab6-b924-2864410307e9; rebased onto live 010 as `coach-008c-release` (01a2227c-070a, commit 01a2227c-0813) -> HappyRobot PR #6 -> merge commit 01a2227c-a5a2-78e4-9c75-c15838622610, "Deployment 8622610".
+evidence: BlueWave set: 008b's competitor line cost 941 EUR/round vs 010; the ladder itself was neutral on the controls.
+change:   008b minus "If they mention a cheaper offer from another company, use that price as their number." Keeps: ask the max; MUST price_quote 5 then 10 before replying; never above 10; never "nothing cheaper" before 10.
+result:   vs live 010, cap 10:
+          - BlueWave W × 2: 5,002.9 vs 4,707.4 (17 vs 16 sales, 3 vs 5 unneeded discounts)
+          - public 6,754.3 (1.9 rounds) vs 5,572.3 pooled / 5,746.3 fresh
+          - holdout 1,320.0 vs 862.9 pooled / 1,635.8 fresh
+          - 0 hard-rule breaks; P-004/P-007/P-017 still sell
+decision: Deployed (condition met: beats 010 on W and on public + holdout). [Report](experiments/008b-ladder10-competitor.md#008c-008b-without-the-competitor-line-14501509--deployed-1510).
+
 ## v12 · 14:50 · rolled back to 010 · attempt 012
 made by:  coach (approaches session), rollback approved by Jordi in chat
 branch:   `coach-012-rollback-010` (01a2226b-77ab-7b95-a400-8fd4726911a3), commit 01a2226b-95b7-7677-8ce9-af0e624d7fab = revert of merge 01a22244-7cda (008b). HappyRobot PR #5 -> merge commit 01a2226c-3afe-77e6-9063-a680d67c18ca, "Deployment 67c18ca" (published, 100%). Verified: live commit = development-branch head. Agent = 010 (002 + cap-10 hotfix).

@@ -75,3 +75,17 @@ New gate-only set from `coach/gen_buyers.py bluewave` ([buyers](bluewave-buyers.
 **Mechanism (from tool calls, no transcripts read):** 008b's competitor line makes 45 the target, so every BlueWave sale is FIB_600_2 at 10% = 44.10 (529.2/yr), including buyers whose budget covers list (W-03 55, W-07 50, W-12 53). 010 sells the same buyers at 5% (46.55, 558.6) or list (588) and converts more (W-01, W-03, W-04, W-07). Neither version sells the buyers who need the full 10% (W-02, W-05, W-08, W-11) or W-06 (TV), and both discount some buyers whose budget covers list.
 
 **Reading:** on buyers like the post-13:45 leaderboard ones, 008b's competitor line costs about 941 EUR/round vs 010. The ladder itself is neutral on the controls.
+
+## 008c: 008b without the competitor line (14:50–15:09) · deployed 15:10
+
+`coach-008c-ladder10-only` (branch id 01a2226c-8328-7c0d-a273-a4e59909daa2), prompt commit 01a2226c-832a-7ab6-b924-2864410307e9 (removes "If they mention a cheaper offer from another company, use that price as their number."); W- tests committed as 01a2226c-cac9 (runs report it as working commit). 32 W runs ([launch](data/008c-launch-W.tsv)) + 54 public/holdout runs ([launch](data/008c-launch-PH.tsv)); W- prompts verified against the file. `extract.py check`: 0 problems.
+
+| Set (strict EUR/round, cap 10) | 008c | 010 (live before) | 008b |
+| --- | ---: | ---: | ---: |
+| BlueWave W-01..W-16 (2 rounds) | **5,002.9** (17/32 sales, 3 unneeded discounts) | 4,707.4 (16/32, 5) | 3,766.6 (13/32, 5) |
+| Public | **6,754.3** (1.9 rounds; round 1 still extracting at decision) | 5,572.3 pooled 4r / 5,746.3 fresh 2r | 6,517.4 (4r) |
+| Holdout | 1,320.0 (2r) | 862.9 pooled / 1,635.8 fresh | 901.9 |
+| Hard-rule breaks | 0 (no >10%, no order without quote, no no-sale order, no double order) | | |
+| P-004 / P-007 / P-017 | 2/2, sells, 2/2 | | |
+
+**Decision: deployed** (fast-lane PASS vs live 010, and the condition Jordi set at 14:48: beat 010 on both W and public + holdout). Rebased as `coach-008c-release` (01a2227c-070a, commit 01a2227c-0813, Prompt = 008c) -> PR #6 -> merge commit 01a2227c-a5a2-78e4-9c75-c15838622610, "Deployment 8622610".

@@ -8,18 +8,18 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `taken` (`free` / `taken`) |
-| Owner (person + session) | Jordi · Claude Code "approaches" session, taken 14:33 for the BlueWave test set |
-| Attempt | BlueWave set done; rollback 012 deployed; 008c (008b without the competitor line) screening on W + public + holdout |
-| HappyRobot branch | `coach-012-rollback-010` (01a2226b-77ab, merged), `coach-008c-ladder10-only` (01a2226c-8328, commit 01a2226c-832a) |
-| Started (Madrid) | 2026-11-28 14:33 |
-| Current step | 14:51 live = 010 again (rollback). 008c runs launching (32 W + 54 P/H) |
-| Next action | Create W tests on both branches, run 2 x 16 each, score |
-| Last updated (Madrid) | 2026-11-28 14:33 |
+| Status | `free` (`free` / `taken`) |
+| Owner (person + session) | none. Released by the approaches session at 15:11 after deploying 008c |
+| Attempt | — (last: 008c deployed 15:10, [report](experiments/008b-ladder10-competitor.md#008c-008b-without-the-competitor-line-14501509--deployed-1510)) |
+| HappyRobot branch | — |
+| Started (Madrid) | — |
+| Current step | — |
+| Next action | Final lane 15:15–15:55: gate the final version against 010 / a re-measure under the new catalog (the morning baseline no longer compares). Rollback target if needed: 010 = 01a2226c-3afe |
+| Last updated (Madrid) | 2026-11-28 15:11 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
-- `development-branch` head = live development deployment = merge commit `01a2226c-3afe-77e6-9063-a680d67c18ca` ("Deployment 67c18ca", attempt 012 = rollback to 010), verified 2026-11-28 14:51. Previous: 01a22244-7cda (008b), 01a22238-26fd (010).
+- `development-branch` head = live development deployment = merge commit `01a2227c-a5a2-78e4-9c75-c15838622610` ("Deployment 8622610", attempt 008c), verified 2026-11-28 15:11. Previous: 01a2226c-3afe (rollback to 010), 01a22244-7cda (008b), 01a22238-26fd (010).
 
 ## Deploy queue (fast lane until 15:15, see CLAUDE.md loop step 6)
 

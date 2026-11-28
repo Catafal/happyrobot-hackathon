@@ -4,7 +4,7 @@ One row per approach the team has tried, is running, or has queued, whoever owns
 
 **Rule:** add a row the moment an idea gets a name (even before a branch exists), and update its status at every phase (queued → building → screening → gated → deployed / discarded). Then `git pull`, commit and push.
 
-Live now: **010 again (rollback 012)**, commit `01a2226c-3afe-77e6-9063-a680d67c18ca` (14:50). 008b lost 941 EUR/round to 010 on BlueWave buyers; 008c (ladder without the competitor line) is screening.
+Live now: **008c · forced ladder 5 → 10, no competitor line**, commit `01a2227c-a5a2-78e4-9c75-c15838622610` (deployed 15:10, fast lane). Beats 010 on BlueWave buyers (+296), public and holdout.
 
 ## Agent changes
 
@@ -25,8 +25,8 @@ Live now: **010 again (rollback 012)**, commit `01a2226c-3afe-77e6-9063-a680d67c
 | 009 | Docs-complete, nested on 008: + "happy with provider → one question" + "call me later → offer callback" | Jordi (approaches session) | `coach-009-docs-complete` | Discarded 14:05 | vs 008: −337 public, −174 holdout; 2 orders at 15% | [009](experiments/009-docs-complete.md) |
 | 008b | 008 with the ladder capped at 10 + "a cheaper competitor offer counts as their number" (BlueWave 45 vs 49 at 10% = 44.10) | Jordi (approaches session) | `coach-008b-ladder10-competitor` | Deployed 14:08, rolled back 14:50 (BlueWave set: −941 vs 010) | vs live re-measure: +987 public, +1,192 holdout, 0 rule breaks | [CHANGELOG v10](CHANGELOG.md) |
 | 010 | Hotfix: discount steps "5 or 10" after the organizers' 10% cap | Jordi (approaches session) | `coach-010-cap10-hotfix` | Deployed 13:55, replaced by 008b at 14:08 | rule-compliance, not measured | [CHANGELOG v9](CHANGELOG.md) |
-| 008c | 008b without the competitor line (ladder 5 → 10 only) | Jordi (approaches session) | `coach-008c-ladder10-only` | Screening on W + public + holdout | — | [008b report](experiments/008b-ladder10-competitor.md) |
-| 012 | Rollback to 010 (revert of 008b) | Jordi (approaches session) | `coach-012-rollback-010` | **Deployed 14:50** | — | [CHANGELOG v12](CHANGELOG.md) |
+| 008c | 008b without the competitor line (ladder 5 → 10 only) | Jordi (approaches session) | `coach-008c-ladder10-only` | **Deployed 15:10** | vs 010: W +296, public +1,008, holdout +457 pooled | [008b report](experiments/008b-ladder10-competitor.md) |
+| 012 | Rollback to 010 (revert of 008b) | Jordi (approaches session) | `coach-012-rollback-010` | Deployed 14:50, replaced by 008c at 15:10 | — | [CHANGELOG v12](CHANGELOG.md) |
 | 011 | Competitor rule only, on live 010: named cheaper rival (BlueWave 45) -> quote the smallest step that beats it (10% = 44.10), never above 10%. Isolates the competitor answer from 008b's forced ladder | Jordi (competitor-drop side session) | `coach-011-competitor-rule` (01a2223f-a6c2), commit 01a2223f-a8cd | Discarded 14:20: superseded by 008b (live 14:08, same competitor lever); screen not scored | — | [011](experiments/011-competitor-rule.md) |
 | 012 | Agent model upgrade only, on live 008b: gpt-5.6-luna (cost tier) -> gpt-6.1-sol. Losses are instruction-following misses (ladder not climbed, order != quote, hedging) the prompt already covers | Jordi (competitor-drop side session) | `coach-012-model-sol` (01a2224b-7e9f), commit 01a2224b-7ea8 | Discarded 14:28: hard fail, agent silent after its opening with gpt-6.1-sol (0 orders in 30/30) | public 0 vs 6,385.0 | [012](experiments/012-model-sol.md) |
 | 013 | Unknown-detail answer map: get_catalog description says when to call it for "what's included" questions; prompt answers sourced/derived details with the fact, admits only true unknowns once, then asks. 241/1,017 runs today hit an "unknown" turn and sell 7% vs 60% | Jordi (coach session, loss-anatomy) | `coach-013-unknown-detail` (01a22271-1125) + `coach-013-live-ref` (01a22271-1ad6) | Building (screen, no lock) | — | [loss anatomy](experiments/000-loss-anatomy-008b.md) |

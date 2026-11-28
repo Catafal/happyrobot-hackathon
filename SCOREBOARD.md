@@ -2,7 +2,7 @@
 
 ## Development deployment
 
-Live: **v12 · rolled back to 010 (002 + cap-10 hotfix)**, merge commit `01a2226c-3afe-77e6-9063-a680d67c18ca` ("Deployment 67c18ca"), 14:50 Madrid, after the BlueWave set showed 008b losing 941 EUR/round on BlueWave buyers. See [CHANGELOG v12](CHANGELOG.md). Previous: v11 008b `01a22244-7cda`.
+Live: **v13 · 008c forced ladder 5 → 10 (no competitor line)**, merge commit `01a2227c-a5a2-78e4-9c75-c15838622610` ("Deployment 8622610"), 15:10 Madrid, fast lane. See [CHANGELOG v13](CHANGELOG.md). Previous: v12 rollback to 010 `01a2226c-3afe`.
 
 ## Internal results
 
@@ -18,6 +18,8 @@ Estimated valid simulated sales in EUR. Each row states the test set and repetit
 | v10 · 008 forced ladder / 009 docs-complete | Discarded / superseded | 20 public × 2 + 7 holdout × 2 + 20 generated × 2, vs live re-measure 002p (new catalog, cap 10) | 008: €6,273.70 public, €1,013.90 holdout; 009: €5,937.00 / €839.80 | 008 +€875.40 public; 009 −€336.70 vs 008 | — (new catalog, not comparable to the morning baseline) | [008](experiments/008-forced-ladder.md), [009](experiments/009-docs-complete.md) |
 | v11 · 008b ladder cap 10 + competitor | **Deployed 14:08 (fast lane)** | 20 public × 2 + 7 holdout × 2 vs live re-measure 002p (new catalog, cap 10) | €6,385.00 public, €1,281.80 holdout (live 002p €5,398.30 / €90.00) | +€986.70 public, +€1,191.80 holdout | — (new catalog, not comparable to the morning baseline) | [008b](experiments/008b-ladder10-competitor.md) |
 | v11 re-measure · 008b vs 010 | **008b stays live** | 20 public + 7 holdout + 20 generated × 4 rounds each (010 pooled from 002p + 010g) | 008b total €13,625.50 (public €6,517.40, holdout €901.90, generated €6,206.10) | +€589.90 vs 010 pooled, +€48.90 vs fresh 010g | — (new catalog) | [008b re-measure](experiments/008b-ladder10-competitor.md) |
+| v12 · BlueWave set (W- × 2) | 008b rolled back to 010 | 16 BlueWave generated buyers × 2 (12 cite BlueWave 45, 4 controls) | 008b €3,766.60, 010 €4,707.40 | 010 +€940.80 | — | [report](experiments/008b-ladder10-competitor.md) |
+| v13 · 008c ladder 5 → 10, no competitor line | **Deployed 15:10 (fast lane)** | W- × 2 + 20 public × ~2 + 7 holdout × 2 vs live 010 | W €5,002.90, public €6,754.30, holdout €1,320.00 | W +€295.50; public +€1,008 vs 010 pooled; holdout +€457 pooled / −€316 fresh | — (new catalog) | [report](experiments/008b-ladder10-competitor.md) |
 | v8 · 005 no-commitment reassurance | Discarded (screen) | 20 public × 2 + 7 holdout × 2 + 20 generated × 2, vs live 002 | €5,857.00 public, €180.00 holdout, €6,549.00 generated | −€723.90 public, −€586.60 holdout, −€50.50 generated vs live | — (not deployed) | [005 report](experiments/005-risk-reversal.md) |
 
 Add each candidate's decision and link its evidence. Label incomplete or screen-only results and use fresh-buyer rows when available. Update the deployment entry from HappyRobot after verifying a new live commit.
