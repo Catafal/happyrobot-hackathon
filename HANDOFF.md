@@ -13,7 +13,7 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Attempt | 016 · 010 with the agent model switched to Fable; smoke test then deploy by 15:55 if it converses and orders |
 | HappyRobot branch | `coach-016-fable` (from development-branch) |
 | Started (Madrid) | 2026-11-28 15:41 |
-| Current step | Building |
+| Current step | 016 built (commit 01a22299-f90a); smoke runs P-003/004/006/007 launched 15:42 |
 | Next action | Smoke run, deploy or keep 010 |
 | Last updated (Madrid) | 2026-11-28 15:41 |
 
