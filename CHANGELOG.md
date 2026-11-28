@@ -4,6 +4,29 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200 (above 10% since the organizers' 13:45 rule change, see v9). "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## Day recap · 10:36–16:00
+
+**Final live version at 16:00: v15 · 016 Fable** (010 prompt, model claude-fable-5-1), merge commit `01a2229d-d1c7`. Its only board reading: 5,341 (9 orders, `score.py` reproduces it).
+
+**What we deployed, in order**
+| Time | Version | Change | Why |
+|---|---|---|---|
+| 10:36 | v1 | Starting agent | Baseline: €5,321.80/round on the 20 public buyers × 2 |
+| 11:58 | v5 · 002 | Build a cheaper list-price combination before any discount; charge the 1 Gb setup fee unless the customer objects | +€1,302/round over 4 rounds, 0 rule breaks |
+| 13:55 | v9 · 010 | Discount steps "5 or 10" only | Organizers cut the cap to 10% at 13:45; a 15% order would score −200 |
+| 14:08 | v11 · 008b | Ask the max, discount ladder 5 → 10, competitor price = customer's number | Beat live on public + holdout. Rolled back 14:50: on BlueWave buyers it always gave 10% and sold less |
+| 15:10 | v13 · 008c | 008b without the competitor line | Beat 010 internally. Board ~4,200: it discounted buyers who fit at list. Rolled back 15:27 |
+| 15:47 | v15 · 016 | Model gpt-5.6-luna → claude-fable-5-1, prompt unchanged | 010 swung 2,737 – 7,825 across identical snapshots; tried a stronger model |
+
+**What we tried and discarded** (never deployed): v2 facts block, v3 001 docs process, v6 004 price guard + objection answers, v7 006 budget ladder, v8 005 no-commitment reassurance, v10 008/009 forced ladder to 15%, v11.1 011 competitor rule, v11.2 012 gpt-6.1-sol model (silent agent), 013/013b answer map for unknown details (invented claims), 017 Fable fixes (blocked by the freeze).
+
+**What we learned**
+1. **Measure on the buyers that are scored.** After 13:45 the board used BlueWave versions of the public buyers. Our gates kept using the old ones until 15:00, which is why 008b and 008c won internally and lost on the board.
+2. **One board round is mostly noise.** The identical 010 agent scored 5,581, 7,825 and 2,737. Decisions need ≥ 2 matched rounds and a deterministic scorer ([coach/score.py](coach/score.py) reproduces every board figure we checked).
+3. **On the scored buyers, discounts only lose.** Every sellable scored buyer fits at list price. Across 80 official runs, a discount quote sold 0/7, because the 12-month commitment is refused.
+4. **The remaining loss is conversation, not price.** "I don't have details about BlueWave" sells 35% vs 53%. Unanswerable details (upload speed, channel list) lose the rest. Fixing those honestly needs facts the company docs don't have.
+5. **Tooling that outlives the day:** raw-run extraction (`extract.py`), deterministic scoring (`score.py`), right-order ceiling (`right_order.py`), buyer-contract check (`contract_check.py`), two blind coders with a fixed codebook.
+
 
 ## 017 · fable-fixes · 16:00 · incomplete (blocked by the freeze, never run)
 made by:  coach (loss-audit session), on Jordi's request, screen only after the 15:55 cutoff
