@@ -72,4 +72,5 @@ Hypotheses with evidence but no attempt number. Full evidence in the [backlog](e
 | Deterministic scorer (`coach/score.py`, 18 tests) | Coach | Done: all 108 runs of 002 re-scored, 0 disagreements | [data README](experiments/data/README.md) |
 | Conversion funnel of live 002 (`coach/funnel.py`, 30 losses double-coded, 27/30 agree) | Jordi (coach session) | Done | [conversion funnel](experiments/000-conversion-funnel.md) |
 | Fast-lane deploy process + `/pr-gate` | Jordi | Done | [CHANGELOG v5](CHANGELOG.md) |
+| 007 · Diagnostic Northstars: 5 judge criteria, one per funnel loss code, on a never-merged copy of live (`coach-007-diag-northstars`, not created yet) to auto-label why each run is lost | Jordi (Northstar-strategy session) | Plan waiting on Jordi's review; needs the lock or loop-1's OK | [plan](.claude/tasks/007-diag-northstars.md) |
 | Leaderboard dashboard (`dashboard/`) | — | Done (committed in 69b0803) | [dashboard](dashboard/README.md) |
