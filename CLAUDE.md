@@ -12,10 +12,16 @@ Increase valid sales value in EUR for unseen buyers while protecting existing wi
 1. **Measure.** Run every test against `development-branch` (what's deployed), 2 or 3 times. Use `view_run` and the [experiment scoring guide](experiments/README.md#comparing-simulated-sales-value) to record valid sales and estimated EUR per buyer.
 2. **Read.** For each lost sale, read the conversation with `view_run`. Write one line: where it was lost and why.
 3. **Diagnose.** Group the reasons. Pick the one that costs the most sales.
-4. **Change one thing.** Fork a branch from `development-branch`, change only what that reason needs, commit.
-5. **Compare.** Run the same tests on your branch, same number of times.
-6. **Decide.** Better and no regressions: merge into `development-branch` and deploy, in the same step (never leave `development-branch` ahead of the deployment). Worse or mixed: leave the branch. Last deploy by 15:55.
+4. **Change one thing.** Use one candidate branch from the verified live commit. Change only what the hypothesis needs and commit.
+5. **Compare.** Run the candidate tests on that branch. Confirm a promising screen on the full public set with the same buyers and repetitions as the reference.
+6. **Decide.** If the matched comparison is complete, estimated EUR improves, existing wins hold, and there are no new rule violations, verify the reference is still live and merge the candidate PR into `development-branch` and deploy back-to-back. Verify the live commit equals the new branch head. Leave a rejected or inconclusive candidate undeployed. Finish merge and deploy by 15:55 Madrid time.
 7. **Log.** Complete the attempt report and update the experiment index before starting another loop. Add a short entry to [CHANGELOG.md](CHANGELOG.md) for every deployment or discard and link it to the attempt report.
+
+## HappyRobot branch hygiene
+
+- Keep `development-branch` as the release branch. Confirm its head matches the live development deployment before testing a candidate. If they differ, report both commits and stop before starting another experiment.
+- Keep one active seller experiment across the team. Check the handoff and existing attempts before creating a branch. Name new branches `coach-<attempt>-<hypothesis>`. Reuse the same candidate and commit for retries and additional repetitions. Team test branches can stay open for shared evals.
+- Mark finished attempts in the experiment index and keep the branch name, exact edit, tested commit, run IDs, and decision in the report. Review completed experiment branches for cleanup after their evidence is saved and their runs and PRs have finished. Preserve the release branch, shared test branches, and branches still needed to reproduce results.
 
 ## Experiment records
 
