@@ -12,7 +12,7 @@ README §7: only the agent deployed at **16:00** is scored. The leaderboard is a
 | Invented facts | Logged, not blocking | Blocking |
 
 ## Pipeline (one deploy at a time, many screens in parallel)
-1. **Anyone** can screen ideas on their own `coach-NNN-*` branch (1 round), without the lock.
+1. **Anyone** can screen ideas on their own `coach-NNN-*` branch (2 rounds on the same commit; changed 12:40 after the 004 retro), without the lock.
 2. **Deploy queue** in HANDOFF.md: candidates that beat live on a screen, ordered by screen EUR.
 3. **Lock holder** takes the top of the queue, runs 2 rounds (`/pr-gate <NNN> fast`). If it passes: PR → approve → merge → deploy → verify the live commit, back to back.
 4. After each deploy, **every new candidate forks from the new `development-branch` head**. The holdout tests come with it once a holdout-carrying branch (001/002) is merged, so `coach-holdout` is no longer needed.

@@ -32,7 +32,7 @@ Increase valid sales value in EUR for unseen buyers while protecting existing wi
 7. **Fork base.** Fork candidates from the current `development-branch` head. It carries the 7 holdout tests since attempt 002 was merged. Never read holdout transcripts while diagnosing.
 8. **The PR approval is the gate.** `development-branch` accepts changes only through a HappyRobot PR. Nobody approves one without a `/pr-gate` PASS.
 9. **These files rule.** `coach/CLAUDE.md` is the organizers' starter template. Ignore it.
-10. **Deploy queue.** Anyone may screen an idea (1 round) on their own `coach-NNN-*` branch without the lock. A screen that beats live goes into the deploy queue in [HANDOFF.md](HANDOFF.md). Only the lock holder runs the fast-lane gate and deploys, one candidate at a time, from the top of the queue.
+10. **Deploy queue.** Anyone may screen an idea (2 rounds, same commit) on their own `coach-NNN-*` branch without the lock. A screen whose 2-round public mean beats live goes into the deploy queue; a single round does not count (round sd ≈ 1,056; attempt 004's +1,138 first round averaged −5 over 3 rounds) in [HANDOFF.md](HANDOFF.md). Only the lock holder runs the fast-lane gate and deploys, one candidate at a time, from the top of the queue.
 
 ## HappyRobot branch hygiene
 

@@ -23,7 +23,7 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 ## Deploy queue (fast lane until 15:15, see CLAUDE.md loop step 6)
 
-Add a row when a 1-round screen beats live. The lock holder takes the top row.
+Add a row when a 2-round screen (same commit) beats live on its public mean. The lock holder takes the top row.
 
 | Candidate | Branch and commit | Owner | Screen EUR vs live | Status |
 | --- | --- | --- | --- | --- |
