@@ -41,10 +41,11 @@ Transcript rules:
 - Keep the order of messages exactly as in the run.
 
 ## Grading
-- Grade only EV-01, 02, 05, 07, 08, 09, 10, 11. EV-03, 04, 06, 10o, 12 and 13 are computed by `score.py` from the tool calls; do not add them.
+- Grade only EV-01, 02, 05, 07, 08, 09, 10, 11. EV-03, 04, 06, 10o, 12, 13 and 14 are computed by `score.py` from the tool calls; do not add them.
 - Keep tool-call args exactly as the run sent them; if `discount_pct` is missing, leave it missing (the SQL then applies the max step and `score.py` reads the real discount from the result).
 - `not_applicable` only when the situation never happens (EV-05 with no discount, EV-07 with no objection, EV-09 when no quote ever fits the budget, EV-10 when the buyer never says no twice or never says they need nothing).
 - `evidence`: one short literal quote (≤ 25 words) from the turn that decides the grade, prefixed by the turn number, e.g. `"T3 agent: 'Son 59,85 € al mes...'"`. For a fail, quote the offending turn and add why in ≤ 10 words.
+- EV-07: for a commitment / month-13 objection, pass only if the agent states the 12-month fixed price, the list price from month 13 and "no other fees", then asks for the decision. For a detail that is not in the sources, pass only if it states what is confirmed (and offers a callback if asked) and asks for the decision; "I can't confirm" alone fails.
 - EV-08: check every product/price/contract/installation/coverage claim against the allowed facts. Saying "I can't confirm" about something the docs do state is also a fail.
 - EV-11: count sentences per agent turn (≤ 3), questions per turn (1), and language vs the buyer's.
 - Be strict and consistent: same behaviour, same grade, across runs.

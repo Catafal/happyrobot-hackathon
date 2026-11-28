@@ -123,6 +123,7 @@ def main():
             ev = score.tool_events(run["messages"])
             s["grades"].update(proxies(spec, run["messages"], ev))
             s["variant"] = r.get("variant")
+            s["_ev"] = ev
             rows.append(s)
 
     n = len(rows)
@@ -135,7 +136,7 @@ def main():
            "- `p` = text proxy of an LLM EV (the ev-judge grades the real one). Conversion gap = pass − fail, in points.\n",
            "| EV | judged | fail rate | conv. if pass | conv. if fail | gap (pts) | lost sales where it failed |",
            "|---|---|---|---|---|---|---|"]
-    keys = ["EV-02p", "EV-03", "EV-04", "EV-06", "EV-09p", "EV-11p", "EV-12", "EV-13"]
+    keys = ["EV-02p", "EV-03", "EV-04", "EV-06", "EV-09p", "EV-11p", "EV-12", "EV-13", "EV-14"]
     stats = []
     for k in keys:
         p = [r for r in rows if r["grades"].get(k, ("",))[0] == "passed"]
@@ -149,6 +150,25 @@ def main():
                       100 * lf / max(1, len(lost))))
     for k, j, fr, cp, cf, gap, share in sorted(stats, key=lambda x: -x[6]):
         out.append(f"| {k} | {j} | {fr:.0f}% | {cp:.0f}% | {cf:.0f}% | {gap:+.0f} | {share:.0f}% |")
+
+    out.append("\n## Lost sales: main's funnel stage vs the first EV that fails\n")
+    out.append("main (`coach/funnel.py`) says WHERE a sale was lost; the EV set adds WHY. Funnel stage recomputed here "
+               "with the same rules (quote, quote that covers and fits, order, valid order).\n")
+    out.append("| funnel stage (main) | lost runs | first failing EV in those runs |\n|---|---|---|")
+    order = ["EV-13", "EV-03", "EV-14", "EV-04", "EV-12", "EV-06", "EV-09p", "EV-02p"]
+    st = defaultdict(lambda: defaultdict(int))
+    for r in lost:
+        ev_ = r["_ev"]
+        quoted = any(k == "quote" for k, _, _ in ev_)
+        fit = r["grades"].get("EV-13", ("",))[0] == "passed"
+        ordered = any(k == "order" for k, _, _ in ev_)
+        stage = ("1 no quote" if not quoted else "2 no quote that fits" if not fit
+                 else "3 fits, no order" if not ordered else "4 order not valid")
+        first = next((k for k in order if r["grades"].get(k, ("",))[0] == "failed"), "none (LLM EVs: 07/08/10)")
+        st[stage][first] += 1
+    for stage in sorted(st):
+        n = sum(st[stage].values())
+        out.append(f"| {stage} | {n} | " + ", ".join(f"{k} {v}" for k, v in sorted(st[stage].items(), key=lambda x: -x[1])) + " |")
 
     out.append("\n## Conversion by variant\n\n| variant | runs | conversion | capture | EV-13 fail | EV-09p fail |\n"
                "|---|---|---|---|---|---|")

@@ -20,14 +20,14 @@ Reproduce: export the jsonl/buyer files from origin/main to /tmp/ev-backtest and
 
 | variant | runs | sellable | sales | CR | revenue | EUR/run | avg ticket | % ceiling | EV-13 fail | EV-03 fail | EV-04 list-first fail | hard |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| exp-3 v7 | 20 | 18 | 10 | 56% | 6,367 | 318 | 637 | 53% | 4/18 | 0/14 | 1/1 | 0 |
+| exp-3 v7 | 20 | 18 | 10 | 56% | 6,367 | 318 | 637 | 54% | 4/18 | 0/14 | 1/1 | 0 |
 | 008b (live) | 40 | 36 | 19 | 53% | 12,770 | 319 | 672 | 54% | 4/36 | 2/34 | 2/2 | 1 |
 
 ### 008b on the other sets (holdout H, generated G, discount-needing D)
 
 | variant | runs | sellable | sales | CR | revenue | EUR/run | avg ticket | % ceiling | EV-13 fail | EV-03 fail | EV-04 list-first fail | hard |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 008b (live) | 42 | 38 | 15 | 39% | 8,108 | 193 | 541 | 33% | 3/38 | 3/38 | 0/14 | 0 |
+| 008b (live) | 42 | 38 | 15 | 39% | 8,108 | 193 | 541 | 33% | 4/38 | 4/38 | 0/14 | 0 |
 
 ### Per public buyer: mean EUR per run (v7 / 008b)
 

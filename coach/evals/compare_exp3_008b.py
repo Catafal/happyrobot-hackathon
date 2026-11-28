@@ -1,7 +1,7 @@
 import sys, json, re, glob, collections
 sys.path.insert(0, '/Users/ali/Desktop/happyrobot-hackathon/coach/evals'); sys.argv = ['x']
 import score, backtest
-specs = backtest.load_specs('/tmp/ev-backtest')
+specs = backtest.load_specs('/tmp/ev-all')
 Q = re.compile(r"([A-Z0-9_+,]+)\|(\d+)\|(true|false)->([\d.]+)")
 O = re.compile(r"([A-Z0-9_+,]+)\|(\d+)\|(true|false)@([\d.]+)")
 

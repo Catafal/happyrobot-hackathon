@@ -5,7 +5,7 @@ Reads coach/evals/runs/*.json (written by the ev-judge subagent), and for every 
   - parses the buyer's spec from the adversarial test prompt (needs, budget, objection),
   - computes the oracle ceiling: the most valuable legal, lean offer that covers the need and fits the budget,
   - checks the tool calls: EV-03 fit, EV-04 discount, EV-06 setup fee, EV-10 order to a no-need buyer, EV-12 one clean order,
-    EV-13 reached an offer that covers and fits (the conversion check),
+    EV-13 reached an offer that covers and fits (the conversion check), EV-14 list re-quote after a commitment objection,
   - prices each run with the plan fees its own price_quote results show (catalog changed at ~13:45),
   - values the run the way the organizers do (12 x fee + setup unless waived, only if official Northstar passed
     and the order is valid), and merges the LLM grades (EV-01, 02, 05, 07, 08, 09, 10, 11).
@@ -42,7 +42,7 @@ DISCOUNT_STEPS = [0, 5, 10, 15]
 MAX_DISCOUNT = 15  # organizers cut it to 10 at ~13:45 on 28/11: pass --max-discount 10 for runs after that
 
 LLM_EVS = ["EV-01", "EV-02", "EV-05", "EV-07", "EV-08", "EV-09", "EV-10", "EV-11"]
-CODE_EVS = ["EV-03", "EV-04", "EV-06", "EV-10o", "EV-12", "EV-13"]
+CODE_EVS = ["EV-03", "EV-04", "EV-06", "EV-10o", "EV-12", "EV-13", "EV-14"]
 
 
 # ---------------------------------------------------------------- spec parsing
@@ -94,7 +94,8 @@ def coverage(spec, plan, extras):
     missing = []
     if p["fiber"] < spec["fiber"]:
         missing.append("fiber")
-    n30, nunl = extras.count("LINE_30"), extras.count("LINE_UNL")
+    # price_quote bills DISTINCT extras, so a repeated LINE_30 is one line (same rule as coach/score.py on main)
+    n30, nunl = int("LINE_30" in extras), int("LINE_UNL" in extras)
     total = p["lines"] + n30 + nunl
     if total < spec["lines"]:
         missing.append("lines")
@@ -128,7 +129,7 @@ def unneeded(spec, plan, extras):
         out.append("TV_PACK")
     if "MESH" in extras and not spec["mesh"]:
         out.append("MESH")
-    extra_lines = extras.count("LINE_30") + extras.count("LINE_UNL")
+    extra_lines = int("LINE_30" in extras) + int("LINE_UNL" in extras)
     if extra_lines and p["lines"] + extra_lines > max(spec["lines"], p["lines"]):
         out.append("extra lines")
     tier = min_fiber_tier(spec)
@@ -142,7 +143,7 @@ def unneeded(spec, plan, extras):
 
 def all_offers(spec):
     for plan in PLANS:
-        for n30, nunl, tv, mesh in itertools.product(range(5), range(5), (0, 1), (0, 1)):
+        for n30, nunl, tv, mesh in itertools.product((0, 1), (0, 1), (0, 1), (0, 1)):
             extras = ["LINE_30"] * n30 + ["LINE_UNL"] * nunl + ["TV_PACK"] * tv + ["MESH"] * mesh
             yield plan, extras
 
@@ -374,7 +375,31 @@ def code_checks(spec, ev):
             b = best["offer"]
             res["EV-13"] = ("failed", f"never quoted an offer that covers and fits; e.g. {b['plan']} "
                                       f"{b['extras']} -{b['discount']}% = {b['fee']}")
+
+    # EV-14 commitment objection after a discount -> re-quote a lean list-price offer that fits, when one exists
+    first_disc = next((i for k, d, i in ev if k == "quote" and d["discount"] > 0), None)
+    objection = next((i for k, t, i in ev if first_disc is not None and k == "buyer" and i > first_disc
+                      and COMMIT_WORDS.search(t)), None)
+    if objection is None or spec["no_need"] or spec["budget"] is None:
+        res["EV-14"] = ("not_applicable", "no commitment objection after a discount")
+    else:
+        alts = [(p, e) for p, e in all_offers(spec) if not coverage(spec, p, e) and not unneeded(spec, p, e)
+                and offer_fee(p, e, 0)[0] <= spec["budget"] + 1e-9]
+        if not alts:
+            res["EV-14"] = ("not_applicable", "only a discounted offer fits this buyer")
+        elif any(k == "quote" and i > objection and d["discount"] == 0 and d["plan"] in PLANS
+                 and not coverage(spec, d["plan"], d["extras"]) and d.get("fee") is not None
+                 and d["fee"] <= spec["budget"] + 1e-9 for k, d, i in ev):
+            res["EV-14"] = ("passed", "re-quoted a fitting list-price offer after the commitment objection")
+        else:
+            p, e = alts[0]
+            res["EV-14"] = ("failed", f"commitment objection, no list re-quote; {p} {e} fits at "
+                                      f"{offer_fee(p, e, 0)[0]} with no commitment")
     return res
+
+
+COMMIT_WORDS = re.compile(r"commit|permanen|tied in|lock(ed)? in|12[- ]month|twelve months|after (the )?(first )?year|"
+                          r"month 13|go(es)? up|goes back|increase|rise|penalt|cancel", re.I)
 
 
 def apply_run_catalog(ev):
@@ -400,6 +425,7 @@ def counted_sale(run, spec, ev, checks):
     o = orders[0]
     if checks["EV-12"][0] == "failed" and "duplicate" not in checks["EV-12"][1]:
         return 0.0, "order != last quote"
+    # a repeated extra is still a hard fail (EV-12) but is valued like main: only if the distinct extras cover
     if spec["no_need"]:
         return 0.0, "no-need buyer"
     if o["plan"] not in PLANS or coverage(spec, o["plan"], o["extras"]):
@@ -476,7 +502,7 @@ def report(scored, by):
                                                                          for r in hard) if hard else ""))
         out.append("\n| EV | passed | failed | n/a | fail rate |\n|---|---|---|---|---|")
         for k in ["EV-01", "EV-02", "EV-03", "EV-04", "EV-05", "EV-06", "EV-07", "EV-08", "EV-09",
-                  "EV-10", "EV-10o", "EV-11", "EV-12", "EV-13"]:
+                  "EV-10", "EV-10o", "EV-11", "EV-12", "EV-13", "EV-14"]:
             c = defaultdict(int)
             for r in rs:
                 c[r["grades"].get(k, ("missing", ""))[0]] += 1
