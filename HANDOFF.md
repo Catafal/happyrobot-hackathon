@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `taken` (`free` / `taken`) |
-| Owner (person + session) | Jordi · Claude Code "approaches" session, taken 14:16 for the 008b re-measure |
-| Attempt | 008b re-measure: 008b (live) rounds 3-4 vs 010 rounds 1-2 on public + holdout + generated, to check 008b's generated −1,227 |
-| HappyRobot branch | `coach-008b-ladder10-competitor` (runs only); `coach-010g-remeasure` (new: coach-genholdout + the 010 edit) |
-| Started (Madrid) | 2026-11-28 14:16 |
-| Current step | coach-010g-remeasure built (commit 01a2224b-f4d1); launching 008b S3-S4 and 010g R1-R2 (4 × 47) |
-| Next action | Launch 4 × 47 runs, extract, score; keep 008b or roll back to 010 |
-| Last updated (Madrid) | 2026-11-28 14:16 |
+| Status | `free` (`free` / `taken`) |
+| Owner (person + session) | none. Released by the approaches session at 14:27 after the 008b vs 010 re-measure (008b stays live) |
+| Attempt | — (last: 008b re-measure, [report](experiments/008b-ladder10-competitor.md#re-measure-vs-010-1416-1426-decides-whether-008b-stays-live)) |
+| HappyRobot branch | — |
+| Started (Madrid) | — |
+| Current step | — |
+| Next action | Live = 01a22244-7cda (008b). Final lane 15:15–15:55: gate the final version against a re-measure under the new catalog (the morning baseline no longer compares) |
+| Last updated (Madrid) | 2026-11-28 14:27 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 

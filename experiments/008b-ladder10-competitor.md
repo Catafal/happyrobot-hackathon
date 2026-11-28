@@ -46,3 +46,16 @@ Full screen: [scores](data/008b-scores.csv), [summary](data/008b-summary.md). `e
 **Generated −1,226.7 vs live.** Per buyer it is single lost runs at high-value buyers, not a broad drop: G-19 (1,237 → one of two runs lost after 1 quote, no order), G-11 (−324), G-03 (−294), G-05 (−239); G-02 +174, G-04 +100, the rest flat. 008 (same ladder with a 15% step) was −133 on this set, so the extra 008b lines (cap at 10, competitor price as target) or 2-round variance explain it; 2 rounds can't separate them. Over all three sets 008b is still +951.8/round vs live.
 
 **Follow-up for the final lane (15:15–15:55):** re-measure 008b and the previous live (010) on public + holdout + generated with more rounds before 15:55; if the generated drop holds, the candidates to compare are 008 with its ladder capped at 10 only, or 010.
+
+## Re-measure vs 010 (14:16–14:26, decides whether 008b stays live)
+
+Rule fixed before results: 008b stays live if its 4-round total over public + holdout + generated is at least 010's. 010 runs on `coach-010g-remeasure` (branch id 01a2224b-f4ca-79c5-945d-4b3dd3c54847, commit 01a2224b-f4d1-7b52-a02a-184fe3dd74dd = coach-genholdout + the 010 edit; runs report working commit 01a2224c-20d8, checked on the run listing). New runs: 008b S3–S4 and 010g R1–R2, 4 × 47 ([launch files](data/), [scores](data/008b-remeasure-scores.csv), [summary](data/008b-remeasure-summary.md)). `extract.py check`: 0 problems.
+
+| Set (strict EUR/round, cap 10) | 008b (4 rounds) | 010 pooled (002p 2 + 010g 2) | 010g only (2 rounds) |
+| --- | ---: | ---: | ---: |
+| Public | **6,517.4** (conv 50%) | 5,572.3 (46%) | 5,746.3 (48%) |
+| Holdout | 901.9 (29%) | 862.9 (25%) | **1,635.8** (43%) |
+| Generated | 6,206.1 (49%) | **6,600.4** (49%) | 6,194.5 (42%) |
+| **Total** | **13,625.5** | 13,035.6 | 13,576.6 |
+
+**Decision: 008b stays live** (+589.9 vs pooled 010, +48.9 vs fresh 010g). The first generated gap (−1,227 at 2 rounds) shrank to −394 vs pooled and +12 vs fresh 010g: mostly variance. Honest reading: 008b's edge is on the public set (+771 to +945); on the unseen-like sets (holdout + generated) it is about even with 010.
