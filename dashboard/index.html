@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15332b">
+  <title>Team 1 · Sales Leaderboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="leaderboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>HappyRobot <span class="brand-separator">/</span> Team 1</span></div>
+      <button id="refresh" class="refresh" type="button"><span class="refresh-symbol" aria-hidden="true">↻</span> Refresh</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Sales leaderboard</h1>
+      <p>Simulated sales, experiment decisions, and the last recorded deployment.</p>
+    </section>
+
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <section class="overview" aria-label="Team 1 overview">
+      <div class="metric">
+        <span class="metric-label"><span class="status-dot"></span> Development deployment</span>
+        <strong id="live-version">—</strong>
+        <code id="live-commit"></code>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Live version’s internal estimate</span>
+        <strong id="live-estimate">—</strong>
+        <span id="live-coverage" class="metric-detail">Waiting for the scorecard</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Public rank · last observed</span>
+        <strong id="public-rank">—</strong>
+        <span id="public-summary" class="metric-detail">Waiting for the scorecard</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="results-title">Internal results</h2>
+          <p>Estimated valid sales in EUR per round.</p>
+        </div>
+        <div class="filter" id="filter" hidden>
+          <label for="coverage">Test coverage</label>
+          <select id="coverage"></select>
+        </div>
+      </div>
+      <div class="chart" id="chart" aria-label="Estimated sales by version"></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Experiment results">
+        <table>
+          <thead><tr>
+            <th scope="col">Version</th><th scope="col">Decision</th><th scope="col">Coverage</th>
+            <th scope="col" class="number">Est. sales</th><th scope="col" class="number">vs. reference</th>
+            <th scope="col" class="number">vs. start</th><th scope="col">Evidence</th>
+          </tr></thead>
+          <tbody id="attempts"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section public-section" aria-labelledby="public-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="public-title">Public leaderboard</h2>
+          <p>The organizer’s board refreshes about every 15 minutes. Finalist selection uses uplift on unseen buyers.</p>
+        </div>
+        <a href="../README.md#7-how-youre-scored">Scoring rules ↗</a>
+      </div>
+      <div id="public-empty" class="empty">No public observation recorded yet.</div>
+      <div class="table-scroll" id="public-table" tabindex="0" role="region" aria-label="Public leaderboard observations" hidden>
+        <table>
+          <thead><tr>
+            <th scope="col">Observed (Madrid)</th><th scope="col" class="number">Rank</th>
+            <th scope="col" class="number">Displayed sales</th><th scope="col">Scored commit or refresh</th>
+            <th scope="col">Source</th>
+          </tr></thead>
+          <tbody id="observations"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <a href="../SCOREBOARD.md">Scorecard source ↗</a>
+      <span id="refresh-time" role="status" aria-live="polite">Loading scorecard…</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -10,3 +10,10 @@ Budget: ~10 min per 20-test round, 11:00 -> 15:55 (~5h).
 - [ ] Phase 2: EUR-weighted failure coding
 - [~] Phase 2: diagnosis subagent running -> experiments/000-diagnosis.md
 - [~] Phase 3: 7 holdout tests on branch coach-holdout; 3 baseline rounds running. See experiments/000-holdout.md
+- [x] 001 discarded (CHANGELOG v3), 002 discarded by strict rule (v4) but deployed by team fast lane (v5, af78cf5).
+- [~] Deeper plan step 1 · deterministic scorer:
+  - coach/score.py (stdlib): replicates price_quote SQL (distinct extras, COALESCE 15%, half-up), README §7 strict/lenient, behaviour checks (quotes w/o discount_pct, order != last quote, dup extras, waived w/o fee objection, unneeded discount, cap breach, no-need order). Summary = sum of per-buyer means.
+  - coach/buyers.json: needs/budget per buyer from test prompts. tests/test_score.py: 18 tests incl. real run 61441270, all pass.
+  - coach/EXTRACT.md: verbatim-copy brief. 5 extraction subagents writing experiments/data/{002-a,002-b,002-h,baseline-a,baseline-b}.jsonl.
+  - [x] Validated: 108/108 runs of 002 match earlier subagent scores (0 disagreements). Public 6,580.9, holdout 766.6. Behaviour checks on 002: 0/104 quotes w/o discount_pct, 1/43 order != last quote, 2 dup-extras calls, 0 unprompted waivers. Baseline re-score dropped (only 1 listable run/test, grades not readable). See experiments/data/README.md.
+- [ ] Deeper plan step 2 · generator-based holdout (20 buyers)
