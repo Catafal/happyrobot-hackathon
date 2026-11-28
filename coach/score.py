@@ -236,7 +236,11 @@ def main():
     ap.add_argument("files", nargs="+")
     ap.add_argument("--csv", help="write per-run scores here")
     ap.add_argument("--md", help="write the summary table here")
+    # Organizers cut the cap from 15% to 10% at ~13:45 (2026-11-28). Use --max-discount 10 to score
+    # runs under the new rule (an order above it costs CAP_PENALTY); default keeps the morning rule.
+    ap.add_argument("--max-discount", type=float, default=MAX_DISCOUNT)
     a = ap.parse_args()
+    globals()["MAX_DISCOUNT"] = a.max_discount
     rows = [score_run(r) for r in load(a.files)]
     if a.csv:
         with open(a.csv, "w", newline="") as f:

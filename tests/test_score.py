@@ -50,6 +50,18 @@ class PromoTests(unittest.TestCase):
         self.assertEqual(r["strict"], 588.0)
 
 
+class CapTests(unittest.TestCase):
+    def test_new_10pct_cap_penalises_15(self):
+        old = score.MAX_DISCOUNT
+        try:
+            score.MAX_DISCOUNT = 10
+            r = score.score_run(run("P-016", [q("FIB_600_1", disc="15"), o("FIB_600_1", 35.7, disc="15")]))
+            self.assertEqual(r["strict"], -200.0)
+            self.assertTrue(r["cap_breach"])
+        finally:
+            score.MAX_DISCOUNT = old
+
+
 class PriceTests(unittest.TestCase):
     def test_duplicate_extras_charged_once(self):
         # The price_quote trap behind v4's invented statements: two LINE_30 cost 8, not 16.
