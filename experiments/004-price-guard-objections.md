@@ -70,4 +70,17 @@ Root cause, shared by both: the buyer needed 1 line, the only 1G plan includes 2
 - New bullet in Handling objections: "If the plan that covers the need includes more lines than they asked for, say the extra line is included at no extra cost. Do not add or swap lines to match. Never call a price the lowest unless you quoted the cheaper options too."
 
 This overlaps queued 003's "one of each extra / base plan meets speed" idea; whichever deploys second must rebase.
-Re-screen S2 (1 round × 27) run IDs in [004-runs.md](004-runs.md). Results pending.
+Re-screen S2 (1 round × 27) run IDs in [004-runs.md](004-runs.md). Runs report working id 01a221dd-841c-7f72-b28d-600ab94fcac3. Scores: [004b-screen-scored.csv](004b-screen-scored.csv).
+
+### S2 results (004b, 1 round)
+
+| Metric | Live (002) | 004 S1 | 004b S2 |
+|---|---:|---:|---:|
+| Public strict | 6,580.9 | 7,719.0 | **6,100.0** (10 sales) |
+| Holdout strict | 766.6 | 1,279.8 | **180.0** (1 sale) |
+
+- **The invented-fact fix worked.** 0 line additions or swaps. P-008 quoted 69 alone and said the 2nd line is included; H-01 quoted 74 (1G + MESH). Both were lost on ping / coverage questions instead. No "lowest" claims.
+- **Mechanical checks still clean:** 0 quotes without discount_pct, 0 orders ≠ last quote, 0 hard-rule breaks.
+- **But 004b does not beat live** (public −480.9, holdout −586.6, just inside the −600 limit). Per the pre-registered rule, 004b is not queued.
+- **Likely regression caused by the fix wording:** both buyers whose need calls for MESH lost the sale without MESH being quoted (P-003 828 → 0, P-009 816 → 0; in S1 P-009 sold with MESH). The new extra_ids text "Leave it empty when the plan's own lines already cover the need" can be read as "no extras at all". The other changes S1 → S2 (P-010, P-014, H-06, H-07 lost; P-016 won) are FACT/OBJECTION losses unrelated to the edit and look like round-to-round noise (sd ≈ 1,056).
+- Next candidate (004c): narrow the wording to line extras only, and say MESH / TV_PACK are added when the need calls for them.
