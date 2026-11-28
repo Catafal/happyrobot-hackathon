@@ -6,6 +6,7 @@ Increase valid sales value in EUR for unseen buyers while protecting existing wi
 ## Where things are
 - Verify Team 1's HappyRobot org with `get_connection_info` before running tests or changing the workflow. Stop if the org belongs to another team.
 - Sales agent: workflow "Nimbus sales agent (baseline)". Change only its prompt, initial message and tool descriptions.
+- Approaches: [APPROACHES.md](APPROACHES.md) lists every approach (tried, running, queued). Add a row when an idea gets a name and update its status at every phase.
 - Tests: the 20 public adversarial tests in that workflow. Add your own tests if you need them, never edit the 20.
 
 ## The loop

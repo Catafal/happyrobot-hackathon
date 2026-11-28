@@ -1,0 +1,41 @@
+# APPROACHES · Team 1
+
+One row per approach the team has tried, is running, or has queued, whoever owns it. This is the one-page map; details live in the linked files.
+
+**Rule:** add a row the moment an idea gets a name (even before a branch exists), and update its status at every phase (queued → building → screening → gated → deployed / discarded). Then `git pull`, commit and push.
+
+Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b86fcaf78cf5` (deployed 11:58).
+
+## Agent changes
+
+| # | Approach (one line) | Owner | HappyRobot branch | Status | Result vs reference (EUR/round) | Details |
+| --- | --- | --- | --- | --- | --- | --- |
+| v1 | Starting agent | Organizers | `development-branch` @ 01a21e91 | Replaced 11:58 | €5,321.80 public (20 × 2) | [baseline](experiments/000-noise-floor.md) |
+| v2 | Nimbus facts + policy block in prompt | Coach | `coach-exp-1` | Discarded | ≈ +€162 public (noise) | [CHANGELOG v2](CHANGELOG.md#v2--1053--rolled-back-never-deployed) |
+| exp-2 | Answer objections, ask for the decision | Priscilla | `coach-exp-2` | Discarded | −€1,045 public (20 × 3) | [exp-2 results](experiments/exp2-results.md) |
+| exp-3 | Facts + order only after explicit yes + no-commitment price; v7 = list first, cheapest combo, discount last | Alicia | `coach-exp-3` | Screening v7 (in deploy queue) · **no report yet** | pending | [HANDOFF queue](HANDOFF.md) |
+| 001 | Process matches company_docs | Jordi | `coach-001-docs` | Discarded | +€481.6 public, +€214.2 holdout | [001](experiments/001-process-matches-docs.md) |
+| 002 | Compose before discount (on top of 001) | Jordi | `coach-002-compose` | **Deployed (fast lane)** | +€1,302.5 public, −€157.9 holdout | [002](experiments/002-compose-before-discount.md) |
+| 003 | price_quote trap fix (one of each extra, base plan meets speed, worked examples) | Coach | not forked yet | Queued | — | [HANDOFF queue](HANDOFF.md) |
+| 004 | Price guard in tool descriptions (H1) + objection handling (H3) | Jordi (revenue-anatomy session) | `coach-004-price-guard` | Screening (S1, 1 round × 27 vs live) | pending | [004](experiments/004-price-guard-objections.md) |
+| 005 | Decision points on live 002 (slug after diagnosis) | Jordi (loop-1 session, holds lock) | not forked yet | Diagnosing | — | [decision points](experiments/000-decision-points.md) |
+
+## Ideas not yet attempted
+
+Hypotheses with evidence but no attempt number. Full evidence in the [backlog](experiments/README.md#potential-improvements).
+
+| Idea | Evidence | Covered by |
+| --- | --- | --- |
+| H1 · always pass `discount_pct` (silent 15% default) | ~€1,079/round leak in exp-3 v7 | 004 |
+| H2 · facts block + list price first | FACT gap top in all variants | 002 (partly) |
+| H3 · answer the objection once with a concrete number, then ask again | concrete-argument gate fails 9/18 buyers | 004 |
+
+## Analysis and tooling (no agent change)
+
+| What | Owner | Status | Details |
+| --- | --- | --- | --- |
+| Noise floor, ceiling, diagnosis, holdout tests | Coach | Done | [README index](experiments/README.md#experiment-index) |
+| Revenue anatomy (408 runs, 7 variants) | Jordi | Done | [revenue anatomy](experiments/000-revenue-anatomy.md) |
+| Deterministic scorer (`coach/score.py`, 18 tests) | Coach | In progress, uncommitted | [task notes](.claude/tasks/coach-experiment.md) |
+| Fast-lane deploy process + `/pr-gate` | Jordi | Done | [CHANGELOG v5](CHANGELOG.md) |
+| Leaderboard dashboard (`dashboard/`) | — | Uncommitted | [dashboard](dashboard/README.md) |
