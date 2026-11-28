@@ -4,6 +4,20 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v7 · 13:05 · discarded (never deployed) · experiment 006
+made by:  coach (revenue-anatomy session)
+branch:   `coach-006-budget-ladder` (01a221f6-5732-74cc-bc20-1ac1120c22b9), commit 01a221f6-5737-7459-91aa-e407a54dba8e on `coach-genholdout` (= live 002 + 20 generated tests). Prompt only.
+evidence: [conversion funnel](experiments/000-conversion-funnel.md): buyers whose budget is below list convert 1/20 on live; 7 of 22 reachable public losses never reached a fitting quote.
+change:   Fit-the-budget ladder: ask the budget; list-price combination first (never re-add an included line); then the smallest discount 5/10/15 with the 12-month terms and month-13 list price stated; ask for the decision; never discount when list fits.
+result:   2 rounds × 47, scored with coach/score.py:
+          - public 6,541.0 (live 6,580.9)
+          - holdout 1,419.9 (766.6)
+          - generated 6,152.8 (6,599.5)
+          - cohort 3/14 (live 1/20), fit quotes 8/14 (live 13/20)
+          - P-020 2/2 via list composition
+          - 1 order without price_quote (P-004)
+decision: Discarded. Pre-registered checks 1 and 4 fail. The ladder's composition step works; the discount step was not climbed reliably. Live stays 01a221cd-adfd. [Report](experiments/006-budget-ladder.md).
+
 ## v6 · 12:30 · discarded (never deployed) · experiment 004
 made by:  coach (revenue-anatomy session)
 branch:   `coach-004-price-guard` (01a221d1-8be2-7b6a-86ec-acf2aa21a722), commits 01a221d1-8be8 (004), 01a221d2-bbf6 (004b), 01a221dd-841c (004c), forked from live 01a221cd-adfd. Tool descriptions (price_quote, create_order) + one prompt section.
