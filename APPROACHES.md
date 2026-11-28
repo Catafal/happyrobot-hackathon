@@ -38,4 +38,4 @@ Hypotheses with evidence but no attempt number. Full evidence in the [backlog](e
 | Revenue anatomy (408 runs, 7 variants) | Jordi | Done | [revenue anatomy](experiments/000-revenue-anatomy.md) |
 | Deterministic scorer (`coach/score.py`, 18 tests) | Coach | Done: all 108 runs of 002 re-scored, 0 disagreements | [data README](experiments/data/README.md) |
 | Fast-lane deploy process + `/pr-gate` | Jordi | Done | [CHANGELOG v5](CHANGELOG.md) |
-| Leaderboard dashboard (`dashboard/`) | — | Uncommitted | [dashboard](dashboard/README.md) |
+| Leaderboard dashboard (`dashboard/`) | — | Done (committed in 69b0803) | [dashboard](dashboard/README.md) |
