@@ -13,6 +13,12 @@ change:   Prompt: the "don't have that detail" sentence becomes an answer map (T
 result:   SCORE-P (organizers' specs) × 2: 6,106.3 vs live 5,283.2 (+823, within noise). P-009 +1 sale, P-013 still 0 (series content unknown). "Unknown" turns unchanged (24 vs 24). 4 invented claims (both checkers): two wrong €54 descriptions, "permanently", "calls are included".
 decision: Discarded: 0-invented-claims gate fails. Live stays 010. [Report](experiments/013-unknown-detail.md).
 
+## v14 · 15:27 · rolled back to 010 · attempt 015
+made by:  coach (approaches session), requested by Jordi in chat ("get at least 7.8k again")
+branch:   `coach-015-rollback-010` (01a2228b-c4b3-7c89-81f4-8c8c241b58bd), commit 01a2228b-e2a0-76cb-97f4-1cc16a94b11f = revert of merge 01a2227c-a5a2 (008c). HappyRobot PR #7 -> merge commit 01a2228c-5236-7a36-9458-8b35e6efcd0d, "Deployment 6efcd0d" (published, 100%). Verified: live = development-branch head. Agent = 010.
+why:      Official board, one round per snapshot: 010 scored 7,824 (snapshot zz-scorer-public-20261128-140002, commit 01a2226c-3afe), 008c ~4,200 (snapshot 141502, commit 01a2227c-a5a2). The scored buyers are the organizers' SCORE P- copies with BlueWave objections, which our internal gates did not use; 008c's internal win (W, P, H) did not carry over. Diagnosis of both official snapshots is running ([loss anatomy method](experiments/000-loss-anatomy-008b.md)).
+note:     010 has two official readings: 5,581 (13:00 snapshot, commit 01a22238-26fd) and 7,824 (15:00). Single board rounds swing ~±1,000-2,000.
+
 ## v13 · 15:10 · deployed (fast lane) · experiment 008c
 made by:  coach (approaches session), deploy pre-approved by Jordi (14:48) on the condition below
 branch:   `coach-008c-ladder10-only` (01a2226c-8328), tested prompt commit 01a2226c-832a-7ab6-b924-2864410307e9; rebased onto live 010 as `coach-008c-release` (01a2227c-070a, commit 01a2227c-0813) -> HappyRobot PR #6 -> merge commit 01a2227c-a5a2-78e4-9c75-c15838622610, "Deployment 8622610".

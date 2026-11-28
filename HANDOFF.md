@@ -13,13 +13,13 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Attempt | 015 rollback to 010 (official: 010 7,824 at the 15:00 snapshot vs 008c ~4,200 at 15:15) |
 | HappyRobot branch | `coach-015-rollback-010` (to be created from development-branch) |
 | Started (Madrid) | 2026-11-28 15:26 |
-| Current step | Reverting 008c |
+| Current step | 15:27 live = 010 (rollback 015, verified). Diagnosing official 008c vs 010 snapshots |
 | Next action | PR, deploy, verify; then diagnose official 008c vs 010 runs |
 | Last updated (Madrid) | 2026-11-28 15:26 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
-- `development-branch` head = live development deployment = merge commit `01a2227c-a5a2-78e4-9c75-c15838622610` ("Deployment 8622610", attempt 008c), verified 2026-11-28 15:11. Previous: 01a2226c-3afe (rollback to 010), 01a22244-7cda (008b), 01a22238-26fd (010).
+- `development-branch` head = live development deployment = merge commit `01a2228c-5236-7a36-9458-8b35e6efcd0d` ("Deployment 6efcd0d", attempt 015 = rollback to 010), verified 2026-11-28 15:27. Previous: 01a2227c-a5a2 (008c), 01a2226c-3afe (010).
 
 ## Deploy queue (fast lane until 15:15, see CLAUDE.md loop step 6)
 
