@@ -20,22 +20,21 @@ Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b8
 | gen-holdout | 20 generated buyers from the public template (stand-in for unseen buyers); 002 bar 6,599.5/round, detectable ~674 over 3 rounds | Coach (deep-loop session) | `coach-genholdout` | Ready to use as a gate | 002: 6,599.5 generated | [generated holdout](experiments/000-generated-holdout.md) |
 | 004 | Price guard in tool descriptions (H1) + objection handling (H3) | Jordi (revenue-anatomy session) | `coach-004-price-guard` | Discarded 12:30 | 3 screens average = live; H1 guard works but EUR-neutral, H3 failed | [004](experiments/004-price-guard-objections.md) |
 | 005 | Risk reversal: no-commitment reassurance after a question the agent can't answer | Jordi (loop-1 session, holds lock) | not forked yet (`coach-005-risk-reversal` planned) | Plan waiting on review; Jordi put 006 ahead of it (12:39) | — | [005](experiments/005-risk-reversal.md) |
-| 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach | not forked yet | Plan draft, waiting on Jordi's review; next lock slot | — | [plan](.claude/tasks/006-fit-budget-ladder.md), [funnel](experiments/000-conversion-funnel.md) |
+| 006 | Fit-the-budget ladder: buyers below list price convert 1/20 on live 002 | Coach | not forked yet | Two plans drafted by two sessions (A and B, see Active agents), waiting on Jordi's review; next lock slot. Alicia's `coach-exp-5-pb2-fit` may be the same idea | — | [plan](.claude/tasks/006-fit-budget-ladder.md), [funnel](experiments/000-conversion-funnel.md) |
 
-## Active agents (snapshot 12:45 Madrid)
+## Active agents (snapshot 12:50 Madrid)
 
 Claude Code sessions on Jordi's laptop, all sharing this checkout. Update this table when a session starts, changes job or ends.
 
-| Session | State | Doing now |
+| Session | Role | Doing now |
 | --- | --- | --- |
-| HappyRobot sales agent optimization | Idle since 12:20 | **Holds the lock** (loop-1). Wrote the 005 plan, waiting for review. Has done no HappyRobot write under the lock yet |
-| Agent reverse engineering | Busy | Probably the deep-loop session (004 retro, generated holdout, queued 003). Just messaged the lock holder that 006 goes before 005 |
-| Conversion rate improvements strategy | Busy | Wrote the conversion funnel; reading the live prompt to draft the exact 006 edit |
-| Gradient session depth analysis | Idle since 12:37 | No current task |
-| Agent repo ORGANIZATION | Idle since 12:17 | No current task |
-| Claude Community hackathon coaching loop | Idle since 12:08 | Original coach loop (v2, baseline); no current task |
-| Agent model selection | Idle since 11:21 | No current task |
-| Tracking approaches (this file) | — | Keeps APPROACHES.md current |
+| Claude Community hackathon coaching loop | **loop-1, holds the lock** | Parked 005 (risk reversal) per Jordi 12:39. Waits for Jordi to confirm the order, then runs the fast gate on 006 if its screen passes |
+| Agent reverse engineering | revenue-anatomy session | Ran and discarded 004 (+ retro). Wrote 006 plan A, [006-fit-budget-ladder.md](.claude/tasks/006-fit-budget-ladder.md), waiting for Jordi's review |
+| Conversion rate improvements strategy | conversion-funnel session | Found the 1/20 needs-discount funnel. Wrote 006 plan B, [006-budget-ladder.md](.claude/tasks/006-budget-ladder.md), waiting for Jordi's review. **Duplicate of plan A: pick one** |
+| Gradient session depth analysis | deep-loop session | Built the generated holdout; owns 003 (repeated-extra trap). Waiting for the lock; still thinks it is queued behind 005 |
+| HappyRobot sales agent optimization | 004 gate checker | Checked 004b's gate status at 12:20. Done (004 discarded) |
+| Agent repo ORGANIZATION, Agent model selection | — | Idle, no current task |
+| Tracking approaches | this file | Keeps APPROACHES.md current |
 
 ## Ideas not yet attempted
 
