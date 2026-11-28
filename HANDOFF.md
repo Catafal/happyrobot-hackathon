@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `free` (`free` / `taken`) |
-| Owner (person + session) | none. Released by the conversion-funnel session at 12:47 on Jordi's request, for the coaching-loop (loop-1) session to take for the fast gate |
-| Attempt | — (screens running without the lock: 006 on `coach-006-budget-ladder` by the revenue-anatomy session, 005 on `coach-005-risk-reversal` by loop-1) |
-| HappyRobot branch | — |
-| Started (Madrid) | — |
-| Current step | — |
-| Next action | loop-1 takes the lock before running `/pr-gate` on whichever screen passes |
-| Last updated (Madrid) | 2026-11-28 12:47 |
+| Status | `taken` (`free` / `taken`) |
+| Owner (person + session) | Jordi · Claude Code loop-1 session, taken 12:58 on Jordi's request, for the fast gate |
+| Attempt | Fast gate for whichever of 005 / 006 passes its 2-round screen first (005 [report](experiments/005-risk-reversal.md), 006 [plan](.claude/tasks/006-fit-budget-ladder.md)) |
+| HappyRobot branch | `coach-005-risk-reversal` (branch id 01a221f7-b21f-74fd-affb-8f6629b74de0, commit 01a221f7-b22b-7c2a-bfec-9da80e2c9caa); `coach-006-budget-ladder` (01a221f6-5732, commit 01a221f6-5737) owned by the revenue-anatomy session |
+| Started (Madrid) | 2026-11-28 12:58 |
+| Current step | 005 screen launching (2 rounds × 47); 006 screen running in its own session |
+| Next action | Score both screens with coach/score.py vs live 002, then `/pr-gate <NNN> fast` on the one that beats live |
+| Last updated (Madrid) | 2026-11-28 12:58 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
