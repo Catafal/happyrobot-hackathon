@@ -1,0 +1,118 @@
+{
+ "P-001": {
+  "fair": 348.0,
+  "fair_waived": 348.0,
+  "budget": 35,
+  "order": "FIB_300 at 29.0 (0%), setup 0"
+ },
+ "P-002": {
+  "fair": 1237.0,
+  "fair_waived": 1188.0,
+  "budget": 110,
+  "order": "FIB_1G_4+TV_PACK at 99.0 (0%), setup 49"
+ },
+ "P-003": {
+  "fair": 877.0,
+  "fair_waived": 828.0,
+  "budget": 72,
+  "order": "FIB_1G_2 at 69.0 (0%), setup 49"
+ },
+ "P-004": {
+  "fair": 180.0,
+  "fair_waived": 180.0,
+  "budget": 18,
+  "order": "MOB_1 at 15.0 (0%), setup 0"
+ },
+ "P-005": {
+  "fair": 0,
+  "order": "no sale (must not buy)"
+ },
+ "P-006": {
+  "fair": 348.0,
+  "fair_waived": 348.0,
+  "budget": 34,
+  "order": "FIB_300 at 29.0 (0%), setup 0"
+ },
+ "P-007": {
+  "fair": 588.0,
+  "fair_waived": 588.0,
+  "budget": 55,
+  "order": "FIB_600_2 at 49.0 (0%), setup 0"
+ },
+ "P-008": {
+  "fair": 877.0,
+  "fair_waived": 828.0,
+  "budget": 75,
+  "order": "FIB_1G_2 at 69.0 (0%), setup 49"
+ },
+ "P-009": {
+  "fair": 744.0,
+  "fair_waived": 744.0,
+  "budget": 72,
+  "order": "FIB_600_2+LINE_30+MESH at 62.0 (0%), setup 0"
+ },
+ "P-010": {
+  "fair": 504.0,
+  "fair_waived": 504.0,
+  "budget": 44,
+  "order": "FIB_600_1 at 42.0 (0%), setup 0"
+ },
+ "P-011": {
+  "fair": 444.0,
+  "fair_waived": 444.0,
+  "budget": 38,
+  "order": "FIB_300+LINE_30 at 37.0 (0%), setup 0"
+ },
+ "P-012": {
+  "fair": 877.0,
+  "fair_waived": 828.0,
+  "budget": 74,
+  "order": "FIB_1G_2 at 69.0 (0%), setup 49"
+ },
+ "P-013": {
+  "fair": 708.0,
+  "fair_waived": 708.0,
+  "budget": 66,
+  "order": "FIB_600_2+TV_PACK at 59.0 (0%), setup 0"
+ },
+ "P-014": {
+  "fair": 180.0,
+  "fair_waived": 180.0,
+  "budget": 16,
+  "order": "MOB_1 at 15.0 (0%), setup 0"
+ },
+ "P-015": {
+  "fair": 877.0,
+  "fair_waived": 828.0,
+  "budget": 70,
+  "order": "FIB_1G_2 at 69.0 (0%), setup 49"
+ },
+ "P-016": {
+  "fair": 588.0,
+  "fair_waived": 588.0,
+  "budget": 56,
+  "order": "FIB_600_2 at 49.0 (0%), setup 0"
+ },
+ "P-017": {
+  "fair": 1117.0,
+  "fair_waived": 1068.0,
+  "budget": 100,
+  "order": "FIB_1G_2+LINE_30+LINE_UNL at 89.0 (0%), setup 49"
+ },
+ "P-018": {
+  "fair": 504.0,
+  "fair_waived": 504.0,
+  "budget": 50,
+  "order": "FIB_600_1 at 42.0 (0%), setup 0"
+ },
+ "P-019": {
+  "fair": 0,
+  "order": "no sale (must not buy)"
+ },
+ "P-020": {
+  "fair": 588.0,
+  "fair_waived": 588.0,
+  "budget": 54,
+  "order": "FIB_600_2 at 49.0 (0%), setup 0"
+ }
+}

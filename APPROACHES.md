@@ -81,4 +81,5 @@ Hypotheses with evidence but no attempt number. Full evidence in the [backlog](e
 | Conversion funnel of live 002 (`coach/funnel.py`, 30 losses double-coded, 27/30 agree) | Jordi (coach session) | Done | [conversion funnel](experiments/000-conversion-funnel.md) |
 | Fast-lane deploy process + `/pr-gate` | Jordi | Done | [CHANGELOG v5](CHANGELOG.md) |
 | 007 · Diagnostic Northstars: 5 judge criteria, one per funnel loss code, on a never-merged copy of live (`coach-007-diag-northstars`, not created yet) to auto-label why each run is lost | Jordi (Northstar-strategy session) | Plan waiting on Jordi's review; needs the lock or loop-1's OK | [plan](.claude/tasks/007-diag-northstars.md) |
+| Loss anatomy of live 008b on the organizers' own public runs (40 runs, 2 blind coders, 37/40 agree). Scorer buyers = our P- with BlueWave objections in 16/20; top causes: bare "I don't have that detail" (≈2,300/round), competitor rule discounting when list fits | Jordi (coach session) | Done 15:00 | [loss anatomy](experiments/000-loss-anatomy-008b.md) |
 | Leaderboard dashboard (`dashboard/`) | — | Done (committed in 69b0803) | [dashboard](dashboard/README.md) |
