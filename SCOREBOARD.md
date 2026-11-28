@@ -2,7 +2,7 @@
 
 ## Development deployment
 
-Live: **v11 · 008b forced ladder (cap 10) + competitor price**, merge commit `01a22244-7cda-7628-acf9-92f769d0eb09` ("Deployment 9d0eb09"), deployed 14:08 Madrid via fast lane, see [CHANGELOG v11](CHANGELOG.md). Previous live: v9 `01a22238-26fd-74b5-8eca-530bc4a2673d` (010 cap hotfix).
+Live: **v12 · rolled back to 010 (002 + cap-10 hotfix)**, merge commit `01a2226c-3afe-77e6-9063-a680d67c18ca` ("Deployment 67c18ca"), 14:50 Madrid, after the BlueWave set showed 008b losing 941 EUR/round on BlueWave buyers. See [CHANGELOG v12](CHANGELOG.md). Previous: v11 008b `01a22244-7cda`.
 
 ## Internal results
 

@@ -10,16 +10,16 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | --- | --- |
 | Status | `taken` (`free` / `taken`) |
 | Owner (person + session) | Jordi · Claude Code "approaches" session, taken 14:33 for the BlueWave test set |
-| Attempt | BlueWave generated set W-01..W-16 (new catalog, gate-only) + 008b vs 010 on it, 2 rounds each |
-| HappyRobot branch | `coach-008b-ladder10-competitor`, `coach-010g-remeasure` (tests added, no agent change) |
+| Attempt | BlueWave set done; rollback 012 deployed; 008c (008b without the competitor line) screening on W + public + holdout |
+| HappyRobot branch | `coach-012-rollback-010` (01a2226b-77ab, merged), `coach-008c-ladder10-only` (01a2226c-8328, commit 01a2226c-832a) |
 | Started (Madrid) | 2026-11-28 14:33 |
-| Current step | Generating W- buyers |
+| Current step | 14:51 live = 010 again (rollback). 008c runs launching (32 W + 54 P/H) |
 | Next action | Create W tests on both branches, run 2 x 16 each, score |
 | Last updated (Madrid) | 2026-11-28 14:33 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
-- `development-branch` head = live development deployment = merge commit `01a22244-7cda-7628-acf9-92f769d0eb09` ("Deployment 9d0eb09", attempt 008b), verified 2026-11-28 14:09. Fork new candidates from it. Previous: 01a22238-26fd (010 hotfix), 01a221cd-adfd (002).
+- `development-branch` head = live development deployment = merge commit `01a2226c-3afe-77e6-9063-a680d67c18ca` ("Deployment 67c18ca", attempt 012 = rollback to 010), verified 2026-11-28 14:51. Previous: 01a22244-7cda (008b), 01a22238-26fd (010).
 
 ## Deploy queue (fast lane until 15:15, see CLAUDE.md loop step 6)
 

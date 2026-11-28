@@ -4,6 +4,12 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v12 · 14:50 · rolled back to 010 · attempt 012
+made by:  coach (approaches session), rollback approved by Jordi in chat
+branch:   `coach-012-rollback-010` (01a2226b-77ab-7b95-a400-8fd4726911a3), commit 01a2226b-95b7-7677-8ce9-af0e624d7fab = revert of merge 01a22244-7cda (008b). HappyRobot PR #5 -> merge commit 01a2226c-3afe-77e6-9063-a680d67c18ca, "Deployment 67c18ca" (published, 100%). Verified: live commit = development-branch head. Agent = 010 (002 + cap-10 hotfix).
+why:      New BlueWave generated set W-01..W-16 (post-13:45 market, gate-only): 008b 1,881.6 vs 010 2,822.4 EUR/round on the 12 BlueWave buyers, controls equal. 008b's competitor line makes 45 the target, so it always quotes 10% (44.10) and converts fewer (13/32 vs 16/32). On the morning buyers 008b led 010 by 590 (public only). [Evidence](experiments/008b-ladder10-competitor.md#bluewave-set-w-01w-16-008b-vs-010-14331446).
+next:     008c = 008b without the competitor line (ladder 5 -> 10), screening on W + public + holdout; deploy only if it beats 010 on both by 15:50.
+
 ## v11 · 14:08 · deployed (fast lane) · experiment 008b
 made by:  coach (approaches session), deploy approved by Jordi in chat
 branch:   `coach-008b-ladder10-competitor` (01a22238-796b), tested commit 01a22238-796f-7c73-8bda-19912a6096d8; rebased onto live 010 as `coach-008b-release` (01a22243-efa5, commit 01a22243-efcb, Prompt conflict resolved to 008b's side) -> HappyRobot PR #4 -> merge commit 01a22244-7cda-7628-acf9-92f769d0eb09, "Deployment 9d0eb09".
