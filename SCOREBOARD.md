@@ -30,4 +30,6 @@ Record the displayed score and rank once the scoreboard refreshes after a deploy
 
 | Observed at (Madrid) | Displayed team rank | Displayed EUR | Scored commit or refresh time, if shown | Observation source |
 | --- | ---: | ---: | --- | --- |
-| Pending first observation | — | — | — | — |
+| ~13:05–13:30 (exact time not noted) | not noted | ~6,100 | Board did not show it; live was 002 `01a221cd-adfd` (morning buyers) | Jordi, in chat |
+| ~14:00 (exact time not noted) | not noted | 5,445 (9 orders, 40% conversion, €681 avg) | Not shown; first board after the 13:45 BlueWave re-score. Live was 002 until 13:55, then 010, so it scored one of them. 8 × 681 ≈ 5,445 suggests 1 of 9 orders counted 0 (not confirmed) | Jordi, in chat |
+| 15:12 | not noted | 7,824 (12 orders, 60% conversion, €652 avg) | Not shown. 008c went live at 15:10 and the board refreshes about every 15 minutes, so this most likely scored **010** `01a2226c-3afe` (live 14:50–15:10). Confirm 008c on the next refresh | Jordi, in chat |
