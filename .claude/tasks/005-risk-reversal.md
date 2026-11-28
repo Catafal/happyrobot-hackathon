@@ -1,6 +1,6 @@
 # Plan · Attempt 005 · no-commitment reassurance after an unanswerable question
 
-Status: **draft, waiting for Jordi's review.** Lock taken (HANDOFF.md, commit 72db226). No HappyRobot write yet.
+Status: **parked (12:42).** Per Jordi at 12:39, 006 fit-the-budget ladder takes the next slot. 004's similar objection section showed no lift and made P-016/P-010 hedge more ([004 retro](../../experiments/004-price-guard-objections.md#retro)). Re-check this hypothesis against that retro before reviving it. Lock taken (HANDOFF.md, commit 72db226). No HappyRobot write yet.
 Written 2026-11-28 ~12:20 Madrid. Input: [000-decision-points.md](../../experiments/000-decision-points.md) (D1–D3), re-coded on live 002 runs.
 Evidence: [experiments/005-risk-reversal.md](../../experiments/005-risk-reversal.md).
 

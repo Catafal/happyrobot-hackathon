@@ -13,9 +13,9 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Attempt | 005 · decision points on live 002 (slug set after diagnosis), input [000-decision-points](experiments/000-decision-points.md) |
 | HappyRobot branch | none yet, will be `coach-005-<slug>` forked from `development-branch` head 01a221cd-adfd-7a9e-a251-b86fcaf78cf5 |
 | Started (Madrid) | 2026-11-28 12:03 |
-| Current step | Read-only: re-coding D1–D3 rates on live 002 runs before picking the hypothesis |
-| Next action | Write the 005 plan, get Jordi's review, then fork the branch |
-| Last updated (Madrid) | 2026-11-28 12:03 |
+| Current step | 005 plan written (.claude/tasks/005-risk-reversal.md), parked: per Jordi 12:39, 006 fit-the-budget ladder goes first (004 objections section showed no lift) |
+| Next action | Wait for Jordi to confirm the order; run the fast gate on 006 if its screen passes. No coach-005 fork until then |
+| Last updated (Madrid) | 2026-11-28 12:42 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
