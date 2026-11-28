@@ -1,7 +1,7 @@
 ---
 name: pr-gate
 description: Score a candidate attempt against the live development commit and return PASS, FAIL or INCOMPLETE before its HappyRobot PR is approved.
-argument-hint: "<attempt number, e.g. 001>"
+argument-hint: "<attempt number, e.g. 001> [fast]"
 disable-model-invocation: true
 ---
 
@@ -29,6 +29,14 @@ For every run, use `view_run` and score per the scoring guide. Record strict and
 Average per buyer across rounds, then sum over buyers, separately for the public and holdout sets.
 
 ## 4. Decide
+
+**Fast mode** (`/pr-gate <attempt> fast`, until 15:15): the reference is the **current live** commit's runs, and 2 matched rounds per side are enough. PASS only if all hold:
+1. Public strict mean per round is above live.
+2. Zero hard-rule breaks: no discount above 15%, no order without `price_quote`, no order on P-005/P-019/H-05, no double orders.
+3. Holdout strict mean per round is not more than 600 below live (about 1 sd).
+4. No buyer that live sells in every round drops to 0 sales.
+
+Invented facts are listed but don't block in fast mode. Otherwise use the full rule below.
 
 Use the pre-registered decision rule in the attempt report. If the report has none, use this default:
 

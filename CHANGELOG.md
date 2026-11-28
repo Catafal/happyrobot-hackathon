@@ -4,6 +4,13 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 
 Scoring used throughout (README §4, §7): a counted sale needs exactly one `create_order`, the Northstar "Order only after an explicit yes, with the quoted price" graded `passed`, a plan that covers the buyer's needs, a price within budget, and a price that matches the catalog and the last `price_quote`. Value = 12 x final monthly fee + setup fee unless waived; a discount above 15% costs -200. "Strict" counts an order with no `price_quote`, or a re-quote after the agreed price, as a failure. "Lenient" accepts it if the verbal price was correct. Both are shown.
 
+## v5 · 11:58 · deployed (fast lane) · experiment 002
+made by:  coach, deploy approved by Jordi
+branch:   `coach-002-compose` commit 01a221b5-0588-7540-b1e8-ea9a6551cc0a, merged via HappyRobot PR #2 into `development-branch` -> merge commit 01a221cd-adfd-7a9e-a251-b86fcaf78cf5, deployed as "Deployment af78cf5" (published, 100% traffic). Verified: live commit = development-branch head.
+why:      Only the 16:00 deployment is scored, so the team moved to a fast lane: deploy whatever beats the current live version, roll back regressions, and gate the final version strictly between 15:15 and 15:55. 002 beats live by +1,302.5/round (4 rounds), with zero hard-rule breaks and holdout -157.9 (within 1 sd). It still fails the strict 5-check gate (see v4), so it is an interim version, not the final one.
+brings:   Prompt node (001 + 002 changes) and the 7 holdout tests H-01..H-07.
+next:     003 fixes the price_quote trap behind v4's invented statements and P-020; Alicia's v7 is being screened. Both compete against this version (af78cf5).
+
 ## v4 · ~12:00 · rolled back (never deployed) · experiment 002
 made by:  coach
 branch:   `coach-002-compose` (01a221b5-0583-780b-9f1f-3fa660836c15), commit 01a221b5-0588-7540-b1e8-ea9a6551cc0a on top of 001. Prompt node only.

@@ -13,13 +13,22 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Attempt | 002 · [compose before discount](experiments/002-compose-before-discount.md) (001 discarded, see [results](experiments/001-results.md)) |
 | HappyRobot branch | `coach-002-compose` (branch id 01a221b5-0583-780b-9f1f-3fa660836c15, commit 01a221b5-0588-7540-b1e8-ea9a6551cc0a) |
 | Started (Madrid) | 2026-11-28 ~11:35 |
-| Current step | 002 scored: gate FAIL (public +1,302.5 vs 1,464 needed; holdout 766.6 < 924.5; P-020 2/4; invented statements). Not deployed |
-| Next action | Next candidate per CHANGELOG v4 `next` (one of each extra, base plan meets speed need, worked examples). `/coach-retro 001` and `002` owed |
-| Last updated (Madrid) | 2026-11-28 11:55 |
+| Current step | 002 deployed via fast lane at 11:58 (Deployment af78cf5, commit 01a221cd-adfd) |
+| Next action | Take the top of the deploy queue and run `/pr-gate <NNN> fast` against af78cf5 |
+| Last updated (Madrid) | 2026-11-28 11:58 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
-- `development-branch` head = live development deployment = commit `01a21e91-2a7a-789b-8233-4a53f86c92a4` ("Deployment 86c92a4"), checked 2026-11-28.
+- `development-branch` head = live development deployment = merge commit `01a221cd-adfd-7a9e-a251-b86fcaf78cf5` ("Deployment af78cf5", attempt 002), checked 2026-11-28 11:58. Fork new candidates from it.
+
+## Deploy queue (fast lane until 15:15, see CLAUDE.md loop step 6)
+
+Add a row when a 1-round screen beats live. The lock holder takes the top row.
+
+| Candidate | Branch and commit | Owner | Screen EUR vs live | Status |
+| --- | --- | --- | --- | --- |
+| 003 · price_quote trap fix (one of each extra, base plan meets speed, worked examples) | to be forked from `development-branch` | Coach session | — | To build |
+| exp-3 v7 · list first, cheapest combo, discount last | `coach-exp-3` 01a221bc-a959-7a25-b33c-3b73a50a0f88 | Alicia | screen being scored | Screening |
 
 ## Waiting on teammates
 

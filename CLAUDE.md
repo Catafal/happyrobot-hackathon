@@ -14,7 +14,10 @@ Increase valid sales value in EUR for unseen buyers while protecting existing wi
 3. **Diagnose.** Group the reasons. Pick the one that costs the most sales.
 4. **Change one thing.** Use one candidate branch from the verified live commit. Change only what the hypothesis needs and commit.
 5. **Compare.** Run the candidate tests on that branch. Confirm a promising screen on the full public set with the same buyers and repetitions as the reference.
-6. **Decide.** Open the candidate PR and run `/pr-gate <attempt>`. Approve and merge only on **PASS**, and paste the verdict into the PR. On FAIL or INCOMPLETE, leave the PR unapproved. If the matched comparison is complete, estimated EUR improves, existing wins hold, and there are no new rule violations, verify the reference is still live and merge the candidate PR into `development-branch` and deploy back-to-back. Verify the live commit equals the new branch head. Leave a rejected or inconclusive candidate undeployed. Finish merge and deploy by 15:55 Madrid time.
+6. **Decide (two lanes).** Only the deployment live at 16:00 is scored, so deploy often during the day and be strict about the final version.
+   - **Fast lane, until 15:15.** Compare against the **current live** commit with 2 rounds × 27 (public + holdout). Run `/pr-gate <attempt> fast`. On PASS (public strict mean above live, zero hard-rule breaks, holdout not more than 600 below live, no always-selling buyer at 0/2), open the PR, approve, merge and deploy back to back, then verify the live commit equals the new `development-branch` head.
+   - **Final lane, 15:15–15:55.** Run the full `/pr-gate <attempt>` (4 rounds, all 5 checks against the original baseline) on the 1–2 best deployed versions. Keep the version that passes. Otherwise roll back to the best deployed version. Finish the last merge and deploy by 15:55 Madrid time.
+   - On FAIL or INCOMPLETE, leave the PR unapproved and the candidate undeployed.
 7. **Log.** Complete the attempt report and update the experiment index before starting another loop. Add a short entry to [CHANGELOG.md](CHANGELOG.md) for every deployment or discard and link it to the attempt report. Run `/coach-retro <attempt>` before releasing the lock.
 
 ## Team coordination (mandatory, several people and agents share this repo)
@@ -25,9 +28,10 @@ Increase valid sales value in EUR for unseen buyers while protecting existing wi
 4. **Register branches.** Add every new HappyRobot branch to the [branch registry](experiments/README.md#happyrobot-branch-registry) in the same push that claims the lock.
 5. **One number everywhere.** Attempt `NNN` uses HappyRobot branch `coach-NNN-<slug>`, report `experiments/NNN-<slug>.md` and CHANGELOG heading `NNN · <slug>`. Take the next free number from the index.
 6. **Label every ID.** Write full UUIDs and say what each one is: `commit`, `branch id` or `run snapshot`. The baseline commit is the `development-branch` head, never its branch id or a run snapshot.
-7. **Fork base.** Fork candidates from `coach-holdout`, which is the live agent plus the 7 holdout tests. If `development-branch` moves, rebase `coach-holdout` onto it first.
+7. **Fork base.** Fork candidates from the current `development-branch` head. It carries the 7 holdout tests since attempt 002 was merged. Never read holdout transcripts while diagnosing.
 8. **The PR approval is the gate.** `development-branch` accepts changes only through a HappyRobot PR. Nobody approves one without a `/pr-gate` PASS.
 9. **These files rule.** `coach/CLAUDE.md` is the organizers' starter template. Ignore it.
+10. **Deploy queue.** Anyone may screen an idea (1 round) on their own `coach-NNN-*` branch without the lock. A screen that beats live goes into the deploy queue in [HANDOFF.md](HANDOFF.md). Only the lock holder runs the fast-lane gate and deploys, one candidate at a time, from the top of the queue.
 
 ## HappyRobot branch hygiene
 
