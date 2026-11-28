@@ -16,7 +16,8 @@ Live now: **002 · compose before discount**, commit `01a221cd-adfd-7a9e-a251-b8
 | exp-3 | Facts + order only after explicit yes + no-commitment price; v7 = list first, cheapest combo, discount last | Alicia | `coach-exp-3` | Screening v7 (in deploy queue) · **no report yet** | pending | [HANDOFF queue](HANDOFF.md) |
 | 001 | Process matches company_docs | Jordi | `coach-001-docs` | Discarded | +€481.6 public, +€214.2 holdout | [001](experiments/001-process-matches-docs.md) |
 | 002 | Compose before discount (on top of 001) | Jordi | `coach-002-compose` | **Deployed (fast lane)** | +€1,302.5 public, −€157.9 holdout | [002](experiments/002-compose-before-discount.md) |
-| 003 | price_quote trap fix (one of each extra, base plan meets speed, worked examples) | Coach | not forked yet | Queued | — | [HANDOFF queue](HANDOFF.md) |
+| 003 | Repeated-extra trap only (one of each extra, base plan meets speed); narrowed after 004 found the discount_pct guard EUR-neutral | Coach (deep-loop session) | not forked yet (will fork from `coach-genholdout`) | Queued, waiting for the lock | — | [HANDOFF queue](HANDOFF.md) |
+| gen-holdout | 20 generated buyers from the public template (stand-in for unseen buyers); 002 bar 6,599.5/round, detectable ~674 over 3 rounds | Coach (deep-loop session) | `coach-genholdout` | Ready to use as a gate | 002: 6,599.5 generated | [generated holdout](experiments/000-generated-holdout.md) |
 | 004 | Price guard in tool descriptions (H1) + objection handling (H3) | Jordi (revenue-anatomy session) | `coach-004-price-guard` | Screening (S1, 1 round × 27 vs live) | pending | [004](experiments/004-price-guard-objections.md) |
 | 005 | Decision points on live 002 (slug after diagnosis) | Jordi (loop-1 session, holds lock) | not forked yet | Diagnosing | — | [decision points](experiments/000-decision-points.md) |
 
