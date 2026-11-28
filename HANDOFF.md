@@ -8,14 +8,14 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 
 | Field | Value |
 | --- | --- |
-| Status | `free` (`free` / `taken`) |
-| Owner (person + session) | none. Released by the approaches session at 15:11 after deploying 008c |
-| Attempt | — (last: 008c deployed 15:10, [report](experiments/008b-ladder10-competitor.md#008c-008b-without-the-competitor-line-14501509--deployed-1510)) |
-| HappyRobot branch | — |
-| Started (Madrid) | — |
-| Current step | — |
-| Next action | Final lane 15:15–15:55: gate the final version against 010 / a re-measure under the new catalog (the morning baseline no longer compares). Rollback target if needed: 010 = 01a2226c-3afe |
-| Last updated (Madrid) | 2026-11-28 15:11 |
+| Status | `taken` (`free` / `taken`) |
+| Owner (person + session) | Jordi · Claude Code "approaches" session, taken 15:26 to roll back to 010 |
+| Attempt | 015 rollback to 010 (official: 010 7,824 at the 15:00 snapshot vs 008c ~4,200 at 15:15) |
+| HappyRobot branch | `coach-015-rollback-010` (to be created from development-branch) |
+| Started (Madrid) | 2026-11-28 15:26 |
+| Current step | Reverting 008c |
+| Next action | PR, deploy, verify; then diagnose official 008c vs 010 runs |
+| Last updated (Madrid) | 2026-11-28 15:26 |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
