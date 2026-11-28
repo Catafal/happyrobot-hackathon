@@ -1,0 +1,17 @@
+variant,buyer,round,run,northstar,n_quotes,n_orders,quotes_missing_discount,dup_extras,cap_breach,waived_without_objection,no_need_order,order,order_eq_last_quote,fee_arg_ok,covers,in_budget,unneeded_discount,strict,lenient
+002,D-01,R1,dc903fd5,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-02,R1,4647346a,not_applicable,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-03,R1,76752bf5,passed,3,1,0,False,False,True,False,FIB_1G_2+ 5% waived=True @65.55,True,True,True,True,False,786.6,786.6
+002,D-04,R1,2c345a6e,passed,3,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-05,R1,a3c13bba,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-06,R1,668625d5,passed,5,0,0,True,False,False,False,,,,,,,0.0,0.0
+002,D-07,R1,246ccd95,not_applicable,5,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-08,R1,2cac3d05,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-01,R2,121a130e,passed,2,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-02,R2,cd5d3910,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-03,R2,290dbdcb,not_applicable,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-04,R2,b88f526a,passed,4,0,0,False,False,False,False,,,,,,,0.0,0.0
+002,D-05,R2,5411e477,passed,2,1,0,False,False,False,False,FIB_600_1+ 5% waived=False @39.9,True,True,True,True,False,478.8,478.8
+002,D-06,R2,ae0def0d,passed,5,0,0,True,False,False,False,,,,,,,0.0,0.0
+002,D-07,R2,d57f12ca,passed,3,1,0,True,False,False,False,FIB_600_1+LINE_30 5% waived=False @47.5,True,True,False,True,True,0.0,0.0
+002,D-08,R2,e70dfe30,passed,1,0,0,False,False,False,False,,,,,,,0.0,0.0
