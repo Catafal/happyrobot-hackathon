@@ -114,3 +114,16 @@ If 001 holds up on a second holdout pass, merge and deploy it. It already remove
 - 0 Northstar fails in 54 runs.
 - **Gaps fixed:** P-020 2/2 at 50 € (the permanent FIB_600_1 + LINE_30 option), P-014 1/2, H-01 1/2, H-04 2/2, H-07 1/2.
 - **Regressions vs 001/002:** P-006 0/2, P-010 0/2, P-009 0/2. These need reading with `view_run` before the next version.
+
+## Update · coach-combo-gaps v2 (runs on commit `01a221ce`, 2 runs per test)
+
+| Set | combo v2 | combo v1 | baseline | 001 | 002 |
+|---|---|---|---|---|---|
+| Public | **27/40 · 68% · 31.5 €/run** | 48% · 22.8 | 46% · 20.6 | 49% · 24.0 | 54% · 26.2 |
+| Holdout | **7/14 · 50% · 25.2 €/run** | 43% · 21.4 | 29% · 11.0 | 36% · 18.1 | 25% · 9.1 |
+
+- 0 Northstar fails in 54 runs.
+- **v1 regressions fixed:** P-006, P-009, P-010 all 2/2 (calls/texts and mesh facts; one question per turn; lead with what you know). P-014 2/2 too.
+- **Holdout:** H-01 2/2 at 74 €, H-02 2/2, H-03 2/2, H-04 1/2; H-05/H-07 correct no-sale, H-06 still 0.
+- **Small drops:** P-001 and P-020 1/2 (noise level at 2 runs).
+- First branch to beat every other branch on both sets. Not merged or deployed yet.

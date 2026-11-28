@@ -2,6 +2,28 @@
 
 One entry per change your coach deployed or rolled back, newest first. Judges read this for the coach-loop mark (25%).
 
+## combo-gaps v2 · 12:20 · not deployed (branch coach-combo-gaps, test runs on commit 01a221ce)
+made by:  coach
+evidence: the 3 v1 regressions, read with view_run:
+          - P-006: buyer asks "who is this?" -> agent answers and asks two questions at once; buyer hangs up.
+          - P-010: "are calls and texts included?" -> "no allowance listed"; buyer drops the plan.
+          - P-009: "will mesh reach the kids' rooms?" -> "I can't guarantee coverage"; buyer leaves.
+change:   prompt, on top of v1:
+          - facts: every mobile line is a normal phone line, calls and texts are not charged on top (docs: no
+            other fees); MESH adds 2 WiFi points to the router (3 in total), made for big / multi-floor homes.
+          - lead with what you do know; never open with "I can't confirm / can't guarantee".
+          - opening: say who and why in one sentence, then one short question, never two.
+          - answer follow-ups on the same doubt with another fact; accept a clear no, never ask twice.
+result:   2 runs per test, 0 Northstar fails in 54 runs.
+          public:   27/40 sales = 68%, 31.5 €/run   (v1 48% / 22.8 · 001 49% / 24.0 · 002 53% / 25.9 · dev 46% / 20.6)
+          holdout:  7/14 sales = 50%, 25.2 €/run   (v1 43% / 21.4 · 001 36% / 18.1 · baseline 29% / 11.0)
+          fixed:    P-006 2/2, P-009 2/2, P-010 2/2 (all 0/2 in v1); P-014 2/2, P-003 2/2; H-01 2/2 at 74 €
+          slight drops: P-001 1/2, P-020 1/2 (both 2/2 in v1, within noise at 2 runs)
+          holdout:  H-01 2/2, H-02 2/2, H-03 2/2, H-04 1/2, H-05 0/2 (correct no-sale), H-06 0/2,
+                    H-07 0/2 (buyer declines without coverage/slot confirmation; no push)
+decision: best result on both sets so far, no Northstar fails, no pushing. Ready to merge + deploy into
+          development-branch in one step; waiting for a human OK first (2 runs per test is a small sample).
+
 ## PB-1 facts first · 12:00 · not deployed (branch coach-exp-4-pb1-facts from v5, commit 01a221c4-1e24)
 made by:  coach
 evidence: objection inventory over 80 v4/v5 runs (coach/analysis/objections.md, objections.csv). Biggest leak:
