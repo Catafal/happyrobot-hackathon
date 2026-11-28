@@ -7,7 +7,7 @@
 | Reference HappyRobot commit | `development-branch` head = live 010 (rollback 012), merge **commit** 01a2226c-3afe-77e6-9063-a680d67c18ca ("Deployment 67c18ca") |
 | Candidate branch and commit | `coach-013-unknown-detail` (**branch id** 01a22271-1125-730d-9665-563cdc8f1658), **commit** 01a22271-1128-7069-b7b0-0d58230820e5. Reference runs: `coach-013-live-ref` (**branch id** 01a22271-1ad6-7bf1-a1e2-6e322bd986a2, = live 010 + SCORE-P tests) |
 | Lock | Not held (approaches session holds it for 008c). Screen only, rule 10. No merge or deploy from this attempt |
-| Decision | **Discarded (screen)**: gate check 4 fails (4 invented claims, both checkers agree). Not queued, not deployed. Live stays 010 |
+| Decision | 013 **discarded** (4 invented claims); 013b **discarded** (4,579 vs live 5,283). Nothing queued or deployed. Live stays 010 |
 
 ## Evidence
 
@@ -107,3 +107,16 @@ Per buyer (candidate − reference, EUR/round): P-008 +414, P-012 +414, P-009 +3
 - The can't-confirm list now also names "call minutes or whether calls are included, future prices or price guarantees".
 
 **Predictions (15:25, before runs):** 0 invented claims (both checkers); EUR on SCORE-P × 2 not below live-ref 5,283.2; P-009 still sells ≥ 1/2. Same gate as 013. Reference = the same live-ref rows (2 rounds).
+
+**013b results (SCORE-P × 2, [rows R1](data/013b-orders-R1.tsv), [R2](data/013b-orders-R2.tsv), [per run](data/013b-scores.txt), [claims](data/013b-claims.tsv)):**
+
+| | Strict EUR/round | Rounds | Sales/round | "Unknown" turns |
+|---|---:|---|---:|---:|
+| 013b | **4,579.1** | 5,258.2 / 3,900.0 | 8.5 | 29 |
+| 013 | 6,106.3 | 6,517.0 / 5,695.6 | 10.0 | 24 |
+| live 010 (live-ref) | 5,283.2 | 4,633.0 / 5,933.4 | 8.5 | 24 |
+
+- 2 Northstar failures (P-016 R2, P-017 R2: create_order before the explicit yes), 1 under-covering order (P-009 R1: FIB_600_1 + LINE_UNL + MESH = 2 lines for a 3-line need), 2 unneeded 5% discounts (P-012 R1, P-016 R1).
+- **Decision: discarded.** Gate check 1 fails (below live by 704/round). Fact-check result does not change it.
+
+**Line of work, overall.** Of 013 and 013b, only 013 beat live (+823/round, within noise), and it invents facts. Telling the agent to describe quotes carefully cost sales and order discipline instead (013b). The unknown-detail loss is real (24% of runs), but two prompt variants did not move the number of "unknown" turns. The remaining lever is outside these prompts: the sources hold no channel lists, upload, ping or call figures. Live stays 010 (01a2226c-3afe).

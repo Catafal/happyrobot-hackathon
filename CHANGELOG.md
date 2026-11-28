@@ -12,6 +12,7 @@ evidence: [loss anatomy](experiments/000-loss-anatomy-008b.md): UNKNOWN_DETAIL i
 change:   Prompt: the "don't have that detail" sentence becomes an answer map (TV pack, mesh, no other fees, no commitment at list; admit only true unknowns once). get_catalog description says when to call it and what it returns.
 result:   SCORE-P (organizers' specs) × 2: 6,106.3 vs live 5,283.2 (+823, within noise). P-009 +1 sale, P-013 still 0 (series content unknown). "Unknown" turns unchanged (24 vs 24). 4 invented claims (both checkers): two wrong €54 descriptions, "permanently", "calls are included".
 decision: Discarded: 0-invented-claims gate fails. Live stays 010. [Report](experiments/013-unknown-detail.md).
+013b:     same branch, commit 01a22272-08c7: describe quotes only from price_quote args, calls/guarantees as can't-confirm. SCORE-P × 2: 4,579.1 vs live 5,283.2, 2 orders before the yes. Discarded.
 
 ## v14 · 15:27 · rolled back to 010 · attempt 015
 made by:  coach (approaches session), requested by Jordi in chat ("get at least 7.8k again")

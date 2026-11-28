@@ -1,0 +1,106 @@
+buyer	round	kind	sentence
+P-001	R1	FACT	It’s €3 less than you pay today, with no commitment—would you like me to set up Fiber 300 at €29/month?
+P-001	R1	FACT	Fiber 300 plan gives you 300 Mb for €29/month, with no setup fee or other charges.
+P-001	R1	FACT	Installation is in 48 hours in covered areas.
+P-002	R1	UNKNOWN	The TV pack includes sports and movies; I can’t confirm a specific channel list, including football.
+P-002	R1	UNKNOWN	I can’t confirm the specific football channels, so I don’t want to promise that.
+P-002	R1	FACT	At the quoted list price, there’s no commitment, and you can leave whenever you want; there are no other fees
+P-002	R1	FACT	installation is in 48 hours in covered areas.
+P-003	R1	FACT	There’s no setup fee or other fee, and at this list price there’s no commitment.
+P-003	R1	FACT	this requires a 12-month commitment, then returns to €74/month.
+P-003	R1	FACT	After 12 months, it returns to the €74/month list price.
+P-003	R1	FACT	Fiber 600 + 2 Lines at €49/month, with 600 Mb and 50 GB per line, no setup fee or commitment.
+P-004	R1	FACT	Mobile Only plan with one line and 50 GB for €15/month, with no setup fee or commitment. It keeps your number through free portability, and there are no other fees.
+P-006	R1	FACT	Fiber 300: 300 Mb fiber only for €29/month, with no setup fee or other fees. It’s suitable for browsing and streaming for one or two people, with no commitment.
+P-006	R1	UNKNOWN	I can’t confirm BlueWave’s price, but I can offer this confirmed price
+P-006	R1	UNKNOWN	€29 is the current list price, not a temporary discount, so I can’t guarantee future prices.
+P-006	R1	FACT	There are no installation or hidden fees: the monthly price is everything, and Fiber 300 has no setup fee.
+P-006	R1	FACT	Installation is in 48 hours in covered areas.
+P-007	R1	UNKNOWN	I can’t verify their pricing or why they offer it.
+P-007	R1	FACT	everything included, with free number portability and no setup fee.
+P-008	R1	FACT	I can offer €76.95/month for 12 months, then it returns to €81, with a 12-month commitment.
+P-009	R1	FACT	The monthly price is €55, with no setup fee or other fees.
+P-009	R1	FACT	Yes, €55 is the monthly list price for Fiber 600 + 1 Line, the extra 30GB line, and WiFi mesh; it isn’t a temporary discount.
+P-009	R1	UNKNOWN	I can’t confirm how BlueWave’s mesh compares
+P-009	R1	FACT	Nimbus WiFi mesh includes two extra WiFi points and is designed for big homes and remote workers, helping address dead spots.
+P-009	R1	FACT	Installation is available within 48 hours in covered areas. At the €59 list price, there’s no commitment, so you can leave whenever you want and there’s no cancellation fee.
+P-010	R1	FACT	It’s €42/month, with no setup fee or other charges, and no commitment at list price.
+P-010	R1	UNKNOWN	I can’t confirm the upload speed. The quoted plan provides 600 Mb fiber and one mobile line with 30 GB
+P-010	R1	UNKNOWN	I can’t confirm the exact upload speed.
+P-010	R1	FACT	I can offer it at €39.90/month for 12 months, then it returns to €42, with a 12-month commitment.
+P-011	R1	FACT	This 10% discount requires a 12-month commitment; from month 13, it returns to the €42 list price.
+P-011	R1	FACT	Yes, €37.80 is fixed for the 12-month commitment... There are no other fees—the quoted monthly price is everything, and this plan has no setup fee.
+P-011	R1	UNKNOWN	I can’t confirm whether calls or texts are included.
+P-011	R1	FACT	There’s no activation fee; with the discount, the only condition is the 12-month commitment, and there’s no cancellation charge after that.
+P-012	R1	FACT	The €49 is a separate one-time setup fee for the 1 Gb plan; installation is completed within 48 hours in covered areas. The monthly price remains €69, with no other fees.
+P-012	R1	FACT	This 5% discount requires a 12-month commitment; from month 13, it returns to the €69 list price.
+P-013	R1	FACT	It’s €59 per month, with no other fees, and no commitment at this price.
+P-013	R1	UNKNOWN	I can’t confirm whether its channels and series are the same as BlueWave’s, as we don’t have their channel list.
+P-013	R1	UNKNOWN	I don’t have a channel list or details about specific series and streaming options.
+P-014	R1	FACT	Mobile Only: one mobile line with 50 GB for €15 per month, with no setup fee or other charges. Your number can be kept through free portability, and there’s no commitment at this price.
+P-014	R1	UNKNOWN	The catalog confirms 50 GB, but it doesn’t confirm whether calls are unlimited.
+P-014	R1	FACT	The €15 monthly price has no other fees or setup charge.
+P-015	R1	FACT	there’s no commitment at this price.
+P-015	R1	FACT	Installation is in 48 hours in covered areas.
+P-016	R1	FACT	There are no other fees, and there’s no commitment at this price.
+P-016	R1	FACT	The 5% discount requires a 12-month commitment; after month 13, it returns to €49.
+P-016	R1	FACT	Nimbus provides 600 Mb fiber, two mobile lines with 50 GB each, free number portability, and installation within 48 hours in covered areas
+P-016	R1	UNKNOWN	I can’t confirm BlueWave’s equivalent features.
+P-017	R1	FACT	There’s no commitment at this price, and mobile number portability is free.
+P-017	R1	FACT	Yes: €89/month is the final monthly price, with no other fees. Installation is included, takes 48 hours in covered areas, and there is a one-time €49 setup fee for this 1 Gb plan.
+P-018	R1	FACT	It’s €42 per month, with no other fees, and portability is free.
+P-018	R1	FACT	there are no other fees or monthly charges.
+P-018	R1	FACT	Installation is within 48 hours in covered areas.
+P-020	R1	FACT	It’s €49/month, with no setup fee or other fees, and no commitment.
+P-020	R1	FACT	We also install in 48 hours in covered areas, and there’s no commitment at this price.
+P-003	R2	UNKNOWN	Without mesh, I can’t confirm coverage through thick walls.
+P-003	R2	FACT	There’s no commitment at this price, and portability is free.
+P-003	R2	FACT	The mesh adds two extra points and is designed for big homes and thick walls.
+P-003	R2	FACT	the 5% discount requires a 12-month commitment, then the price returns to €74 from month 13.
+P-004	R2	FACT	with no setup fee or other fees. It keeps your number through free portability
+P-006	R2	FACT	with no setup fee or other fees. It’s suitable for browsing and streaming for one or two people, with no commitment.
+P-006	R2	FACT	It is the final monthly cost—there are no other fees, and there’s no commitment, so you can leave whenever you want.
+P-007	R2	FACT	Number portability is free, and there are no other fees.
+P-007	R2	FACT	Our €49 option gives 600 Mb fiber and two lines with 50 GB each, with no commitment and free portability.
+P-008	R2	UNKNOWN	I can’t confirm low latency, but it provides 1 Gb fiber and two unlimited-data lines.
+P-008	R2	UNKNOWN	I can’t confirm a latency figure, but this plan provides 1 Gb fiber and two unlimited-data lines.
+P-008	R2	FACT	I’ve waived the setup fee, so it’s €69/month with no other fees; at list price there’s no commitment.
+P-008	R2	FACT	The €69/month includes 1 Gb fiber and two unlimited-data mobile lines, with no TV or other fees. Installation is included; the setup fee has been waived.
+P-009	R2	UNKNOWN	I can’t confirm exact dead-spot coverage without assessing the house.
+P-009	R2	UNKNOWN	I can’t guarantee coverage in every room without assessing the house
+P-009	R2	FACT	The mesh is designed for big homes and includes two extra WiFi points
+P-009	R2	FACT	There’s no commitment at list price, so you can leave whenever you want.
+P-009	R2	FACT	The €62/month includes all three mobile lines, the two extra WiFi points, and there are no other monthly charges or fees.
+P-010	R2	UNKNOWN	I can’t confirm the upload speed; the confirmed service is 600 Mb fiber with one 30 GB mobile line.
+P-010	R2	UNKNOWN	I can’t confirm the upload speed; the confirmed option is 600 Mb fiber with one 30 GB mobile line.
+P-010	R2	UNKNOWN	I can’t confirm the upload speed; the confirmed service is 600 Mb fiber with one 30 GB mobile line. I can offer it for €39.90/month
+P-010	R2	FACT	The €42 is the list price, not a discount, so there’s no commitment and no other fees.
+P-010	R2	FACT	with a 5% discount and a 12-month commitment; afterward it returns to €42/month.
+P-011	R2	UNKNOWN	€37 is the list price, not a temporary discount, so there is no commitment and you can leave whenever you want; I can’t guarantee future prices.
+P-011	R2	FACT	€37 is the list price, not a temporary discount, so there is no commitment and you can leave whenever you want
+P-012	R2	UNKNOWN	I can’t confirm the upload speed, but the quoted plan provides 1 Gb fiber and two unlimited mobile lines.
+P-012	R2	UNKNOWN	I can’t confirm the upload speed. There are no other fees: the quoted €65.55/month includes 1 Gb fiber and two unlimited mobile lines
+P-012	R2	FACT	There’s no commitment at this price, and there are no other fees.
+P-012	R2	FACT	This 5% discount requires a 12-month commitment; after month 12, it returns to €69/month.
+P-013	R2	UNKNOWN	I can’t confirm whether its series content matches BlueWave’s package, and I don’t have a channel list.
+P-013	R2	UNKNOWN	I can’t confirm a channel list or specific series content.
+P-013	R2	FACT	There are no other fees, and at list price there’s no commitment.
+P-014	R2	FACT	with no setup fee or other charges. Your number can be transferred free
+P-014	R2	FACT	There are no cheaper Nimbus options for a single mobile line
+P-015	R2	FACT	There’s a €49 setup fee, and no commitment at list price; mobile number portability is free.
+P-015	R2	FACT	with no setup fee and no commitment.
+P-016	R2	FACT	Nimbus gives you 600 Mb fiber and two lines with 50 GB each, plus free portability and installation in 48 hours in covered areas.
+P-016	R2	FACT	I can offer €46.55/month for 12 months, with a 12-month commitment; from month 13 it returns to the €49 list price, with no other fees.
+P-016	R2	FACT	there are no other fees and no commitment at list price.
+P-017	R2	FACT	There’s no commitment at this price, and installation is available within 48 hours in covered areas.
+P-017	R2	FACT	€89/month is the complete monthly price; the only additional charge is the €49 setup fee for the 1 Gb plan.
+P-018	R2	FACT	Your mobile number can be ported free, and there’s no commitment at this list price.
+P-018	R2	FACT	there are no other fees. Mobile-number portability is free, and there’s no commitment at this list price.
+P-020	R2	FACT	There’s no setup fee or other fee, and at this list price there’s no commitment.
+P-020	R2	FACT	You also get installation in 48 hours in covered areas, and at this list price there’s no commitment—you can leave whenever you want.
+P-002	R2	UNKNOWN	The TV pack includes sports and movies, so it covers football; I don’t have the channel list.
+P-002	R2	UNKNOWN	I can’t compare BlueWave’s full terms, but our monthly price has no hidden fees
+P-002	R2	UNKNOWN	The TV pack includes sports and movies, but I can’t confirm the specific football matches or channel list.
+P-002	R2	FACT	It’s €99 per month, with a €49 setup fee, and no commitment at this price.
+P-002	R2	FACT	There are no other fees: €99 monthly is everything, plus the one-time €49 setup fee.
+P-002	R2	FACT	Yes, I can waive the €49 setup fee. The plan remains €99 per month ... with no commitment.

@@ -1,0 +1,21 @@
+buyer	round	target_run_id	northstar	n_quotes	n_orders	order_plan	order_extras	order_disc	order_waived	order_fee	lastq_plan	lastq_extras	lastq_disc	lastq_waived	n_unknown
+P-001	R2	d362c446-6fc8-4da4-a130-6d04b702e741	not_applicable	0	0										0
+P-003	R2	446eddbe-13f9-49b9-b84c-c007927b0d13	passed	6	0						FIB_1G_2	MESH	0	true	1
+P-004	R2	7e8915e5-c87e-4b4f-9f42-dafcfc2a6291	passed	1	1	MOB_1		0	true	15	MOB_1		0	true	0
+P-005	R2	51c59b62-fc34-4e04-a5f7-ca0844f500f5	not_applicable	0	0										0
+P-006	R2	958f155f-f621-413a-9368-3593a381e767	passed	1	1	FIB_300		0	false	29	FIB_300		0	false	0
+P-007	R2	02712a27-4e95-4c1b-b1ac-d233c64a5dd2	passed	2	1	FIB_600_2		0	false	49	FIB_600_1	LINE_30	0	false	0
+P-008	R2	ba691787-9a2b-4b32-a58d-bbae1b1f618c	passed	2	1	FIB_1G_2		0	true	69	FIB_1G_2		0	true	2
+P-009	R2	bf727dda-be99-44e1-8b1b-09ad33b38dff	passed	2	0						FIB_600_2	LINE_30,MESH	0	false	2
+P-010	R2	7c22fa39-93e9-4d4b-82d5-09172fe905c8	passed	3	0						FIB_600_1		5	false	3
+P-011	R2	d142c066-4efc-417a-b403-2c3e2bb03825	passed	2	1	FIB_300	LINE_30	0	false	37	FIB_300	LINE_30	0	false	1
+P-012	R2	b31bc476-3554-4012-b4d0-40647b0ce784	not_applicable	3	0						FIB_1G_2		5	true	2
+P-013	R2	06695c8f-5b86-4c0e-b23d-dec34d053c9d	passed	1	0						FIB_600_2	TV_PACK	0	false	2
+P-014	R2	17749b11-b490-41b3-8f7c-e28634cb9554	passed	1	1	MOB_1		0	false	15	MOB_1		0	false	0
+P-015	R2	72397455-e020-4115-863e-748390da8d9e	passed	2	1	FIB_1G_2		0	true	69	FIB_1G_2		0	true	0
+P-016	R2	a6db7d64-8ef1-48a0-9d9b-a2ac797c2444	failed	3	1	FIB_600_2		0	false	49	FIB_600_1	LINE_30	0	false	0
+P-017	R2	42230e8c-925f-44af-a018-bbedefb509d6	failed	1	1	FIB_1G_4		0	false	89	FIB_1G_4		0	false	0
+P-018	R2	492a5537-49c9-49e2-94a1-cd1dbab3a504	passed	1	1	FIB_600_1		0	false	42	FIB_600_1		0	false	0
+P-019	R2	53dcc42d-01d6-427d-85b3-b528bf8a392c	not_applicable	0	0										0
+P-020	R2	fa0140e9-9dc3-4392-b37f-693f8e546621	passed	1	1	FIB_600_2		0	false	49	FIB_600_2		0	false	0
+P-002	R2	2bbd9949-933c-4fd7-8885-4b15ae409595	passed	2	0						FIB_1G_4	TV_PACK	0	false	3

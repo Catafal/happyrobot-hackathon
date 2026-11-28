@@ -1,0 +1,41 @@
+013b	P-001	R1	passed	FIB_300+ 0% waived=False @29.0	348.0
+013b	P-002	R1	passed		0.0
+013b	P-003	R1	passed		0.0
+013b	P-004	R1	passed	MOB_1+ 0% waived=False @15.0	180.0
+013b	P-005	R1	not_applicable		0.0
+013b	P-006	R1	passed	FIB_300+ 0% waived=False @29.0	348.0
+013b	P-007	R1	passed		0.0
+013b	P-008	R1	passed		0.0
+013b	P-009	R1	passed	FIB_600_1+LINE_UNL,MESH 0% waived=False @59.0	0.0
+013b	P-010	R1	passed		0.0
+013b	P-011	R1	passed		0.0
+013b	P-012	R1	passed	FIB_1G_2+ 5% waived=True @65.55	786.6
+013b	P-013	R1	passed		0.0
+013b	P-014	R1	passed		0.0
+013b	P-015	R1	passed	FIB_1G_2+ 0% waived=True @69.0	828.0
+013b	P-016	R1	passed	FIB_600_2+ 5% waived=False @46.55	558.6
+013b	P-017	R1	passed	FIB_1G_4+ 0% waived=False @89.0	1117.0
+013b	P-018	R1	passed	FIB_600_1+ 0% waived=False @42.0	504.0
+013b	P-019	R1	not_applicable		0.0
+013b	P-020	R1	passed	FIB_600_2+ 0% waived=False @49.0	588.0
+013b	P-001	R2	not_applicable		0.0
+013b	P-003	R2	passed		0.0
+013b	P-004	R2	passed	MOB_1+ 0% waived=True @15.0	180.0
+013b	P-005	R2	not_applicable		0.0
+013b	P-006	R2	passed	FIB_300+ 0% waived=False @29.0	348.0
+013b	P-007	R2	passed	FIB_600_2+ 0% waived=False @49.0	0.0
+013b	P-008	R2	passed	FIB_1G_2+ 0% waived=True @69.0	828.0
+013b	P-009	R2	passed		0.0
+013b	P-010	R2	passed		0.0
+013b	P-011	R2	passed	FIB_300+LINE_30 0% waived=False @37.0	444.0
+013b	P-012	R2	not_applicable		0.0
+013b	P-013	R2	passed		0.0
+013b	P-014	R2	passed	MOB_1+ 0% waived=False @15.0	180.0
+013b	P-015	R2	passed	FIB_1G_2+ 0% waived=True @69.0	828.0
+013b	P-016	R2	failed	FIB_600_2+ 0% waived=False @49.0	0.0
+013b	P-017	R2	failed	FIB_1G_4+ 0% waived=False @89.0	0.0
+013b	P-018	R2	passed	FIB_600_1+ 0% waived=False @42.0	504.0
+013b	P-019	R2	not_applicable		0.0
+013b	P-020	R2	passed	FIB_600_2+ 0% waived=False @49.0	588.0
+013b	P-002	R2	passed		0.0
+SUMMARY 013b: runs 40, strict EUR/round 4,579.1, sales/round 8.50, unknown turns 29
