@@ -13,7 +13,7 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Attempt | 008 forced ladder + 009 docs-complete nested on 008 ([plan](.claude/tasks/008-009-ladder-and-docs.md)) |
 | HappyRobot branch | `coach-008-forced-ladder`, `coach-009-docs-complete` (to be created from `coach-genholdout` 01a221df-ea97) |
 | Started (Madrid) | 2026-11-28 13:40 |
-| Current step | Branches built (008 commit 01a22224-782f-705e-b321-cdf0af42c95f, 009 commit 01a22226-527c-71cc-ae15-b78fddea91dd); launching 2 × 55 runs each |
+| Current step | 220 runs launched 13:35–13:39 (ids pushed); 8 extraction agents copying runs to experiments/data/00{8,9}-S*.jsonl |
 | Next action | Screen 2 rounds × 55 per branch, score, fast gate on the winner |
 | Last updated (Madrid) | 2026-11-28 13:40 |
 
