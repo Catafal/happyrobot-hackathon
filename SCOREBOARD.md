@@ -21,6 +21,8 @@ Estimated valid simulated sales in EUR. Each row states the test set and repetit
 | v12 · BlueWave set (W- × 2) | 008b rolled back to 010 | 16 BlueWave generated buyers × 2 (12 cite BlueWave 45, 4 controls) | 008b €3,766.60, 010 €4,707.40 | 010 +€940.80 | — | [report](experiments/008b-ladder10-competitor.md) |
 | v13 · 008c ladder 5 → 10, no competitor line | **Deployed 15:10 (fast lane)** | W- × 2 + 20 public × ~2 + 7 holdout × 2 vs live 010 | W €5,002.90, public €6,754.30, holdout €1,320.00 | W +€295.50; public +€1,008 vs 010 pooled; holdout +€457 pooled / −€316 fresh | — (new catalog) | [report](experiments/008b-ladder10-competitor.md) |
 | v8 · 005 no-commitment reassurance | Discarded (screen) | 20 public × 2 + 7 holdout × 2 + 20 generated × 2, vs live 002 | €5,857.00 public, €180.00 holdout, €6,549.00 generated | −€723.90 public, −€586.60 holdout, −€50.50 generated vs live | — (not deployed) | [005 report](experiments/005-risk-reversal.md) |
+| v15 · 016 Fable | **Deployed 15:47, final** | Official snapshot only (20 SCORE P- × 1) | €5,341.00 (9 sales) | 010 official readings 5,581 / 7,825 / 2,737 | — (new catalog) | [017 audit](experiments/017-fable-fixes.md) |
+| 017 · Fable fixes | Incomplete (freeze) | none run | — | — | — | [017](experiments/017-fable-fixes.md) |
 
 Add each candidate's decision and link its evidence. Label incomplete or screen-only results and use fresh-buyer rows when available. Update the deployment entry from HappyRobot after verifying a new live commit.
 

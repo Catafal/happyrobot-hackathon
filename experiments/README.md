@@ -23,6 +23,8 @@ When the starting runs are available, save them in `000-baseline.md` and link it
 | 010 · Cap-10 hotfix (CHANGELOG v9) | **Deployed 13:55** | not measured (rule-compliance fix) | — | 01a22238-26fd-74b5-8eca-530bc4a2673d |
 | 008b · [Ladder cap 10 + competitor price](008b-ladder10-competitor.md) | Deployed 14:08, **rolled back 14:50** | 2 rounds × 27 (fast gate) vs live re-measure 002p | Public +986.7, holdout +1,191.8, 0 rule breaks | 01a22244-7cda-7628-acf9-92f769d0eb09 |
 | 013 · [Unknown-detail answer map](013-unknown-detail.md) | **Discarded** (screen) | SCORE-P × 2 vs live-ref (010) | +823.1/round (6,106.3 vs 5,283.2, within noise); 4 invented claims (gate 0) | — |
+| 016 · Fable model (010 prompt on claude-fable-5-1) | **Deployed 15:47**, final live version | Smoke only; official 15:45 snapshot 5,341 (9 sales), inside 010's 2,737–7,825 range | 5,341 vs 010 mean 5,381 (3 official readings) | 01a2229d-d1c7 |
+| 017 · [Fable fixes](017-fable-fixes.md) | **Incomplete** (blocked by the 16:00 freeze) | Built on S-P tests vs 017b-ref; no run | — | — (live stays 016) |
 | 012 · Rollback to 010 (CHANGELOG v12) | Deployed 14:50, replaced 15:10 | BlueWave set W × 2: 010 2,822.4 vs 008b 1,881.6 on 12 BlueWave buyers | — | 01a2226c-3afe-77e6-9063-a680d67c18ca |
 | 008c · [Ladder 5 → 10, no competitor line](008b-ladder10-competitor.md) | **Deployed 15:10** | W × 2 + public/holdout × 2 vs live 010 | W +295.5, public +1,008 (pooled), holdout +457 (pooled) | 01a2227c-a5a2-78e4-9c75-c15838622610 |
 | 011 · [Competitor rule on live 010](011-competitor-rule.md) | **Discarded** (superseded by 008b, screen not scored) | 2 × 23 launched vs `coach-011-live-ref` (live 010 + B-01..B-03) | — | — |
