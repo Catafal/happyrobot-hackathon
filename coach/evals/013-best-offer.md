@@ -42,3 +42,13 @@ Extracted with main's `coach/EXTRACT.md` + `extract.py` (patched copy `extract_e
 2. **The agent flipped `setup_waived` to true in create_order** on plans with no setup fee (MOB_1, FIB_300, FIB_600_1) after quoting false: same price, but order != last quote, so strict = 0 (11 runs, all the 013 hard fails). v3 tool description: setup_fee 0 is not a waiver; copy every field from the last price_quote.
 
 Counterfactual (same runs, setup_waived copied from the quote): P CR 64% (23/36) vs 008b 56%; G 50% (17/34) vs 57% (G still carries the v1 empty-SQL losses). Needs a v3 round to confirm.
+
+## R3 (v3: commit 01a22281-9d32-7615-80e7-66dd28b8efea = SQL v2 + setup_waived rule) · launched 15:16-15:18
+
+27 runs, **G and H only** (`data/013-R3-launch.tsv`); the 20 public buyers were not launched by mistake. Not extracted yet: the extraction subagents stopped at 15:30 on the workspace API usage limit (D+H extract stopped at 13/30 lines, `data/013-DH.jsonl`, D only).
+
+## Status at 15:35
+
+- v1 (R1+R2) is worse than live 008b: do not deploy.
+- v3 has both v1 failure causes fixed; the counterfactual on the v1 runs says public CR 64% vs 56%, but there is no v3 measurement yet. With the deploy cutoff at 15:55, Jordi holding the lock, and no extraction capacity, v3 is **not a candidate for today's deploy** unless a teammate extracts R3 and runs a public round now.
+- Branch `coach-013-best-offer` stays open (never merged); WF-1..WF-4 hold on every commit.
