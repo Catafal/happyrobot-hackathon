@@ -15,7 +15,7 @@ If `git push` is rejected, someone else changed this file first: pull, reread it
 | Started (Madrid) | — |
 | Current step | — |
 | Next action | Recommendation: freeze 010 (01a2228c-5236) for 16:00. Any last change must be gated on the SCORE P- specs, 2 rounds, before 15:50 |
-| Last updated (Madrid) | 2026-11-28 15:31 |
+| Last updated (Madrid) | 2026-11-28 15:38 (013 info note added under Waiting on teammates; lock untouched) |
 
 ## Live reference (verify in HappyRobot before every experiment)
 
@@ -31,6 +31,8 @@ Add a row when a 2-round screen (same commit) beats live on its public mean. The
 | exp-3 v7 · list first, cheapest combo, discount last | `coach-exp-3` 01a221bc-a959-7a25-b33c-3b73a50a0f88 | Alicia | screen being scored | Screening |
 
 ## Waiting on teammates
+
+- **013 · best_offer tool (Alicia, evals session, 15:38) · info for Jordi, NOT a deploy candidate.** Screen on own branch `coach-013-best-offer` (branch id 01a22269-8526-7c76-9a09-7316eaa6fddb), forked from **008b** (so it predates the 15:31 rollback to 010). Change: new tool `best_offer` under the agent prompt + read-only Twin SQL node (returns the lean plan+extras covering the stated needs, list price first, smallest discount step <= max_pct only if nothing fits); prompt and the 3 official tools unchanged (organizers' 13:45 conditions hold). Results: v1 (R1+R2, 110 runs) **worse than 008b** (public CR 53% vs 56%, 292 vs 326 EUR/run; generated 32% vs 57%; 11 hard fails), from two bugs now fixed in v3 (commit 01a22281-9d32-7615-80e7-66dd28b8efea): SQL picked the fiber tier before the lines (11/120 empty results), and the agent flipped `setup_waived` to true in create_order on no-setup plans (order != quote). Counterfactual on the same v1 runs with setup_waived copied: public CR 64% vs 56%. **No v3 measurement on P-**: R3 ran G+H only, not extracted (our workspace hit its API usage limit at 15:30). Details and run ids: `coach/evals/013-best-offer.md` on branch `coach-exp-3-changelog`. Idea worth testing after the event (on 010): a deterministic offer tool for EV-13/EV-03, the two criteria that best separate sold from lost in the 988-run backtest.
 
 - **Out-of-lock activity (coach deep-loop session, disclosed 12:40):** while loop-1 held the lock, this session created HappyRobot branch `coach-genholdout` (01a221df-ea87-7c4e-9665-277f68e563be, forked from `development-branch`, commit 01a221df-ea97: 20 generated holdout tests G-01..G-20, agent unchanged) and ran 40 seller simulations on it (2 rounds × 20, ~12:15–12:30). Nothing was merged or deployed; live stays af78cf5. Runs: `experiments/data/002g-manifest.tsv`. No further HappyRobot writes from this session until it holds the lock.
 
